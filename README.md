@@ -5,7 +5,7 @@ Python RS-232 control and acquisition toolkit for a PerkinElmer LS 55 fluorescen
 ## Status
 
 - **Completed:** Hardware bring-up and RS-232 verification (Stages 1–3 **PASS** on 2026-10-28). Serial framing, monochromator/slit positioning, excitation shutter control, and empty-compartment emission scans are verified. DIY water Raman baseline recorded (peak ~395 nm, SNR ~123 on this fixture — not factory `500:1`).
-- **Open:** Gate D sample holder seating/security. DIY tonic-water usefulness gate recorded (peak ~447 nm at ~`1:450` on this mixer — clipped until well diluted). See [Tonic Water Baseline](docs/assessment/tonic-water-baseline.md), [Water Raman Baseline](docs/assessment/water-raman-baseline.md), and [Known Issues](docs/issues/known-issues-and-limitations.md).
+- **Open:** Gate D sample holder seating/security. DIY tonic-water usefulness gate recorded (peak ~447 nm at ~`1:450` on this mixer — clipped until well diluted). Vitamin B tablet survey: B6/folate go, visible B12 window null after sanity — [Vitamin B Baseline](docs/assessment/vitamin-b-baseline.md). See also [Tonic Water Baseline](docs/assessment/tonic-water-baseline.md), [Water Raman Baseline](docs/assessment/water-raman-baseline.md), and [Known Issues](docs/issues/known-issues-and-limitations.md).
 - **Next stage:** **Stage 0** — robust bootup / connection handling ([sign-off](docs/software/stage0-operator-signoff.md)), then Stage 1 operator console ([roadmap](docs/software/features-and-roadmap.md); [Stage 1 sign-off](docs/software/stage1-operator-signoff.md)). Launch locally with `uv run python scripts/run_dashboard.py` → http://127.0.0.1:8055/ .
 
 ## Installation
@@ -97,8 +97,10 @@ uv run python scripts/run_dashboard.py --fixture demo_session --gate-a-pass --co
 | **Experiments** | [docs/experiments/fluorescence-home-lab.md](docs/experiments/fluorescence-home-lab.md) | Five baseline fluorescence experiments (requires Gate D sample holder) |
 | **Experiments** | [docs/experiments/water-raman.md](docs/experiments/water-raman.md) | Distilled-water Raman wavelength/SNR baseline in a quartz cuvette (Ex 350 nm, 10 nm slits) |
 | **Experiments** | [docs/experiments/tonic-water.md](docs/experiments/tonic-water.md) | Tonic-water quinine emission usefulness gate (Ex 350 nm, 5 nm slits, Em 400–550 nm) |
+| **Experiments** | [docs/experiments/vitamin-b.md](docs/experiments/vitamin-b.md) | B6 / folate / B12 tablet three-window emission survey (Ex 290 / 360 / 530 nm) |
 | **Assessment** | [docs/assessment/water-raman-baseline.md](docs/assessment/water-raman-baseline.md) | Distilled-water Raman DIY-fixture baseline: go/no-go, peak/SNR, continuum-residual figures |
 | **Assessment** | [docs/assessment/tonic-water-baseline.md](docs/assessment/tonic-water-baseline.md) | Tonic-water DIY-fixture usefulness gate: go/no-go near 450 nm, ~1:450 unclipped series |
+| **Assessment** | [docs/assessment/vitamin-b-baseline.md](docs/assessment/vitamin-b-baseline.md) | Vitamin B tablet DIY-fixture survey: B6/folate go, visible B12 null after sanity |
 | **Assessment** | [docs/assessment/measured-vs-specs.md](docs/assessment/measured-vs-specs.md) | DIY measured vs published specs: wavelength, SNR, clip, shutter, timing |
 | **Assessment** | [docs/assessment/bringup-report.md](docs/assessment/bringup-report.md) | Completed bring-up report: wiring, adapter comparison, and Stage 1–3 bench records |
 | **Assessment** | [docs/assessment/nvm-status-and-impact.md](docs/assessment/nvm-status-and-impact.md) | NVM contents, `$ME` health on this DUT, and impact on intensity/wavelength/slit operation |

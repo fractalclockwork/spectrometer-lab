@@ -8,7 +8,7 @@ October 28, 2026 | Five aqueous fluorescence experiments using common reagents
 
 ## 1. Experiment Sequence Overview
 
-These five experiments use aqueous solutions of grocery-grade quinine (tonic water), sodium chloride, and vitamin B2 (riboflavin) to exercise emission scanning, dilution linearity, collisional quenching, photodegradation kinetics, and two-component spectral unmixing within the LS 55's standard `200–650 nm` PMT window.
+These five experiments use aqueous solutions of grocery-grade quinine (tonic water), sodium chloride, and vitamin B2 (riboflavin) to exercise emission scanning, dilution linearity, collisional quenching, photodegradation kinetics, and two-component spectral unmixing within the LS 55's standard `200–650 nm` PMT window. A B6 / folic acid / B12 tablet survey is a separate usefulness check in [vitamin-b.md](vitamin-b.md) (series write-up: [../assessment/vitamin-b-baseline.md](../assessment/vitamin-b-baseline.md)); that tablet does not contain riboflavin.
 
 | Order | Experiment | Primary Question | Software Features Exercised |
 | --- | --- | --- | --- |
@@ -67,6 +67,8 @@ Apply a consistent protocol across all five experiments (see [../software/featur
 - **Analysis:** Compute blank-subtracted intensity $I$ at `450 nm` and plot the Stern–Volmer ratio $I_0 / I$ against $[\text{NaCl}]$. Fit $I_0 / I = 1 + K_{\text{SV}}[\text{NaCl}]$ and inspect residuals for upward curvature or ionic-strength effects.
 
 ### Experiment 3: Vitamin B2 (Riboflavin) Spectral Fingerprint
+
+> **Not this experiment:** A dietary-supplement tablet of B6, folic acid, and B12 (plus red dye and binders) is the three-window survey in [vitamin-b.md](vitamin-b.md). Riboflavin is vitamin B2 and is not part of that tablet.
 
 - **Reagents:** Single-ingredient riboflavin (vitamin B2) tablet or capsule, distilled water.
 - **Preparation:** Dissolve/extract a small amount in water, allow insoluble tablet binders to settle (or filter alongside a filtered water blank), and dilute until visually pale yellow and non-saturating.

@@ -22,6 +22,9 @@
     "water-raman": { ex: 350, emLo: 380, emHi: 420, sx: 10, sm: 10, ss: 120, si: 2, guide: 397 },
     tonic: { ex: 350, emLo: 400, emHi: 550, sx: 5, sm: 5, ss: 120, si: 2, guide: 450 },
     riboflavin: { ex: 445, emLo: 480, emHi: 620, sx: 5, sm: 5, ss: 120, si: 2, guide: 525 },
+    "vitamin-b6": { ex: 290, emLo: 340, emHi: 480, sx: 5, sm: 5, ss: 120, si: 2, guide: 370 },
+    "vitamin-folate": { ex: 360, emLo: 390, emHi: 560, sx: 5, sm: 5, ss: 120, si: 2, guide: 450 },
+    "vitamin-visible": { ex: 530, emLo: 560, emHi: 650, sx: 10, sm: 10, ss: 60, si: 2, guide: 600 },
   };
 
   function log(line) {
@@ -411,6 +414,30 @@
       $("wing-lh").value = 410;
       $("wing-rl").value = 520;
       $("wing-rh").value = 548;
+    } else if (name === "vitamin-b6") {
+      $("noise-lo").value = 450;
+      $("noise-hi").value = 478;
+      $("half-window").value = 15;
+      $("wing-ll").value = 340;
+      $("wing-lh").value = 350;
+      $("wing-rl").value = 450;
+      $("wing-rh").value = 478;
+    } else if (name === "vitamin-folate") {
+      $("noise-lo").value = 520;
+      $("noise-hi").value = 555;
+      $("half-window").value = 15;
+      $("wing-ll").value = 390;
+      $("wing-lh").value = 400;
+      $("wing-rl").value = 520;
+      $("wing-rh").value = 555;
+    } else if (name === "vitamin-visible") {
+      $("noise-lo").value = 630;
+      $("noise-hi").value = 648;
+      $("half-window").value = 15;
+      $("wing-ll").value = 560;
+      $("wing-lh").value = 575;
+      $("wing-rl").value = 630;
+      $("wing-rh").value = 648;
     }
     updateDurationHint();
     setActiveStep(2);
