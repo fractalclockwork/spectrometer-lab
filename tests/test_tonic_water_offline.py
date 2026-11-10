@@ -136,7 +136,9 @@ def test_cli_tonic_water_fixture(tmp_path):
     summary = json.loads(summaries[0].read_text(encoding="utf-8"))
     assert summary["passed"] is True
     assert summary["experiment"] == "tonic-water"
+    assert summary["schema_version"] == "1.0"
     assert summary["dilution"] == "1:80"
+    assert summary["ls55_optics"]["ex_nm"] == 350.0
     assert summary["replicate_kind"] == "sanity"
     assert summary["series_id"] == "fixture-test"
     assert summary["clipped"] is False

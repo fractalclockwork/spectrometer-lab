@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "experiment": "water-raman",
+  "method_name": "water-raman",
+  "series_id": "20261103-1629",
+  "replicate_kind": "sanity",
+  "passed": true,
+  "provenance": {
+    "utc": "2026-11-10T00:08:45.513605+00:00",
+    "operator": null,
+    "git_commit": "66ba556",
+    "script_name": "scripts/publish_series.py",
+    "instrument_model": "55",
+    "firmware": null,
+    "serial": null
+  },
+  "ls55_optics": {
+    "ex_nm": 350.0,
+    "em_lo": 380.0,
+    "em_hi": 420.0,
+    "interval_nm": 2.0,
+    "speed": 120,
+    "slit_nm": 10.0,
+    "mx": 1
+  },
+  "optical_path_config": {
+    "geometry": "right_angle_4w",
+    "holder_id": null,
+    "cuvette_windows": null,
+    "cuvette_material": null,
+    "path_length_mm": null,
+    "fiber_id": null,
+    "notes": null
+  },
+  "excitation_source_config": {
+    "source_type": "internal_xe",
+    "interlock_ok": null,
+    "notes": null
+  },
+  "auxiliary_state": {},
+  "sample": {
+    "sample_id": "distilled water",
+    "solvent": "distilled water",
+    "dilution": null,
+    "concentration": null,
+    "temperature_c": null,
+    "a_ex": null,
+    "a_em": null
+  },
+  "review_analysis": {
+    "blank_csv": "data/published/water-raman/20261103-1629/blanks/freepath-20261103-162601.csv",
+    "guide_nm": 397.0,
+    "half_window_nm": null,
+    "noise_lo_nm": 410.0,
+    "noise_hi_nm": 420.0,
+    "wing_left": null,
+    "wing_right": null,
+    "peak": {
+      "observed_nm": 394.0,
+      "observed_intensity": 18844.0,
+      "guide_nm": null
+    },
+    "absolute_snr": 104.32313794908667,
+    "contrast_snr": null,
+    "clipped": false,
+    "overload_0107": false
+  },
+  "artifacts": {
+    "csv": "data/published/water-raman/20261103-1629/water-raman-20261103-162931.csv",
+    "blank_csv": "data/published/water-raman/20261103-1629/blanks/freepath-20261103-162601.csv"
+  },
+  "warnings": [],
+  "errors": [],
+  "settings": {
+    "ex_nm": 350.0,
+    "em_lo": 380.0,
+    "em_hi": 420.0,
+    "interval_nm": 2.0,
+    "speed": 120,
+    "slit_nm": 10.0,
+    "mx": 1
+  },
+  "baud": 9600,
+  "expected": {
+    "feature": "water O-H Raman",
+    "guide_nm": 397.0,
+    "ex_nm": 350.0
+  },
+  "blank_csv": "data/published/water-raman/20261103-1629/blanks/freepath-20261103-162601.csv",
+  "csv": "data/published/water-raman/20261103-1629/water-raman-20261103-162931.csv",
+  "png": null,
+  "raw_log": null,
+  "peaks": [
+    {
+      "label": "Water Raman ~397 (max)",
+      "guide_nm": 397.0,
+      "observed_nm": 394.0,
+      "observed_intensity": 18844.0
+    }
+  ],
+  "peak": {
+    "observed_nm": 394.0,
+    "observed_intensity": 18844.0,
+    "guide_nm": null
+  },
+  "snr": {
+    "peak_nm": 394.0,
+    "peak_intensity": 18844.0,
+    "noise_rms": 180.6310696788715,
+    "snr": 104.32313794908667,
+    "noise_lo_nm": 410.0,
+    "noise_hi_nm": 420.0,
+    "n_noise_points": 6
+  },
+  "clipped": null,
+  "max_abs_intensity": null,
+  "postprocess_errors": [],
+  "stage2_pass": true,
+  "compartment_closed": true,
+  "es_before": 1,
+  "es_after": 1,
+  "restored": true,
+  "transactions": [
+    {
+      "command": "$AB",
+      "initial_code": "0002",
+      "final_code": "0002"
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$GM",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SX",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SM",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$DT 0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$MX 1",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$AL 380.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$AH 420.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SI 2.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SS 120",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$GM 350.0,380.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SX 10.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SM 10.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$ES 1",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SC 1",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$ES 0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SC 1",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$ES 1",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$GM 365.0,435.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SX 10.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SM 10.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    }
+  ]
+}

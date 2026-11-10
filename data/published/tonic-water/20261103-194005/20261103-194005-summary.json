@@ -1,0 +1,346 @@
+{
+  "series_id": "20261103-194005",
+  "guide_nm": 450.0,
+  "log_dir": "data/published/tonic-water/20261103-194005",
+  "dilutions": [
+    "~1:450"
+  ],
+  "n_matched": 7,
+  "n_skipped": 0,
+  "skipped": [],
+  "by_replicate_kind": {
+    "sanity": {
+      "n": 1,
+      "peak_nm_mean": 444.0,
+      "peak_nm_std": 0.0,
+      "delta_nm_mean": -6.0,
+      "delta_nm_std": 0.0,
+      "intensity_mean": 128125.0,
+      "intensity_std": 0.0,
+      "n_clipped": 0,
+      "n_passed": 1,
+      "runs": [
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/tonic-water/tonic-water-20261103-194006.json",
+          "replicate_kind": "sanity",
+          "dilution": "~1:450",
+          "passed": true,
+          "clipped": false,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 400.0,
+            "em_hi": 550.0,
+            "interval_nm": 2.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 444.0,
+            "observed_intensity": 128125.0,
+            "delta_nm": -6.0
+          }
+        }
+      ]
+    },
+    "technical": {
+      "n": 3,
+      "peak_nm_mean": 446.6666666666667,
+      "peak_nm_std": 3.0550504633038935,
+      "delta_nm_mean": -3.3333333333333335,
+      "delta_nm_std": 3.0550504633038935,
+      "intensity_mean": 127526.66666666667,
+      "intensity_std": 591.0958749080671,
+      "n_clipped": 0,
+      "n_passed": 3,
+      "runs": [
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/tonic-water/tonic-water-20261103-194304.json",
+          "replicate_kind": "technical",
+          "dilution": "~1:450",
+          "passed": true,
+          "clipped": false,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 400.0,
+            "em_hi": 550.0,
+            "interval_nm": 2.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 450.0,
+            "observed_intensity": 126849.0,
+            "delta_nm": 0.0
+          }
+        },
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/tonic-water/tonic-water-20261103-194554.json",
+          "replicate_kind": "technical",
+          "dilution": "~1:450",
+          "passed": true,
+          "clipped": false,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 400.0,
+            "em_hi": 550.0,
+            "interval_nm": 2.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 444.0,
+            "observed_intensity": 127936.0,
+            "delta_nm": -6.0
+          }
+        },
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/tonic-water/tonic-water-20261103-194844.json",
+          "replicate_kind": "technical",
+          "dilution": "~1:450",
+          "passed": true,
+          "clipped": false,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 400.0,
+            "em_hi": 550.0,
+            "interval_nm": 2.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 446.0,
+            "observed_intensity": 127795.0,
+            "delta_nm": -4.0
+          }
+        }
+      ]
+    },
+    "reseat": {
+      "n": 3,
+      "peak_nm_mean": 447.3333333333333,
+      "peak_nm_std": 7.571877794400365,
+      "delta_nm_mean": -2.6666666666666665,
+      "delta_nm_std": 7.571877794400365,
+      "intensity_mean": 126005.66666666667,
+      "intensity_std": 7928.617176616193,
+      "n_clipped": 0,
+      "n_passed": 3,
+      "runs": [
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/tonic-water/tonic-water-20261103-195216.json",
+          "replicate_kind": "reseat",
+          "dilution": "~1:450",
+          "passed": true,
+          "clipped": false,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 400.0,
+            "em_hi": 550.0,
+            "interval_nm": 2.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 442.0,
+            "observed_intensity": 134582.0,
+            "delta_nm": -8.0
+          }
+        },
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/tonic-water/tonic-water-20261103-195549.json",
+          "replicate_kind": "reseat",
+          "dilution": "~1:450",
+          "passed": true,
+          "clipped": false,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 400.0,
+            "em_hi": 550.0,
+            "interval_nm": 2.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 456.0,
+            "observed_intensity": 124492.0,
+            "delta_nm": 6.0
+          }
+        },
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/tonic-water/tonic-water-20261103-195953.json",
+          "replicate_kind": "reseat",
+          "dilution": "~1:450",
+          "passed": true,
+          "clipped": false,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 400.0,
+            "em_hi": 550.0,
+            "interval_nm": 2.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 444.0,
+            "observed_intensity": 118943.0,
+            "delta_nm": -6.0
+          }
+        }
+      ]
+    },
+    "other": {
+      "n": 0,
+      "peak_nm_mean": null,
+      "peak_nm_std": null,
+      "delta_nm_mean": null,
+      "delta_nm_std": null,
+      "intensity_mean": null,
+      "intensity_std": null,
+      "n_clipped": 0,
+      "n_passed": 0,
+      "runs": []
+    }
+  },
+  "gate_technical_plus_reseat": {
+    "n": 6,
+    "peak_nm_mean": 447.0,
+    "peak_nm_std": 5.176871642217914,
+    "delta_nm_mean": -3.0,
+    "delta_nm_std": 5.176871642217914,
+    "intensity_mean": 126766.16666666667,
+    "intensity_std": 5096.95773640185,
+    "n_clipped": 0,
+    "n_passed": 6,
+    "runs": [
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/tonic-water/tonic-water-20261103-194304.json",
+        "replicate_kind": "technical",
+        "dilution": "~1:450",
+        "passed": true,
+        "clipped": false,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 400.0,
+          "em_hi": 550.0,
+          "interval_nm": 2.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 450.0,
+          "observed_intensity": 126849.0,
+          "delta_nm": 0.0
+        }
+      },
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/tonic-water/tonic-water-20261103-194554.json",
+        "replicate_kind": "technical",
+        "dilution": "~1:450",
+        "passed": true,
+        "clipped": false,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 400.0,
+          "em_hi": 550.0,
+          "interval_nm": 2.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 444.0,
+          "observed_intensity": 127936.0,
+          "delta_nm": -6.0
+        }
+      },
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/tonic-water/tonic-water-20261103-194844.json",
+        "replicate_kind": "technical",
+        "dilution": "~1:450",
+        "passed": true,
+        "clipped": false,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 400.0,
+          "em_hi": 550.0,
+          "interval_nm": 2.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 446.0,
+          "observed_intensity": 127795.0,
+          "delta_nm": -4.0
+        }
+      },
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/tonic-water/tonic-water-20261103-195216.json",
+        "replicate_kind": "reseat",
+        "dilution": "~1:450",
+        "passed": true,
+        "clipped": false,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 400.0,
+          "em_hi": 550.0,
+          "interval_nm": 2.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 442.0,
+          "observed_intensity": 134582.0,
+          "delta_nm": -8.0
+        }
+      },
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/tonic-water/tonic-water-20261103-195549.json",
+        "replicate_kind": "reseat",
+        "dilution": "~1:450",
+        "passed": true,
+        "clipped": false,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 400.0,
+          "em_hi": 550.0,
+          "interval_nm": 2.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 456.0,
+          "observed_intensity": 124492.0,
+          "delta_nm": 6.0
+        }
+      },
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/tonic-water/tonic-water-20261103-195953.json",
+        "replicate_kind": "reseat",
+        "dilution": "~1:450",
+        "passed": true,
+        "clipped": false,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 400.0,
+          "em_hi": 550.0,
+          "interval_nm": 2.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 444.0,
+          "observed_intensity": 118943.0,
+          "delta_nm": -6.0
+        }
+      }
+    ]
+  },
+  "published_runs": [
+    "tonic-water-20261103-194006",
+    "tonic-water-20261103-194304",
+    "tonic-water-20261103-194554",
+    "tonic-water-20261103-194844",
+    "tonic-water-20261103-195216",
+    "tonic-water-20261103-195549",
+    "tonic-water-20261103-195953"
+  ]
+}

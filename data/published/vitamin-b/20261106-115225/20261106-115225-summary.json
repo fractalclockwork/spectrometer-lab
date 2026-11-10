@@ -1,0 +1,892 @@
+{
+  "series_id": "20261106-115225",
+  "log_dir": "data/published/vitamin-b/20261106-115225",
+  "extracts": [
+    "light-red"
+  ],
+  "n_matched": 15,
+  "n_skipped": 0,
+  "skipped": [],
+  "by_window": {
+    "b6": {
+      "guide_nm": 370.0,
+      "by_replicate_kind": {
+        "sanity": {
+          "n": 1,
+          "peak_nm_mean": 384.0,
+          "peak_nm_std": 0.0,
+          "delta_nm_mean": 14.0,
+          "delta_nm_std": 0.0,
+          "intensity_mean": 14310.0,
+          "intensity_std": 0.0,
+          "n_clipped": 0,
+          "n_passed": 1,
+          "runs": [
+            {
+              "path": "logs/vitamin-b/vitamin-b-b6-20261106-115225.json",
+              "window": "b6",
+              "replicate_kind": "sanity",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 290.0,
+                "em_lo": 340.0,
+                "em_hi": 480.0,
+                "interval_nm": 2.0,
+                "speed": 120,
+                "slit_nm": 5.0
+              },
+              "peak": {
+                "observed_nm": 384.0,
+                "observed_intensity": 14310.0,
+                "delta_nm": 14.0,
+                "guide_nm": 370.0
+              }
+            }
+          ]
+        },
+        "technical": {
+          "n": 3,
+          "peak_nm_mean": 384.0,
+          "peak_nm_std": 0.0,
+          "delta_nm_mean": 14.0,
+          "delta_nm_std": 0.0,
+          "intensity_mean": 14845.333333333334,
+          "intensity_std": 328.51382517838323,
+          "n_clipped": 0,
+          "n_passed": 3,
+          "runs": [
+            {
+              "path": "logs/vitamin-b/vitamin-b-b6-20261106-115714.json",
+              "window": "b6",
+              "replicate_kind": "technical",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 290.0,
+                "em_lo": 340.0,
+                "em_hi": 480.0,
+                "interval_nm": 2.0,
+                "speed": 120,
+                "slit_nm": 5.0
+              },
+              "peak": {
+                "observed_nm": 384.0,
+                "observed_intensity": 15198.0,
+                "delta_nm": 14.0,
+                "guide_nm": 370.0
+              }
+            },
+            {
+              "path": "logs/vitamin-b/vitamin-b-b6-20261106-115959.json",
+              "window": "b6",
+              "replicate_kind": "technical",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 290.0,
+                "em_lo": 340.0,
+                "em_hi": 480.0,
+                "interval_nm": 2.0,
+                "speed": 120,
+                "slit_nm": 5.0
+              },
+              "peak": {
+                "observed_nm": 384.0,
+                "observed_intensity": 14548.0,
+                "delta_nm": 14.0,
+                "guide_nm": 370.0
+              }
+            },
+            {
+              "path": "logs/vitamin-b/vitamin-b-b6-20261106-120244.json",
+              "window": "b6",
+              "replicate_kind": "technical",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 290.0,
+                "em_lo": 340.0,
+                "em_hi": 480.0,
+                "interval_nm": 2.0,
+                "speed": 120,
+                "slit_nm": 5.0
+              },
+              "peak": {
+                "observed_nm": 384.0,
+                "observed_intensity": 14790.0,
+                "delta_nm": 14.0,
+                "guide_nm": 370.0
+              }
+            }
+          ]
+        },
+        "reseat": {
+          "n": 3,
+          "peak_nm_mean": 384.0,
+          "peak_nm_std": 0.0,
+          "delta_nm_mean": 14.0,
+          "delta_nm_std": 0.0,
+          "intensity_mean": 28855.666666666668,
+          "intensity_std": 16017.459359503095,
+          "n_clipped": 0,
+          "n_passed": 3,
+          "runs": [
+            {
+              "path": "logs/vitamin-b/vitamin-b-b6-20261106-120712.json",
+              "window": "b6",
+              "replicate_kind": "reseat",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 290.0,
+                "em_lo": 340.0,
+                "em_hi": 480.0,
+                "interval_nm": 2.0,
+                "speed": 120,
+                "slit_nm": 5.0
+              },
+              "peak": {
+                "observed_nm": 384.0,
+                "observed_intensity": 43508.0,
+                "delta_nm": 14.0,
+                "guide_nm": 370.0
+              }
+            },
+            {
+              "path": "logs/vitamin-b/vitamin-b-b6-20261106-121510.json",
+              "window": "b6",
+              "replicate_kind": "reseat",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 290.0,
+                "em_lo": 340.0,
+                "em_hi": 480.0,
+                "interval_nm": 2.0,
+                "speed": 120,
+                "slit_nm": 5.0
+              },
+              "peak": {
+                "observed_nm": 384.0,
+                "observed_intensity": 31304.0,
+                "delta_nm": 14.0,
+                "guide_nm": 370.0
+              }
+            },
+            {
+              "path": "logs/vitamin-b/vitamin-b-b6-20261106-121846.json",
+              "window": "b6",
+              "replicate_kind": "reseat",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 290.0,
+                "em_lo": 340.0,
+                "em_hi": 480.0,
+                "interval_nm": 2.0,
+                "speed": 120,
+                "slit_nm": 5.0
+              },
+              "peak": {
+                "observed_nm": 384.0,
+                "observed_intensity": 11755.0,
+                "delta_nm": 14.0,
+                "guide_nm": 370.0
+              }
+            }
+          ]
+        },
+        "other": {
+          "n": 0,
+          "peak_nm_mean": null,
+          "peak_nm_std": null,
+          "delta_nm_mean": null,
+          "delta_nm_std": null,
+          "intensity_mean": null,
+          "intensity_std": null,
+          "n_clipped": 0,
+          "n_passed": 0,
+          "runs": []
+        }
+      },
+      "gate_technical_plus_reseat": {
+        "n": 6,
+        "peak_nm_mean": 384.0,
+        "peak_nm_std": 0.0,
+        "delta_nm_mean": 14.0,
+        "delta_nm_std": 0.0,
+        "intensity_mean": 21850.5,
+        "intensity_std": 12710.373806462185,
+        "n_clipped": 0,
+        "n_passed": 6,
+        "runs": [
+          {
+            "path": "logs/vitamin-b/vitamin-b-b6-20261106-115714.json",
+            "window": "b6",
+            "replicate_kind": "technical",
+            "extract": "light-red",
+            "passed": true,
+            "clipped": false,
+            "settings": {
+              "ex_nm": 290.0,
+              "em_lo": 340.0,
+              "em_hi": 480.0,
+              "interval_nm": 2.0,
+              "speed": 120,
+              "slit_nm": 5.0
+            },
+            "peak": {
+              "observed_nm": 384.0,
+              "observed_intensity": 15198.0,
+              "delta_nm": 14.0,
+              "guide_nm": 370.0
+            }
+          },
+          {
+            "path": "logs/vitamin-b/vitamin-b-b6-20261106-115959.json",
+            "window": "b6",
+            "replicate_kind": "technical",
+            "extract": "light-red",
+            "passed": true,
+            "clipped": false,
+            "settings": {
+              "ex_nm": 290.0,
+              "em_lo": 340.0,
+              "em_hi": 480.0,
+              "interval_nm": 2.0,
+              "speed": 120,
+              "slit_nm": 5.0
+            },
+            "peak": {
+              "observed_nm": 384.0,
+              "observed_intensity": 14548.0,
+              "delta_nm": 14.0,
+              "guide_nm": 370.0
+            }
+          },
+          {
+            "path": "logs/vitamin-b/vitamin-b-b6-20261106-120244.json",
+            "window": "b6",
+            "replicate_kind": "technical",
+            "extract": "light-red",
+            "passed": true,
+            "clipped": false,
+            "settings": {
+              "ex_nm": 290.0,
+              "em_lo": 340.0,
+              "em_hi": 480.0,
+              "interval_nm": 2.0,
+              "speed": 120,
+              "slit_nm": 5.0
+            },
+            "peak": {
+              "observed_nm": 384.0,
+              "observed_intensity": 14790.0,
+              "delta_nm": 14.0,
+              "guide_nm": 370.0
+            }
+          },
+          {
+            "path": "logs/vitamin-b/vitamin-b-b6-20261106-120712.json",
+            "window": "b6",
+            "replicate_kind": "reseat",
+            "extract": "light-red",
+            "passed": true,
+            "clipped": false,
+            "settings": {
+              "ex_nm": 290.0,
+              "em_lo": 340.0,
+              "em_hi": 480.0,
+              "interval_nm": 2.0,
+              "speed": 120,
+              "slit_nm": 5.0
+            },
+            "peak": {
+              "observed_nm": 384.0,
+              "observed_intensity": 43508.0,
+              "delta_nm": 14.0,
+              "guide_nm": 370.0
+            }
+          },
+          {
+            "path": "logs/vitamin-b/vitamin-b-b6-20261106-121510.json",
+            "window": "b6",
+            "replicate_kind": "reseat",
+            "extract": "light-red",
+            "passed": true,
+            "clipped": false,
+            "settings": {
+              "ex_nm": 290.0,
+              "em_lo": 340.0,
+              "em_hi": 480.0,
+              "interval_nm": 2.0,
+              "speed": 120,
+              "slit_nm": 5.0
+            },
+            "peak": {
+              "observed_nm": 384.0,
+              "observed_intensity": 31304.0,
+              "delta_nm": 14.0,
+              "guide_nm": 370.0
+            }
+          },
+          {
+            "path": "logs/vitamin-b/vitamin-b-b6-20261106-121846.json",
+            "window": "b6",
+            "replicate_kind": "reseat",
+            "extract": "light-red",
+            "passed": true,
+            "clipped": false,
+            "settings": {
+              "ex_nm": 290.0,
+              "em_lo": 340.0,
+              "em_hi": 480.0,
+              "interval_nm": 2.0,
+              "speed": 120,
+              "slit_nm": 5.0
+            },
+            "peak": {
+              "observed_nm": 384.0,
+              "observed_intensity": 11755.0,
+              "delta_nm": 14.0,
+              "guide_nm": 370.0
+            }
+          }
+        ]
+      }
+    },
+    "folate": {
+      "guide_nm": 450.0,
+      "by_replicate_kind": {
+        "sanity": {
+          "n": 1,
+          "peak_nm_mean": 440.0,
+          "peak_nm_std": 0.0,
+          "delta_nm_mean": -10.0,
+          "delta_nm_std": 0.0,
+          "intensity_mean": 3546.0,
+          "intensity_std": 0.0,
+          "n_clipped": 0,
+          "n_passed": 1,
+          "runs": [
+            {
+              "path": "logs/vitamin-b/vitamin-b-folate-20261106-123859.json",
+              "window": "folate",
+              "replicate_kind": "sanity",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 360.0,
+                "em_lo": 390.0,
+                "em_hi": 560.0,
+                "interval_nm": 2.0,
+                "speed": 120,
+                "slit_nm": 5.0
+              },
+              "peak": {
+                "observed_nm": 440.0,
+                "observed_intensity": 3546.0,
+                "delta_nm": -10.0,
+                "guide_nm": 450.0
+              }
+            }
+          ]
+        },
+        "technical": {
+          "n": 3,
+          "peak_nm_mean": 437.3333333333333,
+          "peak_nm_std": 1.1547005383792517,
+          "delta_nm_mean": -12.666666666666666,
+          "delta_nm_std": 1.1547005383792517,
+          "intensity_mean": 3352.6666666666665,
+          "intensity_std": 89.628864398325,
+          "n_clipped": 0,
+          "n_passed": 3,
+          "runs": [
+            {
+              "path": "logs/vitamin-b/vitamin-b-folate-20261106-124300.json",
+              "window": "folate",
+              "replicate_kind": "technical",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 360.0,
+                "em_lo": 390.0,
+                "em_hi": 560.0,
+                "interval_nm": 2.0,
+                "speed": 120,
+                "slit_nm": 5.0
+              },
+              "peak": {
+                "observed_nm": 436.0,
+                "observed_intensity": 3306.0,
+                "delta_nm": -14.0,
+                "guide_nm": 450.0
+              }
+            },
+            {
+              "path": "logs/vitamin-b/vitamin-b-folate-20261106-124614.json",
+              "window": "folate",
+              "replicate_kind": "technical",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 360.0,
+                "em_lo": 390.0,
+                "em_hi": 560.0,
+                "interval_nm": 2.0,
+                "speed": 120,
+                "slit_nm": 5.0
+              },
+              "peak": {
+                "observed_nm": 438.0,
+                "observed_intensity": 3296.0,
+                "delta_nm": -12.0,
+                "guide_nm": 450.0
+              }
+            },
+            {
+              "path": "logs/vitamin-b/vitamin-b-folate-20261106-124927.json",
+              "window": "folate",
+              "replicate_kind": "technical",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 360.0,
+                "em_lo": 390.0,
+                "em_hi": 560.0,
+                "interval_nm": 2.0,
+                "speed": 120,
+                "slit_nm": 5.0
+              },
+              "peak": {
+                "observed_nm": 438.0,
+                "observed_intensity": 3456.0,
+                "delta_nm": -12.0,
+                "guide_nm": 450.0
+              }
+            }
+          ]
+        },
+        "reseat": {
+          "n": 3,
+          "peak_nm_mean": 437.3333333333333,
+          "peak_nm_std": 1.1547005383792517,
+          "delta_nm_mean": -12.666666666666666,
+          "delta_nm_std": 1.1547005383792517,
+          "intensity_mean": 16485.333333333332,
+          "intensity_std": 3790.971687223915,
+          "n_clipped": 0,
+          "n_passed": 3,
+          "runs": [
+            {
+              "path": "logs/vitamin-b/vitamin-b-folate-20261106-130821.json",
+              "window": "folate",
+              "replicate_kind": "reseat",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 360.0,
+                "em_lo": 390.0,
+                "em_hi": 560.0,
+                "interval_nm": 2.0,
+                "speed": 120,
+                "slit_nm": 5.0
+              },
+              "peak": {
+                "observed_nm": 436.0,
+                "observed_intensity": 18041.0,
+                "delta_nm": -14.0,
+                "guide_nm": 450.0
+              }
+            },
+            {
+              "path": "logs/vitamin-b/vitamin-b-folate-20261106-131203.json",
+              "window": "folate",
+              "replicate_kind": "reseat",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 360.0,
+                "em_lo": 390.0,
+                "em_hi": 560.0,
+                "interval_nm": 2.0,
+                "speed": 120,
+                "slit_nm": 5.0
+              },
+              "peak": {
+                "observed_nm": 438.0,
+                "observed_intensity": 12164.0,
+                "delta_nm": -12.0,
+                "guide_nm": 450.0
+              }
+            },
+            {
+              "path": "logs/vitamin-b/vitamin-b-folate-20261106-131555.json",
+              "window": "folate",
+              "replicate_kind": "reseat",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 360.0,
+                "em_lo": 390.0,
+                "em_hi": 560.0,
+                "interval_nm": 2.0,
+                "speed": 120,
+                "slit_nm": 5.0
+              },
+              "peak": {
+                "observed_nm": 438.0,
+                "observed_intensity": 19251.0,
+                "delta_nm": -12.0,
+                "guide_nm": 450.0
+              }
+            }
+          ]
+        },
+        "other": {
+          "n": 0,
+          "peak_nm_mean": null,
+          "peak_nm_std": null,
+          "delta_nm_mean": null,
+          "delta_nm_std": null,
+          "intensity_mean": null,
+          "intensity_std": null,
+          "n_clipped": 0,
+          "n_passed": 0,
+          "runs": []
+        }
+      },
+      "gate_technical_plus_reseat": {
+        "n": 6,
+        "peak_nm_mean": 437.3333333333333,
+        "peak_nm_std": 1.0327955589886444,
+        "delta_nm_mean": -12.666666666666666,
+        "delta_nm_std": 1.0327955589886446,
+        "intensity_mean": 9919.0,
+        "intensity_std": 7582.340008203272,
+        "n_clipped": 0,
+        "n_passed": 6,
+        "runs": [
+          {
+            "path": "logs/vitamin-b/vitamin-b-folate-20261106-124300.json",
+            "window": "folate",
+            "replicate_kind": "technical",
+            "extract": "light-red",
+            "passed": true,
+            "clipped": false,
+            "settings": {
+              "ex_nm": 360.0,
+              "em_lo": 390.0,
+              "em_hi": 560.0,
+              "interval_nm": 2.0,
+              "speed": 120,
+              "slit_nm": 5.0
+            },
+            "peak": {
+              "observed_nm": 436.0,
+              "observed_intensity": 3306.0,
+              "delta_nm": -14.0,
+              "guide_nm": 450.0
+            }
+          },
+          {
+            "path": "logs/vitamin-b/vitamin-b-folate-20261106-124614.json",
+            "window": "folate",
+            "replicate_kind": "technical",
+            "extract": "light-red",
+            "passed": true,
+            "clipped": false,
+            "settings": {
+              "ex_nm": 360.0,
+              "em_lo": 390.0,
+              "em_hi": 560.0,
+              "interval_nm": 2.0,
+              "speed": 120,
+              "slit_nm": 5.0
+            },
+            "peak": {
+              "observed_nm": 438.0,
+              "observed_intensity": 3296.0,
+              "delta_nm": -12.0,
+              "guide_nm": 450.0
+            }
+          },
+          {
+            "path": "logs/vitamin-b/vitamin-b-folate-20261106-124927.json",
+            "window": "folate",
+            "replicate_kind": "technical",
+            "extract": "light-red",
+            "passed": true,
+            "clipped": false,
+            "settings": {
+              "ex_nm": 360.0,
+              "em_lo": 390.0,
+              "em_hi": 560.0,
+              "interval_nm": 2.0,
+              "speed": 120,
+              "slit_nm": 5.0
+            },
+            "peak": {
+              "observed_nm": 438.0,
+              "observed_intensity": 3456.0,
+              "delta_nm": -12.0,
+              "guide_nm": 450.0
+            }
+          },
+          {
+            "path": "logs/vitamin-b/vitamin-b-folate-20261106-130821.json",
+            "window": "folate",
+            "replicate_kind": "reseat",
+            "extract": "light-red",
+            "passed": true,
+            "clipped": false,
+            "settings": {
+              "ex_nm": 360.0,
+              "em_lo": 390.0,
+              "em_hi": 560.0,
+              "interval_nm": 2.0,
+              "speed": 120,
+              "slit_nm": 5.0
+            },
+            "peak": {
+              "observed_nm": 436.0,
+              "observed_intensity": 18041.0,
+              "delta_nm": -14.0,
+              "guide_nm": 450.0
+            }
+          },
+          {
+            "path": "logs/vitamin-b/vitamin-b-folate-20261106-131203.json",
+            "window": "folate",
+            "replicate_kind": "reseat",
+            "extract": "light-red",
+            "passed": true,
+            "clipped": false,
+            "settings": {
+              "ex_nm": 360.0,
+              "em_lo": 390.0,
+              "em_hi": 560.0,
+              "interval_nm": 2.0,
+              "speed": 120,
+              "slit_nm": 5.0
+            },
+            "peak": {
+              "observed_nm": 438.0,
+              "observed_intensity": 12164.0,
+              "delta_nm": -12.0,
+              "guide_nm": 450.0
+            }
+          },
+          {
+            "path": "logs/vitamin-b/vitamin-b-folate-20261106-131555.json",
+            "window": "folate",
+            "replicate_kind": "reseat",
+            "extract": "light-red",
+            "passed": true,
+            "clipped": false,
+            "settings": {
+              "ex_nm": 360.0,
+              "em_lo": 390.0,
+              "em_hi": 560.0,
+              "interval_nm": 2.0,
+              "speed": 120,
+              "slit_nm": 5.0
+            },
+            "peak": {
+              "observed_nm": 438.0,
+              "observed_intensity": 19251.0,
+              "delta_nm": -12.0,
+              "guide_nm": 450.0
+            }
+          }
+        ]
+      }
+    },
+    "visible": {
+      "guide_nm": 600.0,
+      "by_replicate_kind": {
+        "sanity": {
+          "n": 1,
+          "peak_nm_mean": 586.0,
+          "peak_nm_std": 0.0,
+          "delta_nm_mean": -14.0,
+          "delta_nm_std": 0.0,
+          "intensity_mean": 36119.0,
+          "intensity_std": 0.0,
+          "n_clipped": 0,
+          "n_passed": 1,
+          "runs": [
+            {
+              "path": "logs/vitamin-b/vitamin-b-visible-20261106-134051.json",
+              "window": "visible",
+              "replicate_kind": "sanity",
+              "extract": "light-red",
+              "passed": true,
+              "clipped": false,
+              "settings": {
+                "ex_nm": 530.0,
+                "em_lo": 560.0,
+                "em_hi": 650.0,
+                "interval_nm": 2.0,
+                "speed": 60,
+                "slit_nm": 10.0
+              },
+              "peak": {
+                "observed_nm": 586.0,
+                "observed_intensity": 36119.0,
+                "delta_nm": -14.0,
+                "guide_nm": 600.0
+              }
+            }
+          ]
+        },
+        "technical": {
+          "n": 0,
+          "peak_nm_mean": null,
+          "peak_nm_std": null,
+          "delta_nm_mean": null,
+          "delta_nm_std": null,
+          "intensity_mean": null,
+          "intensity_std": null,
+          "n_clipped": 0,
+          "n_passed": 0,
+          "runs": []
+        },
+        "reseat": {
+          "n": 0,
+          "peak_nm_mean": null,
+          "peak_nm_std": null,
+          "delta_nm_mean": null,
+          "delta_nm_std": null,
+          "intensity_mean": null,
+          "intensity_std": null,
+          "n_clipped": 0,
+          "n_passed": 0,
+          "runs": []
+        },
+        "other": {
+          "n": 0,
+          "peak_nm_mean": null,
+          "peak_nm_std": null,
+          "delta_nm_mean": null,
+          "delta_nm_std": null,
+          "intensity_mean": null,
+          "intensity_std": null,
+          "n_clipped": 0,
+          "n_passed": 0,
+          "runs": []
+        }
+      },
+      "gate_technical_plus_reseat": {
+        "n": 0,
+        "peak_nm_mean": null,
+        "peak_nm_std": null,
+        "delta_nm_mean": null,
+        "delta_nm_std": null,
+        "intensity_mean": null,
+        "intensity_std": null,
+        "n_clipped": 0,
+        "n_passed": 0,
+        "runs": []
+      }
+    },
+    "other": {
+      "guide_nm": null,
+      "by_replicate_kind": {
+        "sanity": {
+          "n": 0,
+          "peak_nm_mean": null,
+          "peak_nm_std": null,
+          "delta_nm_mean": null,
+          "delta_nm_std": null,
+          "intensity_mean": null,
+          "intensity_std": null,
+          "n_clipped": 0,
+          "n_passed": 0,
+          "runs": []
+        },
+        "technical": {
+          "n": 0,
+          "peak_nm_mean": null,
+          "peak_nm_std": null,
+          "delta_nm_mean": null,
+          "delta_nm_std": null,
+          "intensity_mean": null,
+          "intensity_std": null,
+          "n_clipped": 0,
+          "n_passed": 0,
+          "runs": []
+        },
+        "reseat": {
+          "n": 0,
+          "peak_nm_mean": null,
+          "peak_nm_std": null,
+          "delta_nm_mean": null,
+          "delta_nm_std": null,
+          "intensity_mean": null,
+          "intensity_std": null,
+          "n_clipped": 0,
+          "n_passed": 0,
+          "runs": []
+        },
+        "other": {
+          "n": 0,
+          "peak_nm_mean": null,
+          "peak_nm_std": null,
+          "delta_nm_mean": null,
+          "delta_nm_std": null,
+          "intensity_mean": null,
+          "intensity_std": null,
+          "n_clipped": 0,
+          "n_passed": 0,
+          "runs": []
+        }
+      },
+      "gate_technical_plus_reseat": {
+        "n": 0,
+        "peak_nm_mean": null,
+        "peak_nm_std": null,
+        "delta_nm_mean": null,
+        "delta_nm_std": null,
+        "intensity_mean": null,
+        "intensity_std": null,
+        "n_clipped": 0,
+        "n_passed": 0,
+        "runs": []
+      }
+    }
+  },
+  "published_runs": [
+    "vitamin-b-b6-20261106-115225",
+    "vitamin-b-b6-20261106-115714",
+    "vitamin-b-b6-20261106-115959",
+    "vitamin-b-b6-20261106-120244",
+    "vitamin-b-b6-20261106-120712",
+    "vitamin-b-b6-20261106-121510",
+    "vitamin-b-b6-20261106-121846",
+    "vitamin-b-folate-20261106-123859",
+    "vitamin-b-folate-20261106-124300",
+    "vitamin-b-folate-20261106-124614",
+    "vitamin-b-folate-20261106-124927",
+    "vitamin-b-folate-20261106-130821",
+    "vitamin-b-folate-20261106-131203",
+    "vitamin-b-folate-20261106-131555",
+    "vitamin-b-visible-20261106-134051"
+  ]
+}

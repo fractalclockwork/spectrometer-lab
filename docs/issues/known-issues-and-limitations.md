@@ -1,6 +1,6 @@
 # Known Issues and Device Limitations
 
-October 28, 2026 | Consolidated reference for this bench LS 55 (firmware `F1`)
+November 9, 2026 | Consolidated reference for this bench LS 55 (firmware `F1`)
 
 This document tracks hardware constraints, firmware quirks, manual discrepancies, and open software/mechanical tasks following bring-up ([../assessment/bringup-report.md](../assessment/bringup-report.md)).
 
@@ -70,7 +70,7 @@ The compartment currently holds a machined square-bore metal block on the remova
 | Side bore / port (left) | **~8 mm** |
 | Side bore / port (right) | **~3 mm** |
 
-Window orientation is recorded as horizontal × vertical so the **9.82 mm** axis aligns with the factory ~9 mm beam height. A `12.5 mm` exterior cuvette fits the ~17 mm bore with clearance. Gate D remains **open** until the block is mechanically secured, door clearance is verified with a seated 4-window UV cuvette, and any missing factory parts are accounted for—do not treat this fixture as optically equivalent to `L2250140` for sensitivity claims. Because this unit is an e-waste salvage with no accessory budget, this block and its side ports are also being evaluated as a mounting/coupling fixture for a low-cost DIY bare-fiber sample probe; see [../assessment/ls55-uv-fiber-assessment.md](../assessment/ls55-uv-fiber-assessment.md).
+Window orientation is recorded as horizontal × vertical so the **9.82 mm** axis aligns with the factory ~9 mm beam height. A `12.5 mm` exterior cuvette fits the ~17 mm bore with clearance. Gate D remains **open** until the block is mechanically secured, door clearance is verified with a seated 4-window UV cuvette, and any missing factory parts are accounted for—do not treat this fixture as optically equivalent to `L2250140` for sensitivity claims. Because this unit is an e-waste salvage with no accessory budget, this block and its side ports are also being evaluated as a mounting/coupling fixture for a low-cost DIY bare-fiber sample probe; see [../assessment/ls55-uv-fiber-assessment.md](../assessment/ls55-uv-fiber-assessment.md). The same seat is the planned cuvette position for a **folded-mirror transmission path** (`transmission_2w_mirror`): first-surface mirrors on Al set-screw blocks redirect the emission path for through-sample \(T(\lambda)\) / \(A(\lambda)\) — design notes and door-open alignment procedure in [../assessment/transmission-fold-mirror.md](../assessment/transmission-fold-mirror.md) (mirrors on order).
 
 ### Other accessories
 
@@ -98,4 +98,6 @@ Software features ([../software/features-and-roadmap.md](../software/features-an
 - [ ] **Oscilloscope isolation of Class B (`0xb5`):** If the Parallax adapter or long cable is reused, capture DB25 pin 2 on the MSO7104B simultaneously with `ttyUSB` to isolate cable vs. USB–UART bridge framing.
 - [x] **Baseline water Raman check (DIY fixture):** Series `20261103-1629` — Ex `350 nm`, Em `380–420`, `10 nm` slits, quartz + distilled water; see [../assessment/water-raman-baseline.md](../assessment/water-raman-baseline.md). Factory `500:1` / Gate D–closed redo still open.
 - [x] **Tonic-water usefulness gate (DIY fixture):** Series `20261103-194005` — Ex `350 nm`, Em `400–550`, `5 nm` slits, ~`1:450` unclipped; see [../assessment/tonic-water-baseline.md](../assessment/tonic-water-baseline.md). Full Expt 1 dilution ladder still deferred until Gate D seating is fixed.
+- [x] **Vitamin B tablet survey (DIY fixture):** Series `20261106-115225` — B6/folate go, visible B12 window null after sanity; see [../assessment/vitamin-b-baseline.md](../assessment/vitamin-b-baseline.md). Published under `data/published/vitamin-b/20261106-115225/`.
 - [ ] **Water Raman after Gate D seat fix:** Re-run the standard method once the block is secured and the cuvette has a positive seat; compare peak scatter and SNR to the DIY baseline.
+- [ ] **Transmission fold-mirror install + alignment:** When first-surface mirrors arrive, machine/fit Al set-screw blocks, run the door-open card alignment procedure in [../assessment/transmission-fold-mirror.md](../assessment/transmission-fold-mirror.md), and record pass criteria before any quantitative \(A(\lambda)\).

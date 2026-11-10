@@ -207,3 +207,180 @@ def build_run_sidecar(
         errors=list(errors or []),
         extra=dict(extra or {}),
     )
+
+
+def repo_relpath(path: Path | str | None, repo_root: Path) -> Optional[str]:
+    """Return a POSIX path relative to ``repo_root`` when possible."""
+    if path is None:
+        return None
+    p = Path(path)
+    root = Path(repo_root).resolve()
+    try:
+        resolved = p.resolve()
+    except OSError:
+        resolved = p
+    try:
+        return resolved.relative_to(root).as_posix()
+    except ValueError:
+        return Path(path).as_posix()
+
+
+def _sample_dict_from_legacy(legacy: dict[str, Any]) -> dict[str, Any]:
+    sample = legacy.get("sample")
+    if isinstance(sample, dict):
+        return dict(sample)
+    out = asdict(SampleMetadata())
+    if isinstance(sample, str):
+        out["sample_id"] = sample
+        out["solvent"] = sample
+    if legacy.get("dilution") is not None:
+        out["dilution"] = str(legacy.get("dilution"))
+    if legacy.get("extract") is not None:
+        out["concentration"] = str(legacy.get("extract"))
+    return out
+
+
+def finalize_experiment_sidecar(
+    legacy: dict[str, Any],
+    *,
+    repo_root: Path,
+    geometry: str = "right_angle_4w",
+    method_name: Optional[str] = None,
+    script_name: Optional[str] = None,
+    strip_spectra: bool = False,
+) -> dict[str, Any]:
+    """
+    Upgrade a flat experiment/freepath JSON dict to roadmap §7 shape.
+
+    Preserves summarize-script aliases (``settings``, ``peaks``, ``snr``,
+    ``csv``, ``png``, ``blank_csv``, ``clipped``, …) at the top level via
+    ``RunSidecar.extra``.
+    """
+    if legacy.get("schema_version") == "1.0" and "ls55_optics" in legacy:
+        # Already §7 — rewrite artifact paths to repo-relative when possible.
+        data = dict(legacy)
+        arts = dict(data.get("artifacts") or {})
+        for key in ("csv", "png", "raw_log", "blank_csv"):
+            if arts.get(key):
+                arts[key] = repo_relpath(arts[key], repo_root) or arts[key]
+            if data.get(key):
+                data[key] = repo_relpath(data[key], repo_root) or data[key]
+        review = dict(data.get("review_analysis") or {})
+        if review.get("blank_csv"):
+            review["blank_csv"] = (
+                repo_relpath(review["blank_csv"], repo_root) or review["blank_csv"]
+            )
+            data["review_analysis"] = review
+        data["artifacts"] = arts
+        return data
+
+    settings = dict(legacy.get("settings") or {})
+    blank_csv = legacy.get("blank_csv")
+    csv_path = legacy.get("csv")
+    png_path = legacy.get("png")
+    raw_log = legacy.get("raw_log")
+    peaks = legacy.get("peaks") or []
+    peak = legacy.get("peak")
+    snr = legacy.get("snr")
+    if peak is None and isinstance(snr, dict):
+        peak = {
+            "observed_nm": snr.get("peak_nm"),
+            "observed_intensity": snr.get("peak_intensity"),
+            "guide_nm": None,
+        }
+    absolute_snr = None
+    if isinstance(snr, dict) and snr.get("snr") is not None:
+        absolute_snr = float(snr["snr"])
+    elif isinstance(snr, (int, float)):
+        absolute_snr = float(snr)
+
+    sample_cfg = _sample_dict_from_legacy(legacy)
+    review = ReviewAnalysis(
+        blank_csv=repo_relpath(blank_csv, repo_root) if blank_csv else None,
+        guide_nm=(legacy.get("expected") or {}).get("guide_nm"),
+        half_window_nm=(legacy.get("expected") or {}).get("half_window_nm"),
+        noise_lo_nm=(snr or {}).get("noise_lo_nm") if isinstance(snr, dict) else None,
+        noise_hi_nm=(snr or {}).get("noise_hi_nm") if isinstance(snr, dict) else None,
+        peak=peak if isinstance(peak, dict) else None,
+        absolute_snr=absolute_snr,
+        clipped=bool(legacy.get("clipped")),
+        overload_0107=any("0107" in str(w) for w in (legacy.get("warnings") or [])),
+    )
+
+    artifacts = {
+        "csv": repo_relpath(csv_path, repo_root) if csv_path else None,
+        "png": repo_relpath(png_path, repo_root) if png_path else None,
+        "raw_log": repo_relpath(raw_log, repo_root) if raw_log else None,
+        "blank_csv": repo_relpath(blank_csv, repo_root) if blank_csv else None,
+    }
+    artifacts = {k: v for k, v in artifacts.items() if v is not None}
+    if raw_log:
+        digest = sha256_file(Path(raw_log))
+        if digest:
+            artifacts["raw_log_sha256"] = digest
+
+    # Backward-compatible top-level aliases for summarize_* / notebooks.
+    extra: dict[str, Any] = {
+        "settings": settings,
+        "baud": legacy.get("baud"),
+        "expected": legacy.get("expected"),
+        "blank_csv": artifacts.get("blank_csv"),
+        "csv": artifacts.get("csv"),
+        "png": artifacts.get("png"),
+        "raw_log": artifacts.get("raw_log"),
+        "peaks": peaks,
+        "peak": peak,
+        "snr": snr,
+        "clipped": legacy.get("clipped"),
+        "max_abs_intensity": legacy.get("max_abs_intensity"),
+        "postprocess_errors": legacy.get("postprocess_errors") or [],
+        "stage2_pass": legacy.get("stage2_pass"),
+        "compartment_closed": legacy.get("compartment_closed"),
+        "es_before": legacy.get("es_before"),
+        "es_after": legacy.get("es_after"),
+        "restored": legacy.get("restored"),
+    }
+    if legacy.get("dilution") is not None:
+        extra["dilution"] = legacy.get("dilution")
+    if legacy.get("window") is not None:
+        extra["window"] = legacy.get("window")
+    if legacy.get("extract") is not None:
+        extra["extract"] = legacy.get("extract")
+    if not strip_spectra:
+        if legacy.get("dark") is not None:
+            extra["dark"] = legacy.get("dark")
+        if legacy.get("empty_on") is not None:
+            extra["empty_on"] = legacy.get("empty_on")
+        if legacy.get("transactions") is not None:
+            extra["transactions"] = legacy.get("transactions")
+    else:
+        # Compact publish form: drop spectrum arrays / hex dumps.
+        extra["transactions"] = [
+            {
+                "command": t.get("command"),
+                "initial_code": t.get("initial_code"),
+                "final_code": t.get("final_code"),
+            }
+            for t in (legacy.get("transactions") or [])
+            if isinstance(t, dict)
+        ]
+
+    experiment = str(legacy.get("experiment") or "freepath")
+    side = build_run_sidecar(
+        experiment=experiment,
+        method_name=method_name or experiment,
+        series_id=legacy.get("series_id"),
+        replicate_kind=legacy.get("replicate_kind"),
+        passed=legacy.get("passed"),
+        script_name=script_name,
+        optics=settings,
+        optical_path=OpticalPathConfig(geometry=geometry),
+        sample=sample_cfg,
+        review=review,
+        artifacts=artifacts,
+        repo_root=repo_root,
+        warnings=list(legacy.get("warnings") or []),
+        errors=list(legacy.get("errors") or []),
+        extra=extra,
+    )
+    return side.to_dict()

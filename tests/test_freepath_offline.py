@@ -92,6 +92,9 @@ def test_cli_freepath_fixture(tmp_path):
     assert summaries
     summary = json.loads(summaries[0].read_text(encoding="utf-8"))
     assert summary["passed"] is True
+    assert summary["schema_version"] == "1.0"
+    assert summary["experiment"] == "freepath"
+    assert summary["optical_path_config"]["geometry"] == "free_path"
     assert summary["csv"]
     assert summary["png"]
     assert Path(summary["csv"]).is_file()

@@ -117,15 +117,19 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if data.get("series_id") != args.series_id:
             continue
-        settings = data.get("settings") or {}
+        settings = data.get("settings") or data.get("ls55_optics") or {}
         peak = _peak_from_summary(data)
+        clipped = data.get("clipped")
+        if clipped is None:
+            clipped = (data.get("review_analysis") or {}).get("clipped")
+        dilution = data.get("dilution") or (data.get("sample") or {}).get("dilution")
         matched.append(
             {
                 "path": str(path),
                 "replicate_kind": data.get("replicate_kind"),
-                "dilution": data.get("dilution"),
+                "dilution": dilution,
                 "passed": bool(data.get("passed")),
-                "clipped": bool(data.get("clipped")),
+                "clipped": bool(clipped),
                 "settings": {
                     "ex_nm": settings.get("ex_nm"),
                     "em_lo": settings.get("em_lo"),

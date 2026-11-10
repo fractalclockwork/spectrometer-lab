@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0",
+  "experiment": "tonic-water",
+  "method_name": "tonic-water",
+  "series_id": "20261103-194005",
+  "replicate_kind": "reseat",
+  "passed": true,
+  "provenance": {
+    "utc": "2026-11-10T00:08:45.281323+00:00",
+    "operator": null,
+    "git_commit": "66ba556",
+    "script_name": "scripts/publish_series.py",
+    "instrument_model": "55",
+    "firmware": null,
+    "serial": null
+  },
+  "ls55_optics": {
+    "ex_nm": 350.0,
+    "em_lo": 400.0,
+    "em_hi": 550.0,
+    "interval_nm": 2.0,
+    "speed": 120,
+    "slit_nm": 5.0,
+    "mx": 1
+  },
+  "optical_path_config": {
+    "geometry": "right_angle_4w",
+    "holder_id": null,
+    "cuvette_windows": null,
+    "cuvette_material": null,
+    "path_length_mm": null,
+    "fiber_id": null,
+    "notes": null
+  },
+  "excitation_source_config": {
+    "source_type": "internal_xe",
+    "interlock_ok": null,
+    "notes": null
+  },
+  "auxiliary_state": {},
+  "sample": {
+    "sample_id": "tonic water ~1:450",
+    "solvent": "tonic water ~1:450",
+    "dilution": "~1:450",
+    "concentration": null,
+    "temperature_c": null,
+    "a_ex": null,
+    "a_em": null
+  },
+  "review_analysis": {
+    "blank_csv": "data/published/tonic-water/20261103-194005/blanks/freepath-20261103-190859.csv",
+    "guide_nm": 450.0,
+    "half_window_nm": 25.0,
+    "noise_lo_nm": null,
+    "noise_hi_nm": null,
+    "wing_left": null,
+    "wing_right": null,
+    "peak": {
+      "observed_nm": 442.0,
+      "observed_intensity": 134582.0,
+      "delta_nm": -8.0,
+      "guide_nm": 450.0
+    },
+    "absolute_snr": null,
+    "contrast_snr": null,
+    "clipped": false,
+    "overload_0107": false
+  },
+  "artifacts": {
+    "csv": "data/published/tonic-water/20261103-194005/tonic-water-20261103-195216.csv",
+    "blank_csv": "data/published/tonic-water/20261103-194005/blanks/freepath-20261103-190859.csv"
+  },
+  "warnings": [],
+  "errors": [],
+  "settings": {
+    "ex_nm": 350.0,
+    "em_lo": 400.0,
+    "em_hi": 550.0,
+    "interval_nm": 2.0,
+    "speed": 120,
+    "slit_nm": 5.0,
+    "mx": 1
+  },
+  "baud": 9600,
+  "expected": {
+    "feature": "quinine emission",
+    "guide_nm": 450.0,
+    "ex_nm": 350.0,
+    "half_window_nm": 25.0
+  },
+  "blank_csv": "data/published/tonic-water/20261103-194005/blanks/freepath-20261103-190859.csv",
+  "csv": "data/published/tonic-water/20261103-194005/tonic-water-20261103-195216.csv",
+  "png": null,
+  "raw_log": null,
+  "peaks": [
+    {
+      "label": "Quinine ~450 (max)",
+      "guide_nm": 450.0,
+      "observed_nm": 442.0,
+      "observed_intensity": 134582.0
+    }
+  ],
+  "peak": {
+    "observed_nm": 442.0,
+    "observed_intensity": 134582.0,
+    "delta_nm": -8.0,
+    "guide_nm": 450.0
+  },
+  "snr": null,
+  "clipped": false,
+  "max_abs_intensity": 163032,
+  "postprocess_errors": [],
+  "stage2_pass": true,
+  "compartment_closed": true,
+  "es_before": 1,
+  "es_after": 1,
+  "restored": true,
+  "dilution": "~1:450",
+  "transactions": [
+    {
+      "command": "$AB",
+      "initial_code": "0002",
+      "final_code": "0002"
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$GM",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SX",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SM",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$DT 0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$MX 1",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$AL 400.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$AH 550.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SI 2.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SS 120",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$GM 350.0,400.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SX 5.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SM 5.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$ES 1",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SC 1",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$ES 0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SC 1",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$ES 1",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$GM 350.0,550.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SX 5.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    },
+    {
+      "command": "$SM 5.0",
+      "initial_code": "0000",
+      "final_code": "0000"
+    }
+  ]
+}

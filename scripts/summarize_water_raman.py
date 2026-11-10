@@ -116,9 +116,13 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if data.get("series_id") != args.series_id:
             continue
-        settings = data.get("settings") or {}
+        settings = data.get("settings") or data.get("ls55_optics") or {}
         peak = _peak_from_summary(data)
         snr_block = data.get("snr") or {}
+        if not snr_block and isinstance(data.get("review_analysis"), dict):
+            abs_snr = data["review_analysis"].get("absolute_snr")
+            if abs_snr is not None:
+                snr_block = {"snr": abs_snr}
         snr_val = snr_block.get("snr") if isinstance(snr_block, dict) else None
         matched.append(
             {

@@ -124,7 +124,7 @@ uv run python scripts/run_tonic_water_serial.py \
   --guide 410 --half-window 15
 ```
 
-Outputs land in `logs/tonic-water/`: raw serial log, JSON sidecar (settings, blank, peaks, dilution, clip flag, replicate tags), CSV (`wavelength_nm,sample_on,blank,corrected`), and annotated PNG.
+Outputs land in `logs/tonic-water/` (gitignored working copy): raw serial log, §7 JSON sidecar (relative artifact paths; settings/peaks/dilution aliases), CSV (`wavelength_nm,sample_on,blank,corrected`), and annotated PNG. Publish a closed series with `uv run python scripts/publish_series.py --experiment tonic-water` → `data/published/tonic-water/<series_id>/`.
 
 ---
 

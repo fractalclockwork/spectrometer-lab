@@ -168,7 +168,9 @@ def test_cli_water_raman_fixture(tmp_path):
     summary = json.loads(summaries[0].read_text(encoding="utf-8"))
     assert summary["passed"] is True
     assert summary["experiment"] == "water-raman"
-    assert summary["sample"] == "distilled water"
+    assert summary["schema_version"] == "1.0"
+    assert summary["sample"]["sample_id"] == "distilled water"
+    assert summary["optical_path_config"]["geometry"] == "right_angle_4w"
     assert summary["replicate_kind"] == "sanity"
     assert summary["series_id"] == "fixture-test"
     assert summary["csv"]

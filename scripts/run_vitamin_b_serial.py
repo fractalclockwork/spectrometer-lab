@@ -22,6 +22,7 @@ from ls55.plot_spectrum import (
     subtract_blank,
     write_corrected_csv,
 )
+from ls55.sidecar import finalize_experiment_sidecar
 from ls55.transactions import TransactionEngine
 from ls55.transport import FakeTransport, LoggingTransport, SerialTransport
 
@@ -378,13 +379,20 @@ def main(argv: list[str] | None = None) -> int:
             if "errors" in summary:
                 summary["errors"] = result.errors
 
-    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(summary, indent=2))
+    sidecar = finalize_experiment_sidecar(
+        summary,
+        repo_root=REPO_ROOT,
+        geometry="right_angle_4w",
+        method_name=f"vitamin-b-{args.window}",
+        script_name="scripts/run_vitamin_b_serial.py",
+    )
+    summary_path.write_text(json.dumps(sidecar, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(sidecar, indent=2))
     print(f"raw_log={raw_log}", file=sys.stderr)
     print(f"summary={summary_path}", file=sys.stderr)
-    if summary["csv"]:
+    if sidecar.get("csv"):
         print(f"csv={csv_path}", file=sys.stderr)
-    if summary["png"]:
+    if sidecar.get("png"):
         print(f"png={png_path}", file=sys.stderr)
 
     if result.passed and not summary["postprocess_errors"]:

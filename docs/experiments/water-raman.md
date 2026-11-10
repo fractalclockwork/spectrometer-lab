@@ -110,7 +110,7 @@ uv run python scripts/run_water_raman_serial.py \
   --em-lo 400 --em-hi 550
 ```
 
-Outputs land in `logs/water-raman/`: raw serial log, JSON sidecar (settings, blank, peaks, SNR, replicate tags), CSV (`wavelength_nm,sample_on,blank,corrected`), and annotated PNG.
+Outputs land in `logs/water-raman/` (gitignored working copy): raw serial log, §7 JSON sidecar (relative artifact paths; settings/peaks/SNR aliases), CSV (`wavelength_nm,sample_on,blank,corrected`), and annotated PNG. Publish a closed series with `uv run python scripts/publish_series.py --experiment water-raman` → `data/published/water-raman/<series_id>/`.
 
 ---
 

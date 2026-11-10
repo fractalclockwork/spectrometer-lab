@@ -159,7 +159,7 @@ uv run python scripts/run_vitamin_b_serial.py \
   --ex 350 --em-lo 400 --em-hi 550 --guide 410 --half-window 15
 ```
 
-Outputs land in `logs/vitamin-b/`: raw serial log, JSON sidecar (window, extract, settings, blank, peaks, clip flag, replicate tags), CSV (`wavelength_nm,sample_on,blank,corrected`), and annotated PNG.
+Outputs land in `logs/vitamin-b/` (gitignored working copy): raw serial log, §7 JSON sidecar (relative artifact paths; window/extract/peaks aliases), CSV (`wavelength_nm,sample_on,blank,corrected`), and annotated PNG. Publish a closed series with `uv run python scripts/publish_series.py --experiment vitamin-b` → `data/published/vitamin-b/<series_id>/`.
 
 ---
 

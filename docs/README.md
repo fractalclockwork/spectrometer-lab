@@ -1,0 +1,32 @@
+# Documentation index
+
+| Category | Path | Role |
+| --- | --- | --- |
+| **Reference** | [reference/](reference/) | Stable RS-232 protocol and instrument specs |
+| **Issues** | [issues/](issues/) | Known limitations, serial-glitch taxonomy, open TODOs |
+| **Software** | [software/](software/) | Features/roadmap and Stage 0/1 operator sign-off |
+| **Experiments** | [experiments/](experiments/) | Procedures / SOPs / CLI recipes |
+| **Assessment** | [assessment/](assessment/) | Bench results, DIY baselines, fixture design notes |
+| **Talks** | [talks/](talks/) | Presentation materials |
+| **Vendor** | [vendor/](vendor/) | How to obtain manuals locally (PDFs gitignored) |
+
+Published measurement series (CSV + §7 sidecars): [`../data/`](../data/).
+
+## Start here
+
+1. Status + install: [../README.md](../README.md)
+2. Roadmap: [software/features-and-roadmap.md](software/features-and-roadmap.md)
+3. Structure review: [assessment/project-structure-review.md](assessment/project-structure-review.md)
+4. Known issues: [issues/known-issues-and-limitations.md](issues/known-issues-and-limitations.md)
+
+## Assessment highlights
+
+| Document | Topic |
+| --- | --- |
+| [assessment/bringup-report.md](assessment/bringup-report.md) | Hardware bring-up Stages 1–3 |
+| [assessment/water-raman-baseline.md](assessment/water-raman-baseline.md) | DIY water Raman go/no-go |
+| [assessment/tonic-water-baseline.md](assessment/tonic-water-baseline.md) | Tonic-water usefulness gate |
+| [assessment/vitamin-b-baseline.md](assessment/vitamin-b-baseline.md) | B6 / folate / visible survey |
+| [assessment/transmission-fold-mirror.md](assessment/transmission-fold-mirror.md) | Stage 4+ fold-mirror \(T/A\) fixture |
+| [assessment/ls55-uv-fiber-assessment.md](assessment/ls55-uv-fiber-assessment.md) | DIY UV fiber probe |
+| [assessment/project-structure-review.md](assessment/project-structure-review.md) | Repo / data layout review |

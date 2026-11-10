@@ -82,6 +82,8 @@ def test_transmission_absorbance():
 
 
 def test_sidecar_builder(tmp_path):
+    from ls55 import build_run_sidecar as exported_builder
+
     side = build_run_sidecar(
         experiment="tonic-water",
         method_name="tonic_quinine",
@@ -97,6 +99,7 @@ def test_sidecar_builder(tmp_path):
     assert data["provenance"]["instrument_model"] == "55"
     assert data["ls55_optics"]["ex_nm"] == 350.0
     assert data["optical_path_config"]["geometry"] == "right_angle_4w"
+    assert exported_builder is build_run_sidecar
 
 
 def test_discover_includes_dashboard_scans(tmp_path):

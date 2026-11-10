@@ -24,6 +24,7 @@ from ls55.service import LS55Service
 REPO_ROOT = Path(__file__).resolve().parents[2]
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 DEFAULT_LOGS = REPO_ROOT / "logs"
+DEFAULT_PUBLISHED = REPO_ROOT / "data" / "published"
 
 
 class ConnectBody(BaseModel):
@@ -270,25 +271,40 @@ def create_app(
         except Exception as exc:
             raise HTTPException(400, str(exc)) from exc
 
+    published = (
+        REPO_ROOT / "data" / "published"
+        if (REPO_ROOT / "data" / "published").is_dir()
+        else DEFAULT_PUBLISHED
+    )
+
     @app.get("/api/runs")
     async def api_runs() -> dict[str, Any]:
-        return {"runs": discover_logged_runs(logs)}
+        return {
+            "runs": discover_logged_runs(logs, published_root=published),
+        }
 
     @app.get("/api/blanks")
     async def api_blanks() -> dict[str, Any]:
-        return {"blanks": discover_blank_candidates(logs)}
+        return {
+            "blanks": discover_blank_candidates(logs, published_root=published),
+        }
 
     @app.get("/api/runs/{run_id}")
     async def api_run_detail(run_id: str) -> dict[str, Any]:
-        for run in discover_logged_runs(logs):
+        for run in discover_logged_runs(logs, published_root=published):
             if run["run_id"] == run_id:
                 path = Path(run["path"])
                 data = json.loads(path.read_text(encoding="utf-8"))
                 spectrum = None
                 csv_path = run.get("csv")
-                if csv_path and Path(csv_path).is_file():
-                    wl, inten = load_spectrum_csv(Path(csv_path))
-                    spectrum = {"wavelength_nm": wl, "intensity": inten}
+                spectrum = None
+                if csv_path:
+                    candidate = Path(csv_path)
+                    if not candidate.is_file():
+                        candidate = REPO_ROOT / csv_path
+                    if candidate.is_file():
+                        wl, inten = load_spectrum_csv(candidate)
+                        spectrum = {"wavelength_nm": wl, "intensity": inten}
                 return {"run": run, "sidecar": data, "spectrum": spectrum}
         raise HTTPException(404, f"run not found: {run_id}")
 

@@ -123,6 +123,7 @@ def test_cli_vitamin_b_fixture(tmp_path):
     summary = json.loads(summaries[0].read_text(encoding="utf-8"))
     assert summary["passed"] is True
     assert summary["experiment"] == "vitamin-b"
+    assert summary["schema_version"] == "1.0"
     assert summary["window"] == "b6"
     assert summary["extract"] == "1 tab/100 mL"
     assert summary["replicate_kind"] == "sanity"
@@ -130,6 +131,7 @@ def test_cli_vitamin_b_fixture(tmp_path):
     assert summary["clipped"] is False
     assert summary["expected"]["guide_nm"] == 410.0
     assert summary["settings"]["ex_nm"] == 350.0
+    assert summary["ls55_optics"]["ex_nm"] == 350.0
     assert summary["csv"]
     assert summary["png"]
     assert summary["peaks"]

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "series": [
+    {
+      "experiment": "tonic-water",
+      "series_id": "20261103-194005",
+      "status": "diy_baseline",
+      "geometry": "right_angle_4w",
+      "path": "data/published/tonic-water/20261103-194005",
+      "summary_path": "data/published/tonic-water/20261103-194005/20261103-194005-summary.json",
+      "assessment": "docs/assessment/tonic-water-baseline.md",
+      "figures": "docs/assessment/figures/tonic-water-20261103-194005",
+      "n_runs": 7
+    },
+    {
+      "experiment": "vitamin-b",
+      "series_id": "20261106-115225",
+      "status": "diy_baseline",
+      "geometry": "right_angle_4w",
+      "path": "data/published/vitamin-b/20261106-115225",
+      "summary_path": "data/published/vitamin-b/20261106-115225/20261106-115225-summary.json",
+      "assessment": "docs/assessment/vitamin-b-baseline.md",
+      "figures": "docs/assessment/figures/vitamin-b-20261106-115225",
+      "n_runs": 15
+    },
+    {
+      "experiment": "water-raman",
+      "series_id": "20261103-1629",
+      "status": "diy_baseline",
+      "geometry": "right_angle_4w",
+      "path": "data/published/water-raman/20261103-1629",
+      "summary_path": "data/published/water-raman/20261103-1629/20261103-1629-summary.json",
+      "assessment": "docs/assessment/water-raman-baseline.md",
+      "figures": "docs/assessment/figures/water-raman-20261103",
+      "n_runs": 11
+    }
+  ]
+}

@@ -387,85 +387,132 @@ def recompute_run_review(
     )
 
 
+_DEFAULT_RUN_GLOBS: tuple[str, ...] = (
+    "freepath/*.json",
+    "water-raman/*.json",
+    "tonic-water/*.json",
+    "vitamin-b/*.json",
+    "scans/*.json",
+    "dashboard/scans/*.json",
+)
+
+_DEFAULT_BLANK_GLOBS: tuple[str, ...] = (
+    "freepath/*.csv",
+    "water-raman/*.csv",
+    "tonic-water/*.csv",
+    "vitamin-b/*.csv",
+    "scans/*.csv",
+    "dashboard/scans/*.csv",
+)
+
+_PUBLISHED_RUN_GLOBS: tuple[str, ...] = (
+    "*/*/*.json",
+)
+_PUBLISHED_BLANK_GLOBS: tuple[str, ...] = (
+    "*/*/blanks/*.csv",
+    "*/*/*.csv",
+)
+
+
+def _index_run_sidecar(path: Path) -> Optional[dict[str, Any]]:
+    if path.name.endswith("-summary.json"):
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    arts = data.get("artifacts") or {}
+    review = data.get("review_analysis") or {}
+    return {
+        "run_id": path.stem,
+        "path": str(path),
+        "experiment": data.get("experiment"),
+        "series_id": data.get("series_id"),
+        "replicate_kind": data.get("replicate_kind"),
+        "passed": data.get("passed"),
+        "dilution": data.get("dilution")
+        or (data.get("sample") or {}).get("dilution"),
+        "settings": data.get("settings") or data.get("ls55_optics") or {},
+        "csv": data.get("csv") or arts.get("csv"),
+        "png": data.get("png") or arts.get("png"),
+        "peak": data.get("peak") or review.get("peak"),
+        "clipped": data.get("clipped")
+        if "clipped" in data
+        else review.get("clipped"),
+    }
+
+
 def discover_logged_runs(
     logs_root: Path,
     *,
-    glob_patterns: Sequence[str] = (
-        "freepath/*.json",
-        "water-raman/*.json",
-        "tonic-water/*.json",
-        "scans/*.json",
-        "dashboard/scans/*.json",
-    ),
+    glob_patterns: Sequence[str] = _DEFAULT_RUN_GLOBS,
+    published_root: Path | None = None,
+    published_globs: Sequence[str] = _PUBLISHED_RUN_GLOBS,
 ) -> list[dict[str, Any]]:
-    """Index run sidecars under ``logs/`` (skips *-summary.json)."""
-    root = Path(logs_root)
+    """Index run sidecars under ``logs/`` and optional ``data/published/``.
+
+    Published runs are listed first. Skips ``*-summary.json``.
+    """
     runs: list[dict[str, Any]] = []
-    if not root.is_dir():
-        return runs
     seen: set[Path] = set()
-    for pattern in glob_patterns:
-        for path in sorted(root.glob(pattern)):
-            if path in seen or path.name.endswith("-summary.json"):
-                continue
-            seen.add(path)
-            try:
-                data = json.loads(path.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                continue
-            if not isinstance(data, dict):
-                continue
-            runs.append(
-                {
-                    "run_id": path.stem,
-                    "path": str(path),
-                    "experiment": data.get("experiment"),
-                    "series_id": data.get("series_id"),
-                    "replicate_kind": data.get("replicate_kind"),
-                    "passed": data.get("passed"),
-                    "dilution": data.get("dilution"),
-                    "settings": data.get("settings") or data.get("ls55_optics") or {},
-                    "csv": (data.get("csv") or (data.get("artifacts") or {}).get("csv")),
-                    "png": (data.get("png") or (data.get("artifacts") or {}).get("png")),
-                    "peak": data.get("peak")
-                    or (data.get("review_analysis") or {}).get("peak"),
-                    "clipped": data.get("clipped")
-                    or (data.get("review_analysis") or {}).get("clipped"),
-                }
-            )
+
+    def _consume(root: Path, patterns: Sequence[str]) -> None:
+        if not root.is_dir():
+            return
+        for pattern in patterns:
+            for path in sorted(root.glob(pattern)):
+                resolved = path.resolve()
+                if resolved in seen:
+                    continue
+                indexed = _index_run_sidecar(path)
+                if indexed is None:
+                    continue
+                seen.add(resolved)
+                runs.append(indexed)
+
+    if published_root is not None:
+        _consume(Path(published_root), published_globs)
+    _consume(Path(logs_root), glob_patterns)
     return runs
 
 
 def discover_blank_candidates(
     logs_root: Path,
     *,
-    glob_patterns: Sequence[str] = (
-        "freepath/*.csv",
-        "water-raman/*.csv",
-        "tonic-water/*.csv",
-        "scans/*.csv",
-        "dashboard/scans/*.csv",
-    ),
+    glob_patterns: Sequence[str] = _DEFAULT_BLANK_GLOBS,
+    published_root: Path | None = None,
+    published_globs: Sequence[str] = _PUBLISHED_BLANK_GLOBS,
 ) -> list[dict[str, Any]]:
     """List CSV files that can serve as blank / I0 references."""
-    root = Path(logs_root)
     out: list[dict[str, Any]] = []
-    if not root.is_dir():
-        return out
-    for pattern in glob_patterns:
-        for path in sorted(root.glob(pattern)):
-            # Prefer freepath / corrected shapes; skip if unreadable later.
-            meta: dict[str, Any] = {"path": str(path), "name": path.name}
-            sidecar = path.with_suffix(".json")
-            if sidecar.is_file():
-                try:
-                    data = json.loads(sidecar.read_text(encoding="utf-8"))
-                    settings = data.get("settings") or data.get("ls55_optics") or {}
-                    meta["settings"] = settings
-                    meta["experiment"] = data.get("experiment")
-                except (OSError, json.JSONDecodeError):
-                    pass
-            out.append(meta)
+    seen: set[Path] = set()
+
+    def _consume(root: Path, patterns: Sequence[str]) -> None:
+        if not root.is_dir():
+            return
+        for pattern in patterns:
+            for path in sorted(root.glob(pattern)):
+                resolved = path.resolve()
+                if resolved in seen:
+                    continue
+                seen.add(resolved)
+                meta: dict[str, Any] = {"path": str(path), "name": path.name}
+                sidecar = path.with_suffix(".json")
+                if sidecar.is_file():
+                    try:
+                        data = json.loads(sidecar.read_text(encoding="utf-8"))
+                        settings = data.get("settings") or data.get("ls55_optics") or {}
+                        meta["settings"] = settings
+                        meta["experiment"] = data.get("experiment")
+                    except (OSError, json.JSONDecodeError):
+                        pass
+                out.append(meta)
+
+    if published_root is not None:
+        _consume(Path(published_root), published_globs)
+    _consume(Path(logs_root), glob_patterns)
     return out
 
 

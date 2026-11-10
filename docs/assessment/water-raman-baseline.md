@@ -28,10 +28,10 @@ The photon path is real. The dominant limitation is mechanical (loose ~17 mm bor
 | --- | --- |
 | Sample | Distilled water in 4-window UV quartz cuvette (condensate-collected water; not sealed-bottle DI) |
 | Holder | Unanodized Al square-bore block; black gaffer tape on exterior; cuvette sits loosely |
-| Blank | Matched freepath empty compartment, same Ex/slits/speed/step: `logs/freepath/freepath-20261103-162601.csv` |
+| Blank | Matched freepath empty compartment, same Ex/slits/speed/step: `data/published/water-raman/20261103-1629/blanks/freepath-20261103-162601.csv` |
 | Series | `20261103-1629` — 1 sanity + 5 technical + 5 reseated |
-| Artifacts | `logs/water-raman/` (gitignored); summary `logs/water-raman/20261103-1629-summary.json` |
-| Software | `scripts/run_water_raman_serial.py`, `scripts/summarize_water_raman.py` |
+| Artifacts | Published: [`data/published/water-raman/20261103-1629/`](../../data/published/water-raman/20261103-1629/); summary `…/20261103-1629-summary.json`. Local working copy: `logs/water-raman/` (gitignored) |
+| Software | `scripts/run_water_raman_serial.py`, `scripts/summarize_water_raman.py`, `scripts/publish_series.py` |
 
 SNR in the runner is `peak_intensity / rms(noise)` on blank-corrected counts with noise in `410–420 nm`. That metric uses absolute peak height and is **flattering** relative to Raman contrast above continuum (~2.5–3k residual counts on a ~14–19k floor).
 

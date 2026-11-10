@@ -15,6 +15,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from ls55.freepath import run_freepath
 from ls55.plot_spectrum import plot_freepath_comparison, write_freepath_csv
+from ls55.sidecar import finalize_experiment_sidecar
 from ls55.transactions import TransactionEngine
 from ls55.transport import FakeTransport, LoggingTransport, SerialTransport
 
@@ -114,6 +115,7 @@ def main(argv: list[str] | None = None) -> int:
         transport.close()
 
     summary = result.to_dict()
+    summary["experiment"] = "freepath"
     summary["baud"] = args.baud
     summary["raw_log"] = str(raw_log)
     summary["csv"] = None
@@ -138,13 +140,20 @@ def main(argv: list[str] | None = None) -> int:
             summary["csv"] = str(csv_path)
             summary["png"] = str(png_path)
 
-    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(summary, indent=2))
+    sidecar = finalize_experiment_sidecar(
+        summary,
+        repo_root=REPO_ROOT,
+        geometry="free_path",
+        method_name="freepath",
+        script_name="scripts/run_freepath_serial.py",
+    )
+    summary_path.write_text(json.dumps(sidecar, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(sidecar, indent=2))
     print(f"raw_log={raw_log}", file=sys.stderr)
     print(f"summary={summary_path}", file=sys.stderr)
-    if summary["csv"]:
+    if sidecar.get("csv"):
         print(f"csv={csv_path}", file=sys.stderr)
-    if summary["png"]:
+    if sidecar.get("png"):
         print(f"png={png_path}", file=sys.stderr)
 
     if result.passed:

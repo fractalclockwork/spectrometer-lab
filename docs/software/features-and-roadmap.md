@@ -50,7 +50,7 @@ Full bounds: [../reference/instrument-specs.md](../reference/instrument-specs.md
 
 - **Excitation correction (firmware):** Rhodamine table via `$CX 1` (default); `$CR` regenerates. Scans return `0111` if `$CX 1` without a valid table.
 - **Emission correction (host, Stage 3):** Host curve from SRM glass / calibrated source / published reference spectrum; apply only when requested.
-- **In-situ absorbance (Stage 4+, 2-window + fold mirror):** Synchronous $\Delta\lambda = 0$ yields $T = I/I_0$ and $A = -\log_{10}(I/I_0)$ for IFE inputs.
+- **In-situ absorbance (Stage 4+, 2-window + fold mirror):** Synchronous $\Delta\lambda = 0$ yields $T = I/I_0$ and $A = -\log_{10}(I/I_0)$ for IFE inputs. Fixture notes and door-open alignment: [../assessment/transmission-fold-mirror.md](../assessment/transmission-fold-mirror.md).
 
 ---
 
@@ -147,7 +147,7 @@ Treat the LS 55 as the **spectrometer core** (monochromators + PMT + compartment
 
 | Extension | Role | Integration notes |
 | --- | --- | --- |
-| **2-window + fold mirror** | In-compartment $T(\lambda)$, $A(\lambda)$ | $\Delta\lambda=0$ sync / stepped equal λ; `$FW` `1% T` if needed; IFE inputs |
+| **2-window + fold mirror** | In-compartment $T(\lambda)$, $A(\lambda)$ | $\Delta\lambda=0$ sync / stepped equal λ; `$FW` `1% T` if needed; IFE inputs; design + alignment: [../assessment/transmission-fold-mirror.md](../assessment/transmission-fold-mirror.md) |
 | **UV fiber probe** | Remote launch/collect | Square-bore block ports; see [../assessment/ls55-uv-fiber-assessment.md](../assessment/ls55-uv-fiber-assessment.md) |
 | **Stirrer** | Mix / settle before acquire | `pre_acquire` hooks (`stir_rpm`, `mix_s`, `settle_s`) |
 | **Autosampler / sipper** | Vial or flow indexing | USB/serial or rear 15-pin / remote-start |

@@ -29,10 +29,10 @@ Photon path and fluorescence mode are real for the UV/blue windows. Cyanocobalam
 | --- | --- |
 | Sample | One dietary-supplement tablet (B6, folic acid, 1000 µg B12, red dye, lactose, natural flavor, acacia); aqueous extract recorded as **`light-red`** (volume not stated — do not invent `1 tab/100 mL`) |
 | Holder | Unanodized Al square-bore block; loose 12.5 mm cuvette seat (same DIY fixture as water Raman / tonic) |
-| Blanks (matched water, same cuvette / orientation) | B6 `logs/freepath/freepath-20261106-114626.csv`; folate `…-122606.csv`; visible `…-133432.csv` |
+| Blanks (matched water, same cuvette / orientation) | Under `data/published/vitamin-b/20261106-115225/blanks/`: B6 `freepath-20261106-114626.csv`; folate `…-122606.csv`; visible `…-133432.csv` |
 | Series | `20261106-115225` — B6: 1 sanity + 3 technical + 3 reseat; folate: same; visible: 1 sanity only |
-| Artifacts | `logs/vitamin-b/` (gitignored); summary `logs/vitamin-b/20261106-115225-summary.json` |
-| Software | `scripts/run_vitamin_b_serial.py`, `scripts/summarize_vitamin_b.py` |
+| Artifacts | Published: [`data/published/vitamin-b/20261106-115225/`](../../data/published/vitamin-b/20261106-115225/); summary `…/20261106-115225-summary.json`. Local working copy: `logs/vitamin-b/` (gitignored) |
+| Software | `scripts/run_vitamin_b_serial.py`, `scripts/summarize_vitamin_b.py`, `scripts/publish_series.py` |
 
 Locked optics per window: B6 Ex `290` / Em `340–480` / slits `5` / `120 nm/min` / step `2`; folate Ex `360` / Em `390–560` / slits `5` / `120` / `2`; visible Ex `530` / Em `560–650` / slits `10` / `60` / `2`.
 
