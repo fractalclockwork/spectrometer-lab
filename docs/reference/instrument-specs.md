@@ -111,7 +111,7 @@ Captured via `scripts/dump_instrument_identity.py`:
 
 ## 6. Published Performance Specifications (Unvalidated on DUT)
 
-These factory specifications cannot be read from RS-232 status registers and require optical validation after Gate D is completed:
+These factory specifications cannot be read from RS-232 status registers and require optical validation after Gate D is completed. Wavelength and wavenumber charts of the operating windows against the DIY baselines: [spectral-reference-charts.md](spectral-reference-charts.md).
 
 | Parameter | Published Specification (`pp. 17–18`) | Validation Method | Status on this bench unit |
 | --- | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 | Category | Path | Role |
 | --- | --- | --- |
-| **Reference** | [reference/](reference/) | Stable RS-232 protocol and instrument specs |
+| **Reference** | [reference/](reference/) | Stable RS-232 protocol, instrument specs, and the [wavelength / wavenumber chart guide](reference/spectral-reference-charts.md) |
 | **Issues** | [issues/](issues/) | Known limitations, serial-glitch taxonomy, open TODOs |
 | **Software** | [software/](software/) | Features/roadmap and Stage 0/1 operator sign-off |
 | **Experiments** | [experiments/](experiments/) | Procedures / SOPs / CLI recipes |

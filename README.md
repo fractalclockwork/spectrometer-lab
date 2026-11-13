@@ -92,6 +92,7 @@ Full index: [docs/README.md](docs/README.md).
 | --- | --- | --- |
 | **Reference** | [docs/reference/serial-protocol.md](docs/reference/serial-protocol.md) | RS-232 framing, prompted DC1 flow, command set, and status codes |
 | **Reference** | [docs/reference/instrument-specs.md](docs/reference/instrument-specs.md) | Published specifications correlated with RS-232 commands and this bench DUT’s readbacks |
+| **Reference** | [docs/reference/spectral-reference-charts.md](docs/reference/spectral-reference-charts.md) | How to read the wavelength and wavenumber charts: operating windows, UV / visible / near-IR, and normalized DIY intensities |
 | **Issues** | [docs/issues/known-issues-and-limitations.md](docs/issues/known-issues-and-limitations.md) | Hardware, firmware, and software limitations plus open TODOs for feature work |
 | **Issues** | [docs/issues/serial-link-glitch-taxonomy.md](docs/issues/serial-link-glitch-taxonomy.md) | Root-cause analysis of Class A (`0x01`) and Class B (`0xb5`) serial anomalies |
 | **Software** | [docs/software/features-and-roadmap.md](docs/software/features-and-roadmap.md) | Post–bring-up software architecture, spectral corrections, and build order |
