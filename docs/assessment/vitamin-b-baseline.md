@@ -33,6 +33,7 @@ Photon path and fluorescence mode are real for the UV/blue windows. Cyanocobalam
 | Series | `20261106-115225` — B6: 1 sanity + 3 technical + 3 reseat; folate: same; visible: 1 sanity only |
 | Artifacts | Published: [`data/published/vitamin-b/20261106-115225/`](../../data/published/vitamin-b/20261106-115225/); summary `…/20261106-115225-summary.json`. Local working copy: `logs/vitamin-b/` (gitignored) |
 | Software | `scripts/run_vitamin_b_serial.py`, `scripts/summarize_vitamin_b.py`, `scripts/publish_series.py` |
+| Notebook | [../../notebooks/03_vitamin-b_20261106-115225.ipynb](../../notebooks/03_vitamin-b_20261106-115225.ipynb) |
 
 Locked optics per window: B6 Ex `290` / Em `340–480` / slits `5` / `120 nm/min` / step `2`; folate Ex `360` / Em `390–560` / slits `5` / `120` / `2`; visible Ex `530` / Em `560–650` / slits `10` / `60` / `2`.
 
@@ -124,4 +125,4 @@ Falling continuum; no usable `600 nm` emission hump.
 - [ ] Positive, repeatable cuvette seat (Gate D) before any intensity-based ranking of tablet bands.
 - [ ] Record extract volume next time; optional pure pyridoxine / folic acid / dye controls.
 - [ ] Optional: longer `$AL`/`$AH` timeouts in `run_freepath` so a cold emission slew to `560 nm` does not need a manual `300 s` override.
-- [ ] Assessment notebook section: [../../notebooks/water-raman-tonic-water-analysis.ipynb](../../notebooks/water-raman-tonic-water-analysis.ipynb).
+- [x] Assessment notebook: [../../notebooks/03_vitamin-b_20261106-115225.ipynb](../../notebooks/03_vitamin-b_20261106-115225.ipynb).

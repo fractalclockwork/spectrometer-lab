@@ -2,7 +2,7 @@
 
 November 3, 2026 | Sources: bring-up Stages 1–3, water Raman `20261103-1629`, tonic gate `20261103-194005`
 
-> **Scope:** Bench LS 55 (`F1`, SN `79787`) on the **unsecured Al square-bore block** (Gate D open — not factory `L2250140`). Published brochure numbers that require a qualified holder remain **open**; DIY baselines below are usefulness checks, not factory claims. Specs: [../reference/instrument-specs.md](../reference/instrument-specs.md). Exploratory residual, peak-fit, and repeatability tables: [../../notebooks/water-raman-tonic-water-analysis.ipynb](../../notebooks/water-raman-tonic-water-analysis.ipynb).
+> **Scope:** Bench LS 55 (`F1`, SN `79787`) on the **unsecured Al square-bore block** (Gate D open — not factory `L2250140`). Published brochure numbers that require a qualified holder remain **open**; DIY baselines below are usefulness checks, not factory claims. Specs: [../reference/instrument-specs.md](../reference/instrument-specs.md). Exploratory residual, peak-fit, and repeatability tables: [water Raman notebook](../../notebooks/01_water-raman_20261103-1629.ipynb), [tonic notebook](../../notebooks/02_tonic-water_20261103-194005.ipynb) — index [../../notebooks/README.md](../../notebooks/README.md).
 
 ---
 

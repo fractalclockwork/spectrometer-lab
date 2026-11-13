@@ -69,7 +69,7 @@ Machine index: [`data/catalog.json`](../../data/catalog.json). Policy: [`data/RE
 3. **Finish §7 everywhere** — new runs already §7; migrate remaining local `logs/` only as needed when republishing.
 4. **Fold-mirror install + align** when mirrors arrive.
 5. **Service modularization** when Stage 2 features start landing.
-6. **Notebook hygiene** — strip large outputs or use nbstripout.
+6. **Notebook hygiene** — done for DIY baselines: per-series notebooks under [`notebooks/`](../../notebooks/) with cleared outputs; shared loaders in [`notebooks/_lib/`](../../notebooks/_lib/).
 
 ---
 

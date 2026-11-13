@@ -33,6 +33,7 @@ Photon path and fluorescence mode are real. Dominant practical limit for quant w
 | Scout runs (clipped, same blank) | `1:1` `191706`; `1:2` `192500`; `~1:90` `193416` — archived under `logs/tonic-water/` for dilution context |
 | Artifacts | Published: [`data/published/tonic-water/20261103-194005/`](../../data/published/tonic-water/20261103-194005/); summary `…/20261103-194005-summary.json`. Local working copy: `logs/tonic-water/` (gitignored) |
 | Software | `scripts/run_tonic_water_serial.py`, `scripts/summarize_tonic_water.py`, `scripts/publish_series.py` |
+| Notebook | [../../notebooks/02_tonic-water_20261103-194005.ipynb](../../notebooks/02_tonic-water_20261103-194005.ipynb) |
 
 Locked acquisition: Ex `350 nm`, Em `400–550 nm`, slits `5 nm`, speed `120 nm/min`, step `2 nm`.
 

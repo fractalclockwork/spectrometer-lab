@@ -18,13 +18,13 @@ uv sync --all-groups
 uv run pytest -q
 ```
 
-Run tools with `uv run …` (or `source .venv/bin/activate` after sync). Analysis notebook:
+Run tools with `uv run …` (or `source .venv/bin/activate` after sync). Per-series analysis notebooks (see [`notebooks/README.md`](notebooks/README.md)):
 
 ```bash
-uv run jupyter notebook notebooks/water-raman-tonic-water-analysis.ipynb
-# or rebuild outputs:
+uv run jupyter notebook notebooks/01_water-raman_20261103-1629.ipynb
+# or rebuild outputs (do not commit large outputs):
 uv run jupyter nbconvert --to notebook --execute \
-  notebooks/water-raman-tonic-water-analysis.ipynb --inplace
+  notebooks/01_water-raman_20261103-1629.ipynb --inplace
 ```
 
 ## Quick Connect
@@ -78,7 +78,7 @@ uv run python scripts/run_dashboard.py --fixture demo_session --gate-a-pass --co
 | [`ls55/`](ls55/) | Core library: serial transport, prompted transactions, record parsers, scan helpers, operator service |
 | [`scripts/`](scripts/) | CLI tools for identity dumps, Stage 1–3 verification, experiments, publish, and log analysis |
 | [`tests/`](tests/) | Offline unit tests and recorded protocol fixtures |
-| [`notebooks/`](notebooks/) | Analysis notebooks (water Raman / tonic-water metrology report) |
+| [`notebooks/`](notebooks/) | Per-series exploration notebooks + shared [`notebooks/_lib/`](notebooks/_lib/) |
 | [`data/`](data/) | Curated published series (CSV + §7 sidecars) and [`catalog.json`](data/catalog.json) |
 | `logs/` | Local bench scratch, bring-up, and dashboard probe logs (gitignored) |
 | [`docs/`](docs/) | Project documentation index — see [`docs/README.md`](docs/README.md) |

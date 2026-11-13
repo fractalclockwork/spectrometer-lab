@@ -32,6 +32,7 @@ The photon path is real. The dominant limitation is mechanical (loose ~17 mm bor
 | Series | `20261103-1629` — 1 sanity + 5 technical + 5 reseated |
 | Artifacts | Published: [`data/published/water-raman/20261103-1629/`](../../data/published/water-raman/20261103-1629/); summary `…/20261103-1629-summary.json`. Local working copy: `logs/water-raman/` (gitignored) |
 | Software | `scripts/run_water_raman_serial.py`, `scripts/summarize_water_raman.py`, `scripts/publish_series.py` |
+| Notebook | [../../notebooks/01_water-raman_20261103-1629.ipynb](../../notebooks/01_water-raman_20261103-1629.ipynb) |
 
 SNR in the runner is `peak_intensity / rms(noise)` on blank-corrected counts with noise in `410–420 nm`. That metric uses absolute peak height and is **flattering** relative to Raman contrast above continuum (~2.5–3k residual counts on a ~14–19k floor).
 
