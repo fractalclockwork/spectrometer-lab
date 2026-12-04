@@ -1,0 +1,637 @@
+{
+  "schema_version": "1.0",
+  "experiment": "water-raman",
+  "method_name": "water-raman",
+  "series_id": "20261203-155035-cuvA",
+  "replicate_kind": "technical",
+  "passed": true,
+  "provenance": {
+    "utc": "2026-12-03T23:58:16.638378+00:00",
+    "operator": null,
+    "git_commit": "6b1fe3f",
+    "script_name": "scripts/run_water_raman_serial.py",
+    "instrument_model": "55",
+    "firmware": null,
+    "serial": null
+  },
+  "ls55_optics": {
+    "ex_nm": 350.0,
+    "em_lo": 380.0,
+    "em_hi": 420.0,
+    "interval_nm": 1.0,
+    "speed": 120,
+    "slit_nm": 5.0,
+    "mx": 1
+  },
+  "optical_path_config": {
+    "geometry": "right_angle_4w",
+    "holder_id": null,
+    "cuvette_windows": null,
+    "cuvette_material": null,
+    "path_length_mm": null,
+    "fiber_id": null,
+    "notes": null
+  },
+  "excitation_source_config": {
+    "source_type": "internal_xe",
+    "interlock_ok": null,
+    "notes": null
+  },
+  "auxiliary_state": {},
+  "sample": {
+    "sample_id": "distilled water",
+    "solvent": "distilled water",
+    "dilution": null,
+    "concentration": null,
+    "temperature_c": null,
+    "a_ex": null,
+    "a_em": null
+  },
+  "review_analysis": {
+    "blank_csv": "data/published/water-raman/20261203-155035-cuvA/blanks/freepath-20261203-155035.csv",
+    "guide_nm": 397.0,
+    "half_window_nm": null,
+    "noise_lo_nm": 410.0,
+    "noise_hi_nm": 420.0,
+    "wing_left": null,
+    "wing_right": null,
+    "peak": {
+      "observed_nm": 398.0,
+      "observed_intensity": 839.0,
+      "guide_nm": null
+    },
+    "absolute_snr": 2.322457599999354,
+    "contrast_snr": null,
+    "clipped": false,
+    "overload_0107": false
+  },
+  "artifacts": {
+    "csv": "data/published/water-raman/20261203-155035-cuvA/water-raman-20261203-155717.csv",
+    "blank_csv": "data/published/water-raman/20261203-155035-cuvA/blanks/freepath-20261203-155035.csv"
+  },
+  "warnings": [],
+  "errors": [],
+  "settings": {
+    "ex_nm": 350.0,
+    "em_lo": 380.0,
+    "em_hi": 420.0,
+    "interval_nm": 1.0,
+    "speed": 120,
+    "slit_nm": 5.0,
+    "mx": 1
+  },
+  "baud": 9600,
+  "expected": {
+    "feature": "water O-H Raman",
+    "guide_nm": 397.0,
+    "ex_nm": 350.0
+  },
+  "blank_csv": "data/published/water-raman/20261203-155035-cuvA/blanks/freepath-20261203-155035.csv",
+  "csv": "data/published/water-raman/20261203-155035-cuvA/water-raman-20261203-155717.csv",
+  "png": null,
+  "peaks": [
+    {
+      "label": "Water Raman ~397 (max)",
+      "guide_nm": 397.0,
+      "observed_nm": 398.0,
+      "observed_intensity": 839.0
+    }
+  ],
+  "peak": {
+    "observed_nm": 398.0,
+    "observed_intensity": 839.0,
+    "guide_nm": null
+  },
+  "snr": {
+    "peak_nm": 398.0,
+    "peak_intensity": 839.0,
+    "noise_rms": 361.2552496115465,
+    "snr": 2.322457599999354,
+    "noise_lo_nm": 410.0,
+    "noise_hi_nm": 420.0,
+    "n_noise_points": 11
+  },
+  "clipped": null,
+  "max_abs_intensity": null,
+  "postprocess_errors": [],
+  "stage2_pass": true,
+  "compartment_closed": true,
+  "es_before": 1,
+  "es_after": 1,
+  "restored": true,
+  "dark": {
+    "label": "dark",
+    "wavelength_nm": [
+      380.0,
+      381.0,
+      382.0,
+      383.0,
+      384.0,
+      385.0,
+      386.0,
+      387.0,
+      388.0,
+      389.0,
+      390.0,
+      391.0,
+      392.0,
+      393.0,
+      394.0,
+      395.0,
+      396.0,
+      397.0,
+      398.0,
+      399.0,
+      400.0,
+      401.0,
+      402.0,
+      403.0,
+      404.0,
+      405.0,
+      406.0,
+      407.0,
+      408.0,
+      409.0,
+      410.0,
+      411.0,
+      412.0,
+      413.0,
+      414.0,
+      415.0,
+      416.0,
+      417.0,
+      418.0,
+      419.0,
+      420.0
+    ],
+    "intensity": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": {
+      "raw": "55.F1,1001,350.0,380.0,  120.019, 5.0, 5.0,   41,   1.0",
+      "revision": "F1",
+      "mx": 1,
+      "ex_nm": 350.0,
+      "em_nm": 380.0,
+      "speed": 120,
+      "ex_slit": 5.0,
+      "em_slit": 5.0,
+      "max_points": 41,
+      "data_interval": 1.0
+    },
+    "final_code": "0000",
+    "max_abs_intensity": 0
+  },
+  "empty_on": {
+    "label": "empty_on",
+    "wavelength_nm": [
+      380.0,
+      381.0,
+      382.0,
+      383.0,
+      384.0,
+      385.0,
+      386.0,
+      387.0,
+      388.0,
+      389.0,
+      390.0,
+      391.0,
+      392.0,
+      393.0,
+      394.0,
+      395.0,
+      396.0,
+      397.0,
+      398.0,
+      399.0,
+      400.0,
+      401.0,
+      402.0,
+      403.0,
+      404.0,
+      405.0,
+      406.0,
+      407.0,
+      408.0,
+      409.0,
+      410.0,
+      411.0,
+      412.0,
+      413.0,
+      414.0,
+      415.0,
+      416.0,
+      417.0,
+      418.0,
+      419.0,
+      420.0
+    ],
+    "intensity": [
+      12892,
+      11149,
+      10470,
+      11002,
+      10602,
+      9705,
+      10064,
+      9737,
+      9590,
+      10410,
+      10476,
+      10431,
+      10464,
+      10686,
+      10697,
+      10434,
+      10730,
+      10823,
+      10877,
+      10707,
+      10128,
+      9808,
+      9230,
+      8972,
+      8776,
+      8643,
+      8306,
+      7945,
+      8362,
+      7847,
+      8101,
+      7779,
+      7971,
+      7438,
+      8163,
+      7452,
+      7653,
+      7953,
+      8409,
+      8756,
+      8598
+    ],
+    "status": {
+      "raw": "55.F1,1001,350.0,380.0,  120.019, 5.0, 5.0,   41,   1.0",
+      "revision": "F1",
+      "mx": 1,
+      "ex_nm": 350.0,
+      "em_nm": 380.0,
+      "speed": 120,
+      "ex_slit": 5.0,
+      "em_slit": 5.0,
+      "max_points": 41,
+      "data_interval": 1.0
+    },
+    "final_code": "0000",
+    "max_abs_intensity": 12892
+  },
+  "transactions": [
+    {
+      "command": "$AB",
+      "initial_code": "0002",
+      "final_code": "0002",
+      "data": [],
+      "raw_records": [
+        "303030320d0a"
+      ]
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "1"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f310d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$GM",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "365.0,435.0"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f3336352e302c3433352e300d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SX",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "10.0"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f31302e300d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SM",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "10.0"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f31302e300d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$DT 0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$MX 1",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$AL 380.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$AH 420.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SI 1.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SS 120",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$GM 350.0,380.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SX 5.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SM 5.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$ES 1",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "1"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f310d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SC 1",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "55.F1,1001,350.0,380.0,  120.019, 5.0, 5.0,   41,   1.0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,-9999,-9999"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f35352e46312c313030312c3335302e302c3338302e302c20203132302e3031392c20352e302c20352e302c20202034312c202020312e300d0a",
+        "303030300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c2d393939392c2d393939390d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$ES 0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "0"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f300d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SC 1",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "55.F1,1001,350.0,380.0,  120.019, 5.0, 5.0,   41,   1.0",
+        "12892,11149,10470,11002",
+        "10602,9705,10064,9737",
+        "9590,10410,10476,10431",
+        "10464,10686,10697,10434",
+        "10730,10823,10877,10707",
+        "10128,9808,9230,8972",
+        "8776,8643,8306,7945",
+        "8362,7847,8101,7779",
+        "7971,7438,8163,7452",
+        "7653,7953,8409,8756",
+        "8598,8322,-9999,-9999"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f35352e46312c313030312c3335302e302c3338302e302c20203132302e3031392c20352e302c20352e302c20202034312c202020312e300d0a",
+        "303030300d0a",
+        "7f31323839322c31313134392c31303437302c31313030320d0a",
+        "7f31303630322c393730352c31303036342c393733370d0a",
+        "7f393539302c31303431302c31303437362c31303433310d0a",
+        "7f31303436342c31303638362c31303639372c31303433340d0a",
+        "7f31303733302c31303832332c31303837372c31303730370d0a",
+        "7f31303132382c393830382c393233302c383937320d0a",
+        "7f383737362c383634332c383330362c373934350d0a",
+        "7f383336322c373834372c383130312c373737390d0a",
+        "7f373937312c373433382c383136332c373435320d0a",
+        "7f373635332c373935332c383430392c383735360d0a",
+        "7f383539382c383332322c2d393939392c2d393939390d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$ES 1",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "1"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f310d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$GM 365.0,435.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SX 10.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SM 10.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    }
+  ]
+}

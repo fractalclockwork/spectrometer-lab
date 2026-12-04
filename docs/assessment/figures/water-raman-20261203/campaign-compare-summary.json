@@ -1,0 +1,536 @@
+{
+  "guide_nm": 397.0,
+  "series": {
+    "baseline": {
+      "label": "Baseline 20261103-1629",
+      "by_replicate_kind": {
+        "sanity": {
+          "n": 1,
+          "peak_nm_mean": 394.0,
+          "peak_nm_std": 0.0,
+          "intensity_mean": 18844.0,
+          "intensity_std": 0.0,
+          "intensity_cv_pct": 0.0,
+          "absolute_snr_mean": 104.32313794908667,
+          "absolute_snr_std": 0.0,
+          "contrast_snr_mean": 6.608833832254947,
+          "contrast_snr_std": 0.0,
+          "contrast_snr_cv_pct": 0.0,
+          "residual_delta_i_mean": 2560.0438059350054,
+          "residual_delta_i_std": 0.0,
+          "runs": [
+            {
+              "series_key": "baseline",
+              "file_stem": "water-raman-20261103-162931",
+              "replicate_kind": "sanity",
+              "peak_nm": 394.0,
+              "intensity": 18844.0,
+              "absolute_snr": 104.32313794908667,
+              "contrast_snr": 6.608833832254947,
+              "residual_delta_i": 2560.0438059350054,
+              "residual_peak_nm": 398.0
+            }
+          ]
+        },
+        "technical": {
+          "n": 5,
+          "peak_nm_mean": 395.2,
+          "peak_nm_std": 1.0954451150103321,
+          "intensity_mean": 18872.6,
+          "intensity_std": 72.03679615307722,
+          "intensity_cv_pct": 0.3817004342437037,
+          "absolute_snr_mean": 117.08277421098532,
+          "absolute_snr_std": 29.324268922102622,
+          "contrast_snr_mean": 9.953455729936943,
+          "contrast_snr_std": 1.7194498751041871,
+          "contrast_snr_cv_pct": 17.27490352855651,
+          "residual_delta_i_mean": 2687.2940178991994,
+          "residual_delta_i_std": 103.44197396599286,
+          "runs": [
+            {
+              "series_key": "baseline",
+              "file_stem": "water-raman-20261103-163033",
+              "replicate_kind": "technical",
+              "peak_nm": 396.0,
+              "intensity": 18953.0,
+              "absolute_snr": 118.33561327462738,
+              "contrast_snr": 11.455344006488193,
+              "residual_delta_i": 2784.2645627257007,
+              "residual_peak_nm": 396.0
+            },
+            {
+              "series_key": "baseline",
+              "file_stem": "water-raman-20261103-163140",
+              "replicate_kind": "technical",
+              "peak_nm": 394.0,
+              "intensity": 18906.0,
+              "absolute_snr": 84.33131869660339,
+              "contrast_snr": 8.314157845142612,
+              "residual_delta_i": 2755.0882399120746,
+              "residual_peak_nm": 396.0
+            },
+            {
+              "series_key": "baseline",
+              "file_stem": "water-raman-20261103-163233",
+              "replicate_kind": "technical",
+              "peak_nm": 394.0,
+              "intensity": 18907.0,
+              "absolute_snr": 90.88060168229686,
+              "contrast_snr": 11.956452436312775,
+              "residual_delta_i": 2549.554718166117,
+              "residual_peak_nm": 396.0
+            },
+            {
+              "series_key": "baseline",
+              "file_stem": "water-raman-20261103-163327",
+              "replicate_kind": "technical",
+              "peak_nm": 396.0,
+              "intensity": 18776.0,
+              "absolute_snr": 148.595796874688,
+              "contrast_snr": 8.268710677933761,
+              "residual_delta_i": 2604.990579368823,
+              "residual_peak_nm": 398.0
+            },
+            {
+              "series_key": "baseline",
+              "file_stem": "water-raman-20261103-163421",
+              "replicate_kind": "technical",
+              "peak_nm": 396.0,
+              "intensity": 18821.0,
+              "absolute_snr": 143.27054052671093,
+              "contrast_snr": 9.772613683807368,
+              "residual_delta_i": 2742.5719893232817,
+              "residual_peak_nm": 396.0
+            }
+          ]
+        },
+        "reseat": {
+          "n": 5,
+          "peak_nm_mean": 394.0,
+          "peak_nm_std": 3.7416573867739413,
+          "intensity_mean": 18974.0,
+          "intensity_std": 12303.249773941843,
+          "intensity_cv_pct": 64.84267826468769,
+          "absolute_snr_mean": 129.21162623694462,
+          "absolute_snr_std": 22.16814748514752,
+          "contrast_snr_mean": 11.799419001044381,
+          "contrast_snr_std": 9.757572355531387,
+          "contrast_snr_cv_pct": 82.69536283665943,
+          "residual_delta_i_mean": 2161.0449678128434,
+          "residual_delta_i_std": 1174.941704820037,
+          "runs": [
+            {
+              "series_key": "baseline",
+              "file_stem": "water-raman-20261103-163731",
+              "replicate_kind": "reseat",
+              "peak_nm": 398.0,
+              "intensity": 8571.0,
+              "absolute_snr": 104.28684624081367,
+              "contrast_snr": 19.010793172398813,
+              "residual_delta_i": 3046.587690375256,
+              "residual_peak_nm": 396.0
+            },
+            {
+              "series_key": "baseline",
+              "file_stem": "water-raman-20261103-163912",
+              "replicate_kind": "reseat",
+              "peak_nm": 396.0,
+              "intensity": 12505.0,
+              "absolute_snr": 107.19315243599135,
+              "contrast_snr": 19.15325268655864,
+              "residual_delta_i": 2587.673889150574,
+              "residual_peak_nm": 396.0
+            },
+            {
+              "series_key": "baseline",
+              "file_stem": "water-raman-20261103-164058",
+              "replicate_kind": "reseat",
+              "peak_nm": 396.0,
+              "intensity": 9099.0,
+              "absolute_snr": 139.24820836904388,
+              "contrast_snr": 18.606977805245318,
+              "residual_delta_i": 3352.4069712670735,
+              "residual_peak_nm": 396.0
+            },
+            {
+              "series_key": "baseline",
+              "file_stem": "water-raman-20261103-164227",
+              "replicate_kind": "reseat",
+              "peak_nm": 390.0,
+              "intensity": 32037.0,
+              "absolute_snr": 141.4253700264292,
+              "contrast_snr": 1.2069812220831635,
+              "residual_delta_i": 873.4305228450394,
+              "residual_peak_nm": 398.0
+            },
+            {
+              "series_key": "baseline",
+              "file_stem": "water-raman-20261103-164351",
+              "replicate_kind": "reseat",
+              "peak_nm": 390.0,
+              "intensity": 32658.0,
+              "absolute_snr": 153.90455411244508,
+              "contrast_snr": 1.0190901189359711,
+              "residual_delta_i": 945.1257654262736,
+              "residual_peak_nm": 396.0
+            }
+          ]
+        }
+      }
+    },
+    "cuvA": {
+      "label": "Cuvette A 20261203-155035-cuvA",
+      "by_replicate_kind": {
+        "sanity": {
+          "n": 1,
+          "peak_nm_mean": 398.0,
+          "peak_nm_std": 0.0,
+          "intensity_mean": 602.0,
+          "intensity_std": 0.0,
+          "intensity_cv_pct": 0.0,
+          "absolute_snr_mean": 1.9892567555387337,
+          "absolute_snr_std": 0.0,
+          "contrast_snr_mean": 8.917897997267312,
+          "contrast_snr_std": 0.0,
+          "contrast_snr_cv_pct": 0.0,
+          "residual_delta_i_mean": 2982.901760684601,
+          "residual_delta_i_std": 0.0,
+          "runs": [
+            {
+              "series_key": "cuvA",
+              "file_stem": "water-raman-20261203-155414",
+              "replicate_kind": "sanity",
+              "peak_nm": 398.0,
+              "intensity": 602.0,
+              "absolute_snr": 1.9892567555387337,
+              "contrast_snr": 8.917897997267312,
+              "residual_delta_i": 2982.901760684601,
+              "residual_peak_nm": 398.0
+            }
+          ]
+        },
+        "technical": {
+          "n": 5,
+          "peak_nm_mean": 398.0,
+          "peak_nm_std": 0.0,
+          "intensity_mean": 894.6,
+          "intensity_std": 289.98844804577993,
+          "intensity_cv_pct": 32.41543125930918,
+          "absolute_snr_mean": 2.252022493695474,
+          "absolute_snr_std": 1.2809144936807322,
+          "contrast_snr_mean": 6.879591636286515,
+          "contrast_snr_std": 2.756157758186679,
+          "contrast_snr_cv_pct": 40.06281046754697,
+          "residual_delta_i_mean": 2878.3382334136622,
+          "residual_delta_i_std": 235.37509375301366,
+          "runs": [
+            {
+              "series_key": "cuvA",
+              "file_stem": "water-raman-20261203-155518",
+              "replicate_kind": "technical",
+              "peak_nm": 398.0,
+              "intensity": 512.0,
+              "absolute_snr": 1.6902768716778063,
+              "contrast_snr": 8.287685712398543,
+              "residual_delta_i": 2845.499114739585,
+              "residual_peak_nm": 395.0
+            },
+            {
+              "series_key": "cuvA",
+              "file_stem": "water-raman-20261203-155617",
+              "replicate_kind": "technical",
+              "peak_nm": 398.0,
+              "intensity": 927.0,
+              "absolute_snr": 2.182498365588694,
+              "contrast_snr": 6.563745916499263,
+              "residual_delta_i": 3103.30612796931,
+              "residual_peak_nm": 398.0
+            },
+            {
+              "series_key": "cuvA",
+              "file_stem": "water-raman-20261203-155717",
+              "replicate_kind": "technical",
+              "peak_nm": 398.0,
+              "intensity": 839.0,
+              "absolute_snr": 2.322457599999354,
+              "contrast_snr": 7.703120738555938,
+              "residual_delta_i": 2826.028328333252,
+              "residual_peak_nm": 398.0
+            },
+            {
+              "series_key": "cuvA",
+              "file_stem": "water-raman-20261203-155816",
+              "replicate_kind": "technical",
+              "peak_nm": 398.0,
+              "intensity": 870.0,
+              "absolute_snr": 0.7888304615379196,
+              "contrast_snr": 2.330753653070108,
+              "residual_delta_i": 2527.888432597255,
+              "residual_peak_nm": 398.0
+            },
+            {
+              "series_key": "cuvA",
+              "file_stem": "water-raman-20261203-155916",
+              "replicate_kind": "technical",
+              "peak_nm": 398.0,
+              "intensity": 1325.0,
+              "absolute_snr": 4.2760491696735965,
+              "contrast_snr": 9.512652160908722,
+              "residual_delta_i": 3088.9691634289084,
+              "residual_peak_nm": 398.0
+            }
+          ]
+        },
+        "reseat": {
+          "n": 5,
+          "peak_nm_mean": 397.6,
+          "peak_nm_std": 1.51657508881031,
+          "intensity_mean": 4755.6,
+          "intensity_std": 1379.81857503079,
+          "intensity_cv_pct": 29.014605413213683,
+          "absolute_snr_mean": 11.714809030298458,
+          "absolute_snr_std": 5.318870462800988,
+          "contrast_snr_mean": 6.275631527639351,
+          "contrast_snr_std": 2.187999428128673,
+          "contrast_snr_cv_pct": 34.865007903861326,
+          "residual_delta_i_mean": 2560.0143608911626,
+          "residual_delta_i_std": 409.3125625819802,
+          "runs": [
+            {
+              "series_key": "cuvA",
+              "file_stem": "water-raman-20261203-160038",
+              "replicate_kind": "reseat",
+              "peak_nm": 398.0,
+              "intensity": 2469.0,
+              "absolute_snr": 6.481184552852121,
+              "contrast_snr": 7.642757138895255,
+              "residual_delta_i": 2645.6661092804807,
+              "residual_peak_nm": 398.0
+            },
+            {
+              "series_key": "cuvA",
+              "file_stem": "water-raman-20261203-160206",
+              "replicate_kind": "reseat",
+              "peak_nm": 399.0,
+              "intensity": 4722.0,
+              "absolute_snr": 13.994629971243084,
+              "contrast_snr": 8.720031137963016,
+              "residual_delta_i": 2872.232971032314,
+              "residual_peak_nm": 399.0
+            },
+            {
+              "series_key": "cuvA",
+              "file_stem": "water-raman-20261203-160508",
+              "replicate_kind": "reseat",
+              "peak_nm": 398.0,
+              "intensity": 5128.0,
+              "absolute_snr": 6.232351100850668,
+              "contrast_snr": 4.028514914035316,
+              "residual_delta_i": 2974.1707077165192,
+              "residual_peak_nm": 398.0
+            },
+            {
+              "series_key": "cuvA",
+              "file_stem": "water-raman-20261203-160641",
+              "replicate_kind": "reseat",
+              "peak_nm": 398.0,
+              "intensity": 5311.0,
+              "absolute_snr": 18.665202982422763,
+              "contrast_snr": 7.079621391553805,
+              "residual_delta_i": 2333.041853145134,
+              "residual_peak_nm": 398.0
+            },
+            {
+              "series_key": "cuvA",
+              "file_stem": "water-raman-20261203-160857",
+              "replicate_kind": "reseat",
+              "peak_nm": 395.0,
+              "intensity": 6148.0,
+              "absolute_snr": 13.200676544123652,
+              "contrast_snr": 3.9072330557493604,
+              "residual_delta_i": 1974.9601632813647,
+              "residual_peak_nm": 398.0
+            }
+          ]
+        }
+      }
+    },
+    "cuvB": {
+      "label": "Cuvette B 20261203-161208-cuvB",
+      "by_replicate_kind": {
+        "sanity": {
+          "n": 1,
+          "peak_nm_mean": 394.0,
+          "peak_nm_std": 0.0,
+          "intensity_mean": 253.0,
+          "intensity_std": 0.0,
+          "intensity_cv_pct": 0.0,
+          "absolute_snr_mean": 0.5712392488112867,
+          "absolute_snr_std": 0.0,
+          "contrast_snr_mean": 6.753716976208871,
+          "contrast_snr_std": 0.0,
+          "contrast_snr_cv_pct": 0.0,
+          "residual_delta_i_mean": 2738.9548517188796,
+          "residual_delta_i_std": 0.0,
+          "runs": [
+            {
+              "series_key": "cuvB",
+              "file_stem": "water-raman-20261203-161357",
+              "replicate_kind": "sanity",
+              "peak_nm": 394.0,
+              "intensity": 253.0,
+              "absolute_snr": 0.5712392488112867,
+              "contrast_snr": 6.753716976208871,
+              "residual_delta_i": 2738.9548517188796,
+              "residual_peak_nm": 394.0
+            }
+          ]
+        },
+        "technical": {
+          "n": 5,
+          "peak_nm_mean": 396.6,
+          "peak_nm_std": 1.3416407864998738,
+          "intensity_mean": 574.4,
+          "intensity_std": 186.29626942051203,
+          "intensity_cv_pct": 32.43319453699722,
+          "absolute_snr_mean": 1.1049106797435517,
+          "absolute_snr_std": 0.6336629662386825,
+          "contrast_snr_mean": 5.8222864618779155,
+          "contrast_snr_std": 2.7182161633135955,
+          "contrast_snr_cv_pct": 46.68640371976587,
+          "residual_delta_i_mean": 3051.616608468991,
+          "residual_delta_i_std": 263.9096903386573,
+          "runs": [
+            {
+              "series_key": "cuvB",
+              "file_stem": "water-raman-20261203-161457",
+              "replicate_kind": "technical",
+              "peak_nm": 396.0,
+              "intensity": 408.0,
+              "absolute_snr": 0.43958231216180954,
+              "contrast_snr": 2.945379731798974,
+              "residual_delta_i": 2816.1227315201877,
+              "residual_peak_nm": 396.0
+            },
+            {
+              "series_key": "cuvB",
+              "file_stem": "water-raman-20261203-161556",
+              "replicate_kind": "technical",
+              "peak_nm": 396.0,
+              "intensity": 776.0,
+              "absolute_snr": 1.5336922376509303,
+              "contrast_snr": 6.420925490166773,
+              "residual_delta_i": 3380.611518221611,
+              "residual_peak_nm": 396.0
+            },
+            {
+              "series_key": "cuvB",
+              "file_stem": "water-raman-20261203-161655",
+              "replicate_kind": "technical",
+              "peak_nm": 396.0,
+              "intensity": 713.0,
+              "absolute_snr": 1.9703019029545543,
+              "contrast_snr": 9.205738429307223,
+              "residual_delta_i": 3221.8771455269743,
+              "residual_peak_nm": 396.0
+            },
+            {
+              "series_key": "cuvB",
+              "file_stem": "water-raman-20261203-161755",
+              "replicate_kind": "technical",
+              "peak_nm": 396.0,
+              "intensity": 353.0,
+              "absolute_snr": 0.9188920176895481,
+              "contrast_snr": 7.374613813958318,
+              "residual_delta_i": 2759.8537598977036,
+              "residual_peak_nm": 396.0
+            },
+            {
+              "series_key": "cuvB",
+              "file_stem": "water-raman-20261203-161934",
+              "replicate_kind": "technical",
+              "peak_nm": 399.0,
+              "intensity": 622.0,
+              "absolute_snr": 0.6620849282609161,
+              "contrast_snr": 3.1647748441582877,
+              "residual_delta_i": 3079.6178871784796,
+              "residual_peak_nm": 398.0
+            }
+          ]
+        },
+        "reseat": {
+          "n": 5,
+          "peak_nm_mean": 396.6,
+          "peak_nm_std": 1.949358868961793,
+          "intensity_mean": 929.2,
+          "intensity_std": 1530.2000522807468,
+          "intensity_cv_pct": 164.67929964278375,
+          "absolute_snr_mean": 1.5887976207131644,
+          "absolute_snr_std": 2.604694735378881,
+          "contrast_snr_mean": 6.0669704828953375,
+          "contrast_snr_std": 3.1281117752468988,
+          "contrast_snr_cv_pct": 51.55969992051241,
+          "residual_delta_i_mean": 3124.3569566714204,
+          "residual_delta_i_std": 227.10347852015693,
+          "runs": [
+            {
+              "series_key": "cuvB",
+              "file_stem": "water-raman-20261203-162108",
+              "replicate_kind": "reseat",
+              "peak_nm": 400.0,
+              "intensity": -509.0,
+              "absolute_snr": -1.2415483844470856,
+              "contrast_snr": 6.303102751045795,
+              "residual_delta_i": 2812.3245463040366,
+              "residual_peak_nm": 396.0
+            },
+            {
+              "series_key": "cuvB",
+              "file_stem": "water-raman-20261203-162226",
+              "replicate_kind": "reseat",
+              "peak_nm": 396.0,
+              "intensity": -755.0,
+              "absolute_snr": -1.0443299957571188,
+              "contrast_snr": 4.262991573862139,
+              "residual_delta_i": 3242.5610583780053,
+              "residual_peak_nm": 396.0
+            },
+            {
+              "series_key": "cuvB",
+              "file_stem": "water-raman-20261203-162357",
+              "replicate_kind": "reseat",
+              "peak_nm": 396.0,
+              "intensity": 1099.0,
+              "absolute_snr": 3.6835372508350424,
+              "contrast_snr": 11.114967948220867,
+              "residual_delta_i": 3386.985221069198,
+              "residual_peak_nm": 396.0
+            },
+            {
+              "series_key": "cuvB",
+              "file_stem": "water-raman-20261203-162523",
+              "replicate_kind": "reseat",
+              "peak_nm": 396.0,
+              "intensity": 2597.0,
+              "absolute_snr": 2.2408369955736394,
+              "contrast_snr": 2.8619323627719906,
+              "residual_delta_i": 3198.647371268382,
+              "residual_peak_nm": 396.0
+            },
+            {
+              "series_key": "cuvB",
+              "file_stem": "water-raman-20261203-162850",
+              "replicate_kind": "reseat",
+              "peak_nm": 395.0,
+              "intensity": 2214.0,
+              "absolute_snr": 4.305492237361344,
+              "contrast_snr": 5.7918577785758965,
+              "residual_delta_i": 2981.2665863374805,
+              "residual_peak_nm": 395.0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

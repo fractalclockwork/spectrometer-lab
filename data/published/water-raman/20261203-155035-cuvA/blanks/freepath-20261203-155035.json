@@ -1,0 +1,610 @@
+{
+  "schema_version": "1.0",
+  "experiment": "freepath",
+  "method_name": "freepath",
+  "series_id": null,
+  "replicate_kind": null,
+  "passed": true,
+  "provenance": {
+    "utc": "2026-12-03T23:51:35.000257+00:00",
+    "operator": null,
+    "git_commit": "6b1fe3f",
+    "script_name": "scripts/run_freepath_serial.py",
+    "instrument_model": "55",
+    "firmware": null,
+    "serial": null
+  },
+  "ls55_optics": {
+    "ex_nm": 350.0,
+    "em_lo": 380.0,
+    "em_hi": 420.0,
+    "interval_nm": 1.0,
+    "speed": 120,
+    "slit_nm": 5.0,
+    "mx": 1
+  },
+  "optical_path_config": {
+    "geometry": "free_path",
+    "holder_id": null,
+    "cuvette_windows": null,
+    "cuvette_material": null,
+    "path_length_mm": null,
+    "fiber_id": null,
+    "notes": null
+  },
+  "excitation_source_config": {
+    "source_type": "internal_xe",
+    "interlock_ok": null,
+    "notes": null
+  },
+  "auxiliary_state": {},
+  "sample": {
+    "sample_id": null,
+    "solvent": null,
+    "dilution": null,
+    "concentration": null,
+    "temperature_c": null,
+    "a_ex": null,
+    "a_em": null
+  },
+  "review_analysis": {
+    "blank_csv": null,
+    "guide_nm": null,
+    "half_window_nm": null,
+    "noise_lo_nm": null,
+    "noise_hi_nm": null,
+    "wing_left": null,
+    "wing_right": null,
+    "peak": null,
+    "absolute_snr": null,
+    "contrast_snr": null,
+    "clipped": false,
+    "overload_0107": false
+  },
+  "artifacts": {
+    "csv": "data/published/water-raman/20261203-155035-cuvA/blanks/freepath-20261203-155035.csv"
+  },
+  "warnings": [],
+  "errors": [],
+  "settings": {
+    "ex_nm": 350.0,
+    "em_lo": 380.0,
+    "em_hi": 420.0,
+    "interval_nm": 1.0,
+    "speed": 120,
+    "slit_nm": 5.0,
+    "mx": 1
+  },
+  "baud": 9600,
+  "expected": null,
+  "blank_csv": null,
+  "csv": "data/published/water-raman/20261203-155035-cuvA/blanks/freepath-20261203-155035.csv",
+  "png": "logs/empty-cuvette/freepath-20261203-155035.png",
+  "raw_log": "logs/empty-cuvette/freepath-20261203-155035.log",
+  "peaks": [],
+  "peak": null,
+  "snr": null,
+  "clipped": null,
+  "max_abs_intensity": null,
+  "postprocess_errors": [],
+  "stage2_pass": true,
+  "compartment_closed": true,
+  "es_before": 1,
+  "es_after": 1,
+  "restored": true,
+  "dark": {
+    "label": "dark",
+    "wavelength_nm": [
+      380.0,
+      381.0,
+      382.0,
+      383.0,
+      384.0,
+      385.0,
+      386.0,
+      387.0,
+      388.0,
+      389.0,
+      390.0,
+      391.0,
+      392.0,
+      393.0,
+      394.0,
+      395.0,
+      396.0,
+      397.0,
+      398.0,
+      399.0,
+      400.0,
+      401.0,
+      402.0,
+      403.0,
+      404.0,
+      405.0,
+      406.0,
+      407.0,
+      408.0,
+      409.0,
+      410.0,
+      411.0,
+      412.0,
+      413.0,
+      414.0,
+      415.0,
+      416.0,
+      417.0,
+      418.0,
+      419.0,
+      420.0
+    ],
+    "intensity": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": {
+      "raw": "55.F1,1001,350.0,380.0,  120.019, 5.0, 5.0,   41,   1.0",
+      "revision": "F1",
+      "mx": 1,
+      "ex_nm": 350.0,
+      "em_nm": 380.0,
+      "speed": 120,
+      "ex_slit": 5.0,
+      "em_slit": 5.0,
+      "max_points": 41,
+      "data_interval": 1.0
+    },
+    "final_code": "0000",
+    "max_abs_intensity": 0
+  },
+  "empty_on": {
+    "label": "empty_on",
+    "wavelength_nm": [
+      380.0,
+      381.0,
+      382.0,
+      383.0,
+      384.0,
+      385.0,
+      386.0,
+      387.0,
+      388.0,
+      389.0,
+      390.0,
+      391.0,
+      392.0,
+      393.0,
+      394.0,
+      395.0,
+      396.0,
+      397.0,
+      398.0,
+      399.0,
+      400.0,
+      401.0,
+      402.0,
+      403.0,
+      404.0,
+      405.0,
+      406.0,
+      407.0,
+      408.0,
+      409.0,
+      410.0,
+      411.0,
+      412.0,
+      413.0,
+      414.0,
+      415.0,
+      416.0,
+      417.0,
+      418.0,
+      419.0,
+      420.0
+    ],
+    "intensity": [
+      13092,
+      14010,
+      13588,
+      13061,
+      12935,
+      12680,
+      12275,
+      12107,
+      11621,
+      11694,
+      11620,
+      11429,
+      11668,
+      11111,
+      10983,
+      10525,
+      10589,
+      10565,
+      10038,
+      9886,
+      10009,
+      10070,
+      9764,
+      9738,
+      9625,
+      9773,
+      9961,
+      9729,
+      9746,
+      10106,
+      9799,
+      9470,
+      9152,
+      9275,
+      9407,
+      9612,
+      9836,
+      10198,
+      10118,
+      10286,
+      9887
+    ],
+    "status": {
+      "raw": "55.F1,1001,350.0,380.0,  120.019, 5.0, 5.0,   41,   1.0",
+      "revision": "F1",
+      "mx": 1,
+      "ex_nm": 350.0,
+      "em_nm": 380.0,
+      "speed": 120,
+      "ex_slit": 5.0,
+      "em_slit": 5.0,
+      "max_points": 41,
+      "data_interval": 1.0
+    },
+    "final_code": "0000",
+    "max_abs_intensity": 14010
+  },
+  "transactions": [
+    {
+      "command": "$AB",
+      "initial_code": "0002",
+      "final_code": "0002",
+      "data": [],
+      "raw_records": [
+        "303030320d0a"
+      ]
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "1"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f310d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$GM",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "365.0,435.0"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f3336352e302c3433352e300d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SX",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "10.0"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f31302e300d0a",
+        "b5303030300d0a"
+      ]
+    },
+    {
+      "command": "$SM",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "10.0"
+      ],
+      "raw_records": [
+        "30b530300d0a",
+        "7f31302e300d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$DT 0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$MX 1",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$AL 380.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$AH 420.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SI 1.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SS 120",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$GM 350.0,380.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SX 5.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SM 5.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$ES 1",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "1"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f310d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SC 1",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "55.F1,1001,350.0,380.0,  120.019, 5.0, 5.0,   41,   1.0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,0,0",
+        "0,0,-9999,-9999"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f35352e46312c313030312c3335302e302c3338302e302c20203132302e3031392c20352e302c20352e302c20202034312c202020312e300d0a",
+        "303030300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c302c300d0a",
+        "7f302c302c2d393939392c2d393939390d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$ES 0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "0"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f300d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SC 1",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "55.F1,1001,350.0,380.0,  120.019, 5.0, 5.0,   41,   1.0",
+        "13092,14010,13588,13061",
+        "12935,12680,12275,12107",
+        "11621,11694,11620,11429",
+        "11668,11111,10983,10525",
+        "10589,10565,10038,9886",
+        "10009,10070,9764,9738",
+        "9625,9773,9961,9729",
+        "9746,10106,9799,9470",
+        "9152,9275,9407,9612",
+        "9836,10198,10118,10286",
+        "9887,9329,-9999,-9999"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f35352e46312c313030312c3335302e302c3338302e302c20203132302e3031392c20352e302c20352e302c20202034312c202020312e300d0a",
+        "303030300d0a",
+        "7f31333039322c31343031302c31333538382c31333036310d0a",
+        "7f31323933352c31323638302c31323237352c31323130370d0a",
+        "7f31313632312c31313639342c31313632302c31313432390d0a",
+        "7f31313636382c31313131312c31303938332c31303532350d0a",
+        "7f31303538392c31303536352c31303033382c393838360d0a",
+        "7f31303030392c31303037302c393736342c393733380d0a",
+        "7f393632352c393737332c393936312c393732390d0a",
+        "7f393734362c31303130362c393739392c393437300d0a",
+        "7f393135322c393237352c393430372c393631320d0a",
+        "7f393833362c31303139382c31303131382c31303238360d0a",
+        "7f393838372c393332392c2d393939392c2d393939390d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$ES 1",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$ES",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [
+        "1"
+      ],
+      "raw_records": [
+        "303030300d0a",
+        "7f310d0a",
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$GM 365.0,435.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SX 10.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    },
+    {
+      "command": "$SM 10.0",
+      "initial_code": "0000",
+      "final_code": "0000",
+      "data": [],
+      "raw_records": [
+        "303030300d0a"
+      ]
+    }
+  ]
+}

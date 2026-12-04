@@ -1,0 +1,476 @@
+{
+  "series_id": "20261203-161208-cuvB",
+  "guide_nm": 397.0,
+  "log_dir": "data/published/water-raman/20261203-161208-cuvB",
+  "n_matched": 11,
+  "n_skipped": 0,
+  "skipped": [],
+  "by_replicate_kind": {
+    "sanity": {
+      "n": 1,
+      "peak_nm_mean": 394.0,
+      "peak_nm_std": 0.0,
+      "delta_nm_mean": -3.0,
+      "delta_nm_std": 0.0,
+      "snr_mean": 0.5712392488112867,
+      "snr_std": 0.0,
+      "runs": [
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-161357.json",
+          "replicate_kind": "sanity",
+          "passed": true,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 380.0,
+            "em_hi": 420.0,
+            "interval_nm": 1.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 394.0,
+            "observed_intensity": 253.0,
+            "delta_nm": -3.0
+          },
+          "snr": 0.5712392488112867
+        }
+      ]
+    },
+    "technical": {
+      "n": 5,
+      "peak_nm_mean": 396.6,
+      "peak_nm_std": 1.3416407864998738,
+      "delta_nm_mean": -0.4,
+      "delta_nm_std": 1.3416407864998738,
+      "snr_mean": 1.1049106797435517,
+      "snr_std": 0.6336629662386825,
+      "runs": [
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-161457.json",
+          "replicate_kind": "technical",
+          "passed": true,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 380.0,
+            "em_hi": 420.0,
+            "interval_nm": 1.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 396.0,
+            "observed_intensity": 408.0,
+            "delta_nm": -1.0
+          },
+          "snr": 0.43958231216180954
+        },
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-161556.json",
+          "replicate_kind": "technical",
+          "passed": true,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 380.0,
+            "em_hi": 420.0,
+            "interval_nm": 1.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 396.0,
+            "observed_intensity": 776.0,
+            "delta_nm": -1.0
+          },
+          "snr": 1.5336922376509303
+        },
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-161655.json",
+          "replicate_kind": "technical",
+          "passed": true,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 380.0,
+            "em_hi": 420.0,
+            "interval_nm": 1.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 396.0,
+            "observed_intensity": 713.0,
+            "delta_nm": -1.0
+          },
+          "snr": 1.9703019029545543
+        },
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-161755.json",
+          "replicate_kind": "technical",
+          "passed": true,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 380.0,
+            "em_hi": 420.0,
+            "interval_nm": 1.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 396.0,
+            "observed_intensity": 353.0,
+            "delta_nm": -1.0
+          },
+          "snr": 0.9188920176895481
+        },
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-161934.json",
+          "replicate_kind": "technical",
+          "passed": true,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 380.0,
+            "em_hi": 420.0,
+            "interval_nm": 1.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 399.0,
+            "observed_intensity": 622.0,
+            "delta_nm": 2.0
+          },
+          "snr": 0.6620849282609161
+        }
+      ]
+    },
+    "reseat": {
+      "n": 5,
+      "peak_nm_mean": 396.6,
+      "peak_nm_std": 1.949358868961793,
+      "delta_nm_mean": -0.4,
+      "delta_nm_std": 1.9493588689617927,
+      "snr_mean": 1.5887976207131644,
+      "snr_std": 2.604694735378881,
+      "runs": [
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-162108.json",
+          "replicate_kind": "reseat",
+          "passed": true,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 380.0,
+            "em_hi": 420.0,
+            "interval_nm": 1.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 400.0,
+            "observed_intensity": -509.0,
+            "delta_nm": 3.0
+          },
+          "snr": -1.2415483844470856
+        },
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-162226.json",
+          "replicate_kind": "reseat",
+          "passed": true,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 380.0,
+            "em_hi": 420.0,
+            "interval_nm": 1.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 396.0,
+            "observed_intensity": -755.0,
+            "delta_nm": -1.0
+          },
+          "snr": -1.0443299957571188
+        },
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-162357.json",
+          "replicate_kind": "reseat",
+          "passed": true,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 380.0,
+            "em_hi": 420.0,
+            "interval_nm": 1.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 396.0,
+            "observed_intensity": 1099.0,
+            "delta_nm": -1.0
+          },
+          "snr": 3.6835372508350424
+        },
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-162523.json",
+          "replicate_kind": "reseat",
+          "passed": true,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 380.0,
+            "em_hi": 420.0,
+            "interval_nm": 1.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 396.0,
+            "observed_intensity": 2597.0,
+            "delta_nm": -1.0
+          },
+          "snr": 2.2408369955736394
+        },
+        {
+          "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-162850.json",
+          "replicate_kind": "reseat",
+          "passed": true,
+          "settings": {
+            "ex_nm": 350.0,
+            "em_lo": 380.0,
+            "em_hi": 420.0,
+            "interval_nm": 1.0,
+            "speed": 120,
+            "slit_nm": 5.0
+          },
+          "peak": {
+            "observed_nm": 395.0,
+            "observed_intensity": 2214.0,
+            "delta_nm": -2.0
+          },
+          "snr": 4.305492237361344
+        }
+      ]
+    },
+    "other": {
+      "n": 0,
+      "peak_nm_mean": null,
+      "peak_nm_std": null,
+      "delta_nm_mean": null,
+      "delta_nm_std": null,
+      "snr_mean": null,
+      "snr_std": null,
+      "runs": []
+    }
+  },
+  "calibration_technical_plus_reseat": {
+    "n": 10,
+    "peak_nm_mean": 396.6,
+    "peak_nm_std": 1.577621275493231,
+    "delta_nm_mean": -0.4,
+    "delta_nm_std": 1.577621275493231,
+    "snr_mean": 1.346854150228358,
+    "snr_std": 1.8052152874464644,
+    "runs": [
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-161457.json",
+        "replicate_kind": "technical",
+        "passed": true,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 380.0,
+          "em_hi": 420.0,
+          "interval_nm": 1.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 396.0,
+          "observed_intensity": 408.0,
+          "delta_nm": -1.0
+        },
+        "snr": 0.43958231216180954
+      },
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-161556.json",
+        "replicate_kind": "technical",
+        "passed": true,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 380.0,
+          "em_hi": 420.0,
+          "interval_nm": 1.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 396.0,
+          "observed_intensity": 776.0,
+          "delta_nm": -1.0
+        },
+        "snr": 1.5336922376509303
+      },
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-161655.json",
+        "replicate_kind": "technical",
+        "passed": true,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 380.0,
+          "em_hi": 420.0,
+          "interval_nm": 1.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 396.0,
+          "observed_intensity": 713.0,
+          "delta_nm": -1.0
+        },
+        "snr": 1.9703019029545543
+      },
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-161755.json",
+        "replicate_kind": "technical",
+        "passed": true,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 380.0,
+          "em_hi": 420.0,
+          "interval_nm": 1.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 396.0,
+          "observed_intensity": 353.0,
+          "delta_nm": -1.0
+        },
+        "snr": 0.9188920176895481
+      },
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-161934.json",
+        "replicate_kind": "technical",
+        "passed": true,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 380.0,
+          "em_hi": 420.0,
+          "interval_nm": 1.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 399.0,
+          "observed_intensity": 622.0,
+          "delta_nm": 2.0
+        },
+        "snr": 0.6620849282609161
+      },
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-162108.json",
+        "replicate_kind": "reseat",
+        "passed": true,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 380.0,
+          "em_hi": 420.0,
+          "interval_nm": 1.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 400.0,
+          "observed_intensity": -509.0,
+          "delta_nm": 3.0
+        },
+        "snr": -1.2415483844470856
+      },
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-162226.json",
+        "replicate_kind": "reseat",
+        "passed": true,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 380.0,
+          "em_hi": 420.0,
+          "interval_nm": 1.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 396.0,
+          "observed_intensity": -755.0,
+          "delta_nm": -1.0
+        },
+        "snr": -1.0443299957571188
+      },
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-162357.json",
+        "replicate_kind": "reseat",
+        "passed": true,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 380.0,
+          "em_hi": 420.0,
+          "interval_nm": 1.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 396.0,
+          "observed_intensity": 1099.0,
+          "delta_nm": -1.0
+        },
+        "snr": 3.6835372508350424
+      },
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-162523.json",
+        "replicate_kind": "reseat",
+        "passed": true,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 380.0,
+          "em_hi": 420.0,
+          "interval_nm": 1.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 396.0,
+          "observed_intensity": 2597.0,
+          "delta_nm": -1.0
+        },
+        "snr": 2.2408369955736394
+      },
+      {
+        "path": "/home/plastic/src/spectrometer-lab/logs/water-raman/water-raman-20261203-162850.json",
+        "replicate_kind": "reseat",
+        "passed": true,
+        "settings": {
+          "ex_nm": 350.0,
+          "em_lo": 380.0,
+          "em_hi": 420.0,
+          "interval_nm": 1.0,
+          "speed": 120,
+          "slit_nm": 5.0
+        },
+        "peak": {
+          "observed_nm": 395.0,
+          "observed_intensity": 2214.0,
+          "delta_nm": -2.0
+        },
+        "snr": 4.305492237361344
+      }
+    ]
+  },
+  "published_runs": [
+    "water-raman-20261203-161357",
+    "water-raman-20261203-161457",
+    "water-raman-20261203-161556",
+    "water-raman-20261203-161655",
+    "water-raman-20261203-161755",
+    "water-raman-20261203-161934",
+    "water-raman-20261203-162108",
+    "water-raman-20261203-162226",
+    "water-raman-20261203-162357",
+    "water-raman-20261203-162523",
+    "water-raman-20261203-162850"
+  ]
+}

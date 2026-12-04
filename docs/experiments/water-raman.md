@@ -129,3 +129,52 @@ Summary: optical path **go**; technical peak ~`395 nm` (Δ ≈ `−2 nm`); absol
 1. PerkinElmer LS 55 published water Raman sensitivity: `500:1` RMS SNR at Ex `350 nm`, `10 nm` Ex/Em bandpass, distilled water in `L2250140` — see [../reference/instrument-specs.md](../reference/instrument-specs.md).
 2. Water O–H Raman (~`3400 cm⁻¹`) appears near **397 nm** under Ex `350 nm` — [../software/features-and-roadmap.md](../software/features-and-roadmap.md).
 3. Series analysis: [../assessment/water-raman-baseline.md](../assessment/water-raman-baseline.md).
+
+---
+
+## 10. Gateway + new-holder campaign (2026-12-03)
+
+Two-cuvette distilled-water series on the **new sample holder**, remote via `pi@cede-pi.local`. Comparative **SNR + reproducibility** report vs baseline `20261103-1629` (absolute vs continuum-contrast SNR, reseat peak σ, intensity/contrast CVs, figures): [../assessment/water-raman-new-holder-20261203.md](../assessment/water-raman-new-holder-20261203.md). Regenerate figures with `uv run python scripts/plot_water_raman_campaign_compare.py`.
+
+**Method deltas vs §2–3:** empty **seated cuvette** blank (not freepath); slits **`5 nm`**, step **`1 nm`**; one series per cuvette (blank → fill → sanity → technical×5 → reseat×5).
+
+**Reach the LS 55 on the Pi:**
+
+```bash
+# On Pi (leave running)
+python3 gateway_serial_bridge.py serve \
+  --listen 127.0.0.1 --tcp-port 29700 \
+  --serial-port /dev/serial/by-id/usb-Prolific_Technology_Inc._USB-Serial_Controller-if00-port0 \
+  --baud 9600
+
+# On Dev-Host
+ssh -N -L 29700:127.0.0.1:29700 pi@cede-pi.local &
+python3 ~/src/self-driving-lab/legacy/tools/gateway_serial_bridge.py pty \
+  --host 127.0.0.1 --tcp-port 29700 --link /tmp/ls55-bridge
+
+# Mandatory control test before any blank/scan
+uv run python scripts/kill_xe.py --port /tmp/ls55-bridge --baud 9600
+```
+
+Bridge script: `~/src/self-driving-lab/legacy/tools/gateway_serial_bridge.py` (SDL legacy until lab-fabric owns the thread).
+
+**Empty-cuvette blank + filled series** (repeat per cuvette; change `SERIES` / blank path):
+
+```bash
+PORT=/tmp/ls55-bridge
+SERIES=$(date +%Y%m%d-%H%M%S)-cuvA
+
+uv run python scripts/run_freepath_serial.py \
+  --port "$PORT" --stage2-pass --compartment-closed --baud 9600 \
+  --ex 350 --em-lo 380 --em-hi 420 --slit 5 --interval 1 --speed 120 \
+  --log-dir logs/empty-cuvette
+
+BLANK=logs/empty-cuvette/freepath-<stamp>.csv
+# fill cuvette with distilled water, reseat, door closed — then:
+uv run python scripts/run_water_raman_serial.py \
+  --port "$PORT" --stage2-pass --sample-loaded --baud 9600 \
+  --ex 350 --em-lo 380 --em-hi 420 --slit 5 --interval 1 --speed 120 \
+  --blank "$BLANK" --replicate-kind sanity --series-id "$SERIES"
+```
+
+Published: `data/published/water-raman/20261203-155035-cuvA`, `…/20261203-161208-cuvB`.

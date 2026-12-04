@@ -33,6 +33,28 @@
       "assessment": "docs/assessment/water-raman-baseline.md",
       "figures": "docs/assessment/figures/water-raman-20261103",
       "n_runs": 11
+    },
+    {
+      "experiment": "water-raman",
+      "series_id": "20261203-155035-cuvA",
+      "status": "new_holder_hires",
+      "geometry": "right_angle_4w",
+      "path": "data/published/water-raman/20261203-155035-cuvA",
+      "summary_path": "data/published/water-raman/20261203-155035-cuvA/20261203-155035-cuvA-summary.json",
+      "assessment": "docs/assessment/water-raman-new-holder-20261203.md",
+      "figures": null,
+      "n_runs": 11
+    },
+    {
+      "experiment": "water-raman",
+      "series_id": "20261203-161208-cuvB",
+      "status": "new_holder_hires",
+      "geometry": "right_angle_4w",
+      "path": "data/published/water-raman/20261203-161208-cuvB",
+      "summary_path": "data/published/water-raman/20261203-161208-cuvB/20261203-161208-cuvB-summary.json",
+      "assessment": "docs/assessment/water-raman-new-holder-20261203.md",
+      "figures": null,
+      "n_runs": 11
     }
   ]
 }
