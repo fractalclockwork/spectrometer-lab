@@ -208,4 +208,4 @@ A is the stronger demonstration that the new holder improves seating. B still be
 - [ ] Label physical cuvettes A/B (material, path, markings) in sidecars / catalog.
 - [ ] Matched-method redo on new holder (freepath + 10 nm) for intensity-comparable absolute SNR vs baseline.
 - [ ] Investigate B empty-cuvette oversubtract on early reseats (orientation, fill, stray scatter).
-- [ ] Harden gateway serial bridge against intermittent empty-read timeouts.
+- [x] Harden IOP link retries / busy wait; demote byte bridge to debug — see [../software/control-plane.md](../software/control-plane.md).

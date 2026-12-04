@@ -138,43 +138,49 @@ Two-cuvette distilled-water series on the **new sample holder**, remote via `pi@
 
 **Method deltas vs §2–3:** empty **seated cuvette** blank (not freepath); slits **`5 nm`**, step **`1 nm`**; one series per cuvette (blank → fill → sanity → technical×5 → reseat×5).
 
-**Reach the LS 55 on the Pi:**
+**Preferred reach (production):** run the LS 55 HTTP IOP **on the Pi** against the local Prolific by-id — see [../software/control-plane.md](../software/control-plane.md) and [../software/pi-iop.md](../software/pi-iop.md). Command serialization and busy `0110` stay in `LS55Service`; the gateway stays thin.
 
 ```bash
-# On Pi (leave running)
-python3 gateway_serial_bridge.py serve \
-  --listen 127.0.0.1 --tcp-port 29700 \
-  --serial-port /dev/serial/by-id/usb-Prolific_Technology_Inc._USB-Serial_Controller-if00-port0 \
-  --baud 9600
-
-# On Dev-Host
-ssh -N -L 29700:127.0.0.1:29700 pi@cede-pi.local &
-python3 ~/src/self-driving-lab/legacy/tools/gateway_serial_bridge.py pty \
-  --host 127.0.0.1 --tcp-port 29700 --link /tmp/ls55-bridge
-
-# Mandatory control test before any blank/scan
-uv run python scripts/kill_xe.py --port /tmp/ls55-bridge --baud 9600
+# On cede-pi
+PORT=/dev/serial/by-id/usb-Prolific_Technology_Inc._USB-Serial_Controller-if00-port0
+uv run python scripts/run_iop_session.py \
+  --host 0.0.0.0 --http-port 8055 \
+  --port "$PORT" --gate-a-pass --compartment-closed --no-lease
+# Dev-Host → http://cede-pi.local:8055/
 ```
 
-Bridge script: `~/src/self-driving-lab/legacy/tools/gateway_serial_bridge.py` (SDL legacy until lab-fabric owns the thread).
-
-**Empty-cuvette blank + filled series** (repeat per cuvette; change `SERIES` / blank path):
+**Debug / break-glass only:** SDL `gateway_serial_bridge.py` → `/tmp/ls55-bridge` (raw byte pipe; no busy awareness). If you must use it, hold a reach lease and prefer one `LS55Service` session:
 
 ```bash
-PORT=/tmp/ls55-bridge
+# Pi: bridge serve (debug) … Host: ssh -L + pty → /tmp/ls55-bridge
+uv run python scripts/with_reach_lease.py -- \
+  uv run python scripts/run_iop_session.py \
+    --port /tmp/ls55-bridge --gate-a-pass --compartment-closed --lease
+
+# Or wrap one-shot CLIs:
+uv run python scripts/with_reach_lease.py -- \
+  uv run python scripts/kill_xe.py --port /tmp/ls55-bridge --baud 9600
+```
+
+**Empty-cuvette blank + filled series** (repeat per cuvette; change `SERIES` / blank path). Prefer HTTP IOP scans when available; CLI form:
+
+```bash
+PORT=/tmp/ls55-bridge   # debug bridge — or omit and use Pi IOP HTTP
 SERIES=$(date +%Y%m%d-%H%M%S)-cuvA
 
-uv run python scripts/run_freepath_serial.py \
-  --port "$PORT" --stage2-pass --compartment-closed --baud 9600 \
-  --ex 350 --em-lo 380 --em-hi 420 --slit 5 --interval 1 --speed 120 \
-  --log-dir logs/empty-cuvette
+uv run python scripts/with_reach_lease.py -- \
+  uv run python scripts/run_freepath_serial.py \
+    --port "$PORT" --stage2-pass --compartment-closed --baud 9600 \
+    --ex 350 --em-lo 380 --em-hi 420 --slit 5 --interval 1 --speed 120 \
+    --log-dir logs/empty-cuvette
 
 BLANK=logs/empty-cuvette/freepath-<stamp>.csv
 # fill cuvette with distilled water, reseat, door closed — then:
-uv run python scripts/run_water_raman_serial.py \
-  --port "$PORT" --stage2-pass --sample-loaded --baud 9600 \
-  --ex 350 --em-lo 380 --em-hi 420 --slit 5 --interval 1 --speed 120 \
-  --blank "$BLANK" --replicate-kind sanity --series-id "$SERIES"
+uv run python scripts/with_reach_lease.py -- \
+  uv run python scripts/run_water_raman_serial.py \
+    --port "$PORT" --stage2-pass --sample-loaded --baud 9600 \
+    --ex 350 --em-lo 380 --em-hi 420 --slit 5 --interval 1 --speed 120 \
+    --blank "$BLANK" --replicate-kind sanity --series-id "$SERIES"
 ```
 
 Published: `data/published/water-raman/20261203-155035-cuvA`, `…/20261203-161208-cuvB`.

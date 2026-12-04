@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | **Reference** | [reference/](reference/) | Stable RS-232 protocol, instrument specs, and the [wavelength / wavenumber chart guide](reference/spectral-reference-charts.md) |
 | **Issues** | [issues/](issues/) | Known limitations, serial-glitch taxonomy, open TODOs |
-| **Software** | [software/](software/) | Features/roadmap and Stage 0/1 operator sign-off |
+| **Software** | [software/](software/) | Features/roadmap, Stage 0/1 sign-off, [control plane](software/control-plane.md), [Pi IOP](software/pi-iop.md) |
 | **Experiments** | [experiments/](experiments/) | Procedures / SOPs / CLI recipes |
 | **Assessment** | [assessment/](assessment/) | Bench results, DIY baselines, fixture design notes |
 | **Talks** | [talks/](talks/) | Presentation materials |

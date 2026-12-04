@@ -69,7 +69,14 @@ uv run python scripts/run_dashboard.py
 # Offline DUT demo (fixture power-on → safe idle):
 uv run python scripts/run_dashboard.py --fixture demo_session --gate-a-pass --compartment-closed
 # open http://127.0.0.1:8055/?fixture=demo_session
+
+# Long-lived IOP session (serialize all cmds; optional reach lease)
+# Prefer on cede-pi with local Prolific — see docs/software/pi-iop.md
+uv run python scripts/run_iop_session.py --port /dev/serial/by-id/<adapter> \
+  --gate-a-pass --compartment-closed --no-lease
 ```
+
+Control plane (thin gateway / busy `0110` / demote byte bridge): [docs/software/control-plane.md](docs/software/control-plane.md).
 
 ## Repository Layout
 

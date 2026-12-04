@@ -34,6 +34,8 @@ class ConnectBody(BaseModel):
     compartment_closed: bool = False
     clear_busy: bool = False
     boot_wait_s: float = 90.0
+    busy_wait_s: float = 0.0
+    link_retries: int = 2
 
 
 class SetupBody(BaseModel):
@@ -201,6 +203,8 @@ def create_app(
                 compartment_closed=body.compartment_closed,
                 clear_busy=body.clear_busy,
                 boot_wait_s=body.boot_wait_s,
+                busy_wait_s=body.busy_wait_s,
+                link_retries=body.link_retries,
             )
         except Exception as exc:
             raise HTTPException(400, str(exc)) from exc

@@ -338,6 +338,8 @@ class LS55Service:
         compartment_closed: bool = False,
         clear_busy: bool = False,
         boot_wait_s: float = 90.0,
+        busy_wait_s: float = 0.0,
+        link_retries: int = 2,
     ) -> dict[str, Any]:
         return self._call(
             "connect",
@@ -347,6 +349,8 @@ class LS55Service:
             compartment_closed=compartment_closed,
             clear_busy=clear_busy,
             boot_wait_s=boot_wait_s,
+            busy_wait_s=busy_wait_s,
+            link_retries=link_retries,
         )
 
     def disconnect(self) -> dict[str, Any]:
@@ -482,6 +486,8 @@ class LS55Service:
         compartment_closed: bool,
         clear_busy: bool = False,
         boot_wait_s: float = 90.0,
+        busy_wait_s: float = 0.0,
+        link_retries: int = 2,
     ) -> dict[str, Any]:
         if not gate_a_pass:
             raise ValueError("gate_a_pass required")
@@ -516,28 +522,14 @@ class LS55Service:
         self._engine = engine
         self._port = chosen
 
-        discover = run_discover(
+        discover = self._discover_until_ready(
             engine,
-            gate_a_pass=True,
             port=chosen,
             boot_wait_s=float(boot_wait_s),
+            clear_busy=bool(clear_busy),
+            busy_wait_s=float(busy_wait_s),
+            link_retries=max(0, int(link_retries)),
         )
-        if (
-            not discover.ready
-            and clear_busy
-            and (discover.state == "busy" or any("0110" in e for e in discover.errors))
-        ):
-            try:
-                engine.transact("$AB")
-            except Exception as exc:  # noqa: BLE001
-                self._warnings.append(f"$AB during clear_busy: {exc}")
-            time.sleep(0.5)
-            discover = run_discover(
-                engine,
-                gate_a_pass=True,
-                port=chosen,
-                boot_wait_s=min(15.0, float(boot_wait_s)),
-            )
 
         self._record_link_from_discover(discover, port=chosen)
 
@@ -553,7 +545,7 @@ class LS55Service:
         self._es_position = discover.es_position
         snap = capture_status_snapshot(engine)
         self._status = snap.to_dict()
-        self._warnings = list(snap.warnings)
+        self._warnings = list(snap.warnings) + list(self._warnings)
         if snap.es_position is not None:
             self._es_position = snap.es_position
         self._last_heartbeat_mono = time.monotonic()
@@ -569,7 +561,93 @@ class LS55Service:
             "status": self._status,
             "raw_log": str(raw_log),
             "link": self._link,
+            "warnings": list(self._warnings),
         }
+
+    def _discover_until_ready(
+        self,
+        engine: TransactionEngine,
+        *,
+        port: str,
+        boot_wait_s: float,
+        clear_busy: bool,
+        busy_wait_s: float,
+        link_retries: int,
+    ):
+        """
+        Run discover with bounded link retries and optional busy wait.
+
+        - ``0110`` busy: wait up to ``busy_wait_s`` (poll), or ``clear_busy`` → ``$AB``.
+        - Empty-read / timeout errors: retry up to ``link_retries`` times (IOP only).
+        """
+        busy_deadline = (
+            time.monotonic() + busy_wait_s if busy_wait_s > 0 else None
+        )
+        link_attempts = 0
+        discover = None
+
+        while True:
+            discover = run_discover(
+                engine,
+                gate_a_pass=True,
+                port=port,
+                boot_wait_s=float(boot_wait_s),
+            )
+
+            if (
+                not discover.ready
+                and clear_busy
+                and (
+                    discover.state == "busy"
+                    or any("0110" in e for e in discover.errors)
+                )
+            ):
+                try:
+                    engine.transact("$AB")
+                except Exception as exc:  # noqa: BLE001
+                    self._warnings.append(f"$AB during clear_busy: {exc}")
+                time.sleep(0.5)
+                discover = run_discover(
+                    engine,
+                    gate_a_pass=True,
+                    port=port,
+                    boot_wait_s=min(15.0, float(boot_wait_s)),
+                )
+
+            if discover.ready:
+                return discover
+
+            errs = list(discover.errors or [])
+            is_busy = discover.state == "busy" or any(
+                "0110" in e for e in errs
+            )
+            is_link = any(
+                self._is_link_failure_text(e) for e in errs
+            ) or discover.state in {"booting"}
+
+            if (
+                is_busy
+                and not clear_busy
+                and busy_deadline is not None
+                and time.monotonic() < busy_deadline
+            ):
+                self._warnings.append(
+                    "busy 0110; waiting for instrument idle "
+                    f"({max(0.0, busy_deadline - time.monotonic()):.0f}s left)"
+                )
+                time.sleep(1.0)
+                continue
+
+            if is_link and link_attempts < link_retries:
+                link_attempts += 1
+                self._warnings.append(
+                    f"link retry {link_attempts}/{link_retries}: "
+                    + "; ".join(errs[:2])
+                )
+                time.sleep(0.5 * link_attempts)
+                continue
+
+            return discover
 
     def _record_link_from_discover(self, discover, *, port: Optional[str]) -> None:
         # Busy/boot/error never yield a trustworthy $ES — keep badge unverified.
