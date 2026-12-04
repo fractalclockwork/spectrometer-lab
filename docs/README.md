@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | **Reference** | [reference/](reference/) | Stable RS-232 protocol, instrument specs, and the [wavelength / wavenumber chart guide](reference/spectral-reference-charts.md) |
 | **Issues** | [issues/](issues/) | Known limitations, serial-glitch taxonomy, open TODOs |
-| **Software** | [software/](software/) | Features/roadmap, Stage 0/1 sign-off, [control plane](software/control-plane.md), [Pi IOP](software/pi-iop.md) |
+| **Software** | [software/](software/) | Features/roadmap, Stage 0/1 sign-off, [control plane](software/control-plane.md), [Pi IOP](software/pi-iop.md); [IOP × lab-fabric roadmap](https://github.com/fractalclockwork/lab-fabric/blob/main/docs/iop-use-cases-roadmap.md) |
 | **Experiments** | [experiments/](experiments/) | Procedures / SOPs / CLI recipes |
 | **Assessment** | [assessment/](assessment/) | Bench results, DIY baselines, fixture design notes |
 | **Talks** | [talks/](talks/) | Presentation materials |
@@ -18,6 +18,13 @@ Published measurement series (CSV + §7 sidecars): [`../data/`](../data/).
 2. Roadmap: [software/features-and-roadmap.md](software/features-and-roadmap.md)
 3. Structure review: [assessment/project-structure-review.md](assessment/project-structure-review.md)
 4. Known issues: [issues/known-issues-and-limitations.md](issues/known-issues-and-limitations.md)
+
+## Talks
+
+| Document | Topic |
+| --- | --- |
+| [talks/sfsu-spectroscopy-intro.md](talks/sfsu-spectroscopy-intro.md) | Five-minute intro (serial → aqueous baselines) |
+| [talks/sfsu-ls55-progress-roadmap.md](talks/sfsu-ls55-progress-roadmap.md) | Five-minute progress + roadmap ([HTML](talks/sfsu-ls55-progress-roadmap.html) · [PDF](talks/sfsu-ls55-progress-roadmap.pdf)) |
 
 ## Experiment SOPs (selected)
 

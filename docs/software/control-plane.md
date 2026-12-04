@@ -74,5 +74,6 @@ uv run python scripts/with_reach_lease.py -- \
 ## Related
 
 - Pi deploy recipe: [pi-iop.md](pi-iop.md)
+- IOP + lab-fabric roadmap (use cases → general automation): [lab-fabric iop-use-cases-roadmap](https://github.com/fractalclockwork/lab-fabric/blob/main/docs/iop-use-cases-roadmap.md) (sibling repo `~/src/lab-fabric/docs/iop-use-cases-roadmap.md`)
 - Water Raman gateway notes: [../experiments/water-raman.md](../experiments/water-raman.md) §10
 - Protocol reference: [../reference/serial-protocol.md](../reference/serial-protocol.md)
