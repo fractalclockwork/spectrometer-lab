@@ -136,6 +136,8 @@ Summary: optical path **go**; technical peak ~`395 nm` (Δ ≈ `−2 nm`); absol
 
 Two-cuvette distilled-water series on the **new sample holder**, remote via `pi@cede-pi.local`. Comparative **SNR + reproducibility** report vs baseline `20261103-1629` (absolute vs continuum-contrast SNR, reseat peak σ, intensity/contrast CVs, figures): [../assessment/water-raman-new-holder-20261203.md](../assessment/water-raman-new-holder-20261203.md). Regenerate figures with `uv run python scripts/plot_water_raman_campaign_compare.py`.
 
+**Next optical map:** excitation–emission matrix of the O–H Raman ridge on the same holder/A–B method — theory and locked grid in [eem.md](eem.md).
+
 **Method deltas vs §2–3:** empty **seated cuvette** blank (not freepath); slits **`5 nm`**, step **`1 nm`**; one series per cuvette (blank → fill → sanity → technical×5 → reseat×5).
 
 **Preferred reach (production):** run the LS 55 HTTP IOP **on the Pi** against the local Prolific by-id — see [../software/control-plane.md](../software/control-plane.md) and [../software/pi-iop.md](../software/pi-iop.md). Command serialization and busy `0110` stay in `LS55Service`; the gateway stays thin.

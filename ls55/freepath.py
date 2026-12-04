@@ -33,6 +33,12 @@ def _parse_float_field(data: str) -> Optional[float]:
         return None
 
 
+def _ascii_payload(data: str) -> Optional[str]:
+    """Return stripped ASCII-only instrument payload, or None if unusable."""
+    cleaned = "".join(ch for ch in data.strip() if 32 <= ord(ch) < 127)
+    return cleaned or None
+
+
 @dataclass
 class SpectrumSeries:
     label: str
@@ -177,11 +183,13 @@ def run_freepath(
         sm0 = engine.transact("$SM")
         result.transactions.append(_txn_summary(sm0))
         if gm0.data_records:
-            baseline_gm = gm0.data_records[0].strip()
+            baseline_gm = _ascii_payload(gm0.data_records[0])
+            if baseline_gm is None:
+                result.warnings.append("baseline $GM readback not ASCII; skip restore")
         if sx0.data_records:
-            baseline_sx = sx0.data_records[0].strip()
+            baseline_sx = _ascii_payload(sx0.data_records[0])
         if sm0.data_records:
-            baseline_sm = sm0.data_records[0].strip()
+            baseline_sm = _ascii_payload(sm0.data_records[0])
 
         # 2. Scan geometry
         for cmd in (
@@ -289,26 +297,35 @@ def run_freepath(
             )
 
         if baseline_gm:
-            restore_gm = engine.transact(
-                f"$GM {baseline_gm}", timeout_s=motion_timeout_s
-            )
-            result.transactions.append(_txn_summary(restore_gm))
+            try:
+                restore_gm = engine.transact(
+                    f"$GM {baseline_gm}", timeout_s=motion_timeout_s
+                )
+                result.transactions.append(_txn_summary(restore_gm))
+            except (TimeoutError, ProtocolError, UnicodeEncodeError, ValueError) as exc:
+                result.warnings.append(f"$GM restore skipped: {exc}")
         if baseline_sx:
             v = _parse_float_field(baseline_sx)
             if v is not None:
-                restore_sx = engine.transact(
-                    f"$SX {v:.1f}", timeout_s=motion_timeout_s
-                )
-                result.transactions.append(_txn_summary(restore_sx))
+                try:
+                    restore_sx = engine.transact(
+                        f"$SX {v:.1f}", timeout_s=motion_timeout_s
+                    )
+                    result.transactions.append(_txn_summary(restore_sx))
+                except (TimeoutError, ProtocolError, UnicodeEncodeError, ValueError) as exc:
+                    result.warnings.append(f"$SX restore skipped: {exc}")
         if baseline_sm:
             v = _parse_float_field(baseline_sm)
             if v is not None:
-                restore_sm = engine.transact(
-                    f"$SM {v:.1f}", timeout_s=motion_timeout_s
-                )
-                result.transactions.append(_txn_summary(restore_sm))
+                try:
+                    restore_sm = engine.transact(
+                        f"$SM {v:.1f}", timeout_s=motion_timeout_s
+                    )
+                    result.transactions.append(_txn_summary(restore_sm))
+                except (TimeoutError, ProtocolError, UnicodeEncodeError, ValueError) as exc:
+                    result.warnings.append(f"$SM restore skipped: {exc}")
         result.restored = True
-    except (TimeoutError, ProtocolError) as exc:
+    except (TimeoutError, ProtocolError, UnicodeEncodeError, ValueError) as exc:
         result.errors.append(f"cleanup: {exc}")
 
     result.passed = (

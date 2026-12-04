@@ -137,7 +137,7 @@ Library layout: `ls55/control.py`, `ls55/acquire.py`, `ls55/review.py`, `ls55/si
 
 ### Stage 3 — Mixtures and advanced optics
 
-1. Synchronous Scan; EEM + scatter mask → Expts 3/5.
+1. Synchronous Scan; EEM + scatter mask → Expts 3/5. First water-Raman ridge campaign: [../experiments/eem.md](../experiments/eem.md). Diagnostic @ 2.5 nm on cuvette B (do not start EEMs at calibrated-min slits; mask Rayleigh before contour autoscaling): [../assessment/eem-cuvB-2p5nm-20261204.md](../assessment/eem-cuvB-2p5nm-20261204.md).
 2. Host emission correction + relative Φ `[R]`.
 3. Autopol (`$PX`/`$PM`); phosphorescence when needed.
 
