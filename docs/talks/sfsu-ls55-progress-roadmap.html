@@ -3,56 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LS 55 — progress + roadmap for SFSU Spectroscopy</title>
+  <title>LS 55 Progress &amp; Roadmap — SFSU Spectroscopy</title>
   <style>
     :root {
-      --bg: #f3efe6;
+      --cream: #f4f0e6;
       --ink: #1b1915;
       --muted: #5c564c;
       --line: #d8d0c3;
       --green: #1c4a38;
+      --green-deep: #163b2d;
       --green-soft: #e5f0ea;
       --card: #fffdf8;
-      --amber: #7a4e0d;
+      --amber: #b56a1a;
       --amber-soft: #f8efd8;
+      --blue: #4a5d6e;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; }
     body {
-      background: var(--bg);
+      background: #111;
       color: var(--ink);
       font-family: "Segoe UI", system-ui, sans-serif;
       line-height: 1.35;
     }
     .slide {
       display: none;
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding: 3.2vh 4.5vw 7vh;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      padding: 5.5vh 6vw 8vh;
       flex-direction: column;
-      gap: 1.2vh;
+      gap: 1.4vh;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
     }
     .slide.active { display: flex; }
+    .slide.dark {
+      background: var(--green-deep);
+      color: #f7f3ea;
+      justify-content: center;
+    }
     .kicker {
       margin: 0;
       color: var(--green);
       font-size: 0.78rem;
       font-weight: 650;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
+    .slide.dark .kicker { color: #d4a574; }
     h1 {
-      margin: 0.2rem 0 0;
-      font-size: clamp(1.7rem, 3vw, 2.45rem);
-      font-weight: 640;
-      letter-spacing: -0.025em;
-      line-height: 1.12;
+      margin: 0.15rem 0 0;
+      font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      max-width: 18ch;
+    }
+    .slide.dark h1 {
+      max-width: 16ch;
+      font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+      color: #fff;
     }
     .lede {
-      margin: 0.35rem 0 0;
-      max-width: 46rem;
+      margin: 0.45rem 0 0;
+      max-width: 42rem;
       color: var(--muted);
-      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      font-size: clamp(1rem, 1.45vw, 1.2rem);
+    }
+    .slide.dark .lede { color: rgba(247, 243, 234, 0.85); max-width: 38rem; }
+    .rule {
+      width: 2.4rem;
+      height: 3px;
+      background: var(--green);
+      border: 0;
+      margin: 1.1rem 0 0;
+    }
+    .slide.dark .rule { background: #d4a574; }
+    .meta {
+      margin-top: 1.4rem;
+      color: rgba(247, 243, 234, 0.65);
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
     }
     .grid {
       display: grid;
@@ -61,107 +94,250 @@
       min-height: 0;
       flex: 1;
     }
-    .grid.two { grid-template-columns: 1.15fr 0.85fr; }
-    .grid.split { grid-template-columns: 0.9fr 1.1fr; }
-    .grid.wide-fig { grid-template-columns: 1.25fr 0.75fr; }
+    .grid.two { grid-template-columns: 1fr 1fr; }
+    .grid.three { grid-template-columns: 1fr 1fr 1fr; }
+    .grid.four { grid-template-columns: repeat(4, 1fr); }
+    .grid.split { grid-template-columns: 1.15fr 0.85fr; }
+    .grid.wide-fig { grid-template-columns: 1.35fr 0.65fr; }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 0.9rem 1rem 1rem;
+      border-radius: 14px;
+      padding: 1rem 1.1rem 1.05rem;
     }
-    .card h2 {
-      margin: 0 0 0.45rem;
-      font-size: 0.95rem;
-      letter-spacing: 0.04em;
+    .card h2, .section-label {
+      margin: 0 0 0.55rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--green);
     }
-    ul { margin: 0.2rem 0 0; padding-left: 1.15rem; }
-    li { margin: 0.28rem 0; }
+    .section-label.amber { color: var(--amber); }
+    ul { margin: 0.15rem 0 0; padding-left: 1.1rem; }
+    li { margin: 0.38rem 0; }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
     th, td {
       text-align: left;
-      padding: 0.32rem 0.4rem;
+      padding: 0.55rem 0.45rem;
       border-bottom: 1px solid var(--line);
       vertical-align: top;
     }
-    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    th {
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
     code, .mono {
       font-family: ui-monospace, "Cascadia Code", "SF Mono", monospace;
       font-size: 0.92em;
     }
-    .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.7rem; }
-    .pill {
-      background: var(--green-soft);
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.1rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 28vh;
+    }
+    .metric b {
+      display: block;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      letter-spacing: -0.03em;
       color: var(--green);
-      border-radius: 999px;
-      padding: 0.28rem 0.7rem;
+      line-height: 1.05;
+    }
+    .metric b.warn { color: var(--amber); }
+    .metric b.neutral { color: var(--ink); }
+    .metric .title {
+      margin-top: 0.55rem;
+      font-weight: 650;
+      font-size: 1rem;
+    }
+    .metric .sub { color: var(--muted); font-size: 0.88rem; margin-top: 0.2rem; }
+    .footer-note {
+      margin-top: auto;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
       font-size: 0.88rem;
-      font-weight: 600;
     }
-    .warn {
-      background: var(--amber-soft);
-      color: var(--amber);
+    .big-number {
+      margin: auto 0;
+      font-size: clamp(3rem, 7vw, 5.2rem);
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -0.04em;
+      line-height: 1;
     }
+    .accent { color: var(--green); font-weight: 650; }
+    .warn-text { color: var(--amber); font-weight: 600; }
     figure { margin: 0; min-height: 0; display: flex; flex-direction: column; }
-    figure img {
+    figure img, .plot-frame img {
       width: 100%;
       height: auto;
-      max-height: 58vh;
+      max-height: 62vh;
       object-fit: contain;
       background: white;
       border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    figcaption, .caption {
+      margin-top: 0.4rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .product {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.8rem;
+    }
+    .product img {
+      width: 42%;
+      max-height: 42vh;
+      object-fit: contain;
       border-radius: 8px;
     }
-    figcaption {
-      margin-top: 0.35rem;
-      color: var(--muted);
-      font-size: 0.85rem;
+    .product ul { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .product h3 {
+      margin: 0 0 0.45rem;
+      color: #2a6f7c;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.6rem;
-    }
-    .stat {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 0.7rem 0.8rem;
-    }
-    .stat b {
-      display: block;
-      font-size: clamp(1.15rem, 2vw, 1.55rem);
-      letter-spacing: -0.03em;
-    }
-    .stat span { color: var(--muted); font-size: 0.82rem; }
-    .flow {
+    .term-card {
+      text-align: center;
+      padding: 1.4rem 1rem;
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
+      flex-direction: column;
       align-items: center;
-      margin: 0.4rem 0 0.2rem;
-      font-family: ui-monospace, "Cascadia Code", monospace;
-      font-size: 0.86rem;
+      gap: 0.55rem;
     }
-    .flow span {
+    .term-card .icon {
+      width: 3.2rem;
+      height: 3.2rem;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
       background: var(--green-soft);
       color: var(--green);
-      border-radius: 6px;
-      padding: 0.2rem 0.45rem;
+      font-size: 1.35rem;
+      font-weight: 700;
     }
-    .flow i { color: var(--muted); font-style: normal; }
+    .term-card .icon.amber { background: var(--amber-soft); color: var(--amber); }
+    .term-card .icon.ink { background: #ece8df; color: var(--ink); }
+    .term-card h3 { margin: 0; font-size: 1.15rem; }
+    .term-card p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 18ch; }
+    .bars { display: flex; flex-direction: column; gap: 1rem; justify-content: center; padding: 0.4rem 0.2rem; }
+    .bar-row { display: grid; grid-template-columns: 9.5rem 1fr auto; gap: 0.8rem; align-items: center; }
+    .bar-row .label { font-weight: 650; font-size: 0.95rem; }
+    .track {
+      height: 1.35rem;
+      background: #ebe4d8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .fill.baseline { width: 83%; background: var(--blue); }
+    .fill.a { width: 58%; background: var(--green); }
+    .fill.b { width: 50%; background: var(--amber); }
+    .bar-row .nums { font-weight: 650; font-size: 0.95rem; white-space: nowrap; }
+    .split-status {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 1.4rem;
+      flex: 1;
+      align-items: start;
+      padding-top: 0.6rem;
+    }
+    .vline { background: var(--line); align-self: stretch; }
+    .ask-list {
+      list-style: none;
+      margin: 1.2rem 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .ask-list li {
+      display: grid;
+      grid-template-columns: 2.4rem 1fr;
+      gap: 0.7rem;
+      align-items: baseline;
+      margin: 0;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      color: #fff;
+    }
+    .ask-list .n {
+      color: #d4a574;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .mount-wrap {
+      background: #f0ebe1;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      min-height: 42vh;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 0.7rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .legend span::before {
+      content: "";
+      display: inline-block;
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 999px;
+      margin-right: 0.35rem;
+      vertical-align: -0.05rem;
+    }
+    .legend .bolt::before { background: #1b1915; }
+    .legend .grommet::before { background: #c48a4a; }
+    .legend .screw::before { background: var(--green); }
+    .source-row {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      margin-top: 1.2rem;
+      max-width: 52rem;
+    }
+    .source-row img {
+      width: 7.5rem;
+      height: 7.5rem;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .source-row a { color: #2a5db0; word-break: break-all; font-size: 0.88rem; }
     .notes {
       display: none;
       position: fixed;
       left: 4.5vw;
       right: 4.5vw;
-      bottom: 2.5rem;
+      bottom: 2.6rem;
       z-index: 2;
       background: #1b1915;
       color: #f3efe6;
@@ -179,230 +355,390 @@
       align-items: center;
       gap: 0.8rem;
       padding: 0.45rem 4.5vw 0.55rem;
-      color: var(--muted);
+      color: #9a9388;
       font-size: 0.78rem;
-      background: linear-gradient(transparent, var(--bg) 40%);
+      background: linear-gradient(transparent, rgba(0,0,0,0.35) 40%);
+      z-index: 3;
     }
     .chrome .bar {
       flex: 1;
       height: 3px;
-      background: var(--line);
+      background: rgba(255,255,255,0.18);
       border-radius: 99px;
       overflow: hidden;
     }
     .chrome .bar > div {
       height: 100%;
-      background: var(--green);
+      background: #d4a574;
       width: 0;
     }
     .chrome button {
       font: inherit;
-      color: var(--ink);
-      background: var(--card);
-      border: 1px solid var(--line);
+      color: #f7f3ea;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
       border-radius: 6px;
       padding: 0.15rem 0.55rem;
       cursor: pointer;
     }
-    .keys { letter-spacing: 0.01em; }
+    .keys { letter-spacing: 0.01em; color: #d4cec3; }
+    .divider-slide {
+      justify-content: center;
+    }
+    .divider-slide h1 { max-width: 14ch; color: var(--ink); }
     @media (max-width: 900px) {
-      .grid.two, .grid.split, .grid.wide-fig, .stats { grid-template-columns: 1fr; }
-      figure img { max-height: 36vh; }
+      .grid.two, .grid.three, .grid.four, .grid.split, .grid.wide-fig, .split-status { grid-template-columns: 1fr; }
+      .vline { display: none; }
+      .bar-row { grid-template-columns: 1fr; gap: 0.25rem; }
+      figure img, .plot-frame img { max-height: 36vh; }
     }
     @media print {
-      @page { size: letter landscape; margin: 0.4in; }
-      .chrome { display: none; }
-      .slide, .slide.active { display: block; break-after: page; min-height: auto; padding: 0.4rem; }
-      .notes { display: block; position: static; max-height: none; margin-top: 0.6rem; font-size: 0.85rem; }
-      figure img { max-height: 260px; }
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: white; height: auto; }
+      .chrome { display: none !important; }
+      .notes { display: none !important; }
+      .slide, .slide.active {
+        display: flex !important;
+        break-after: page;
+        page-break-after: always;
+        width: 13.333in;
+        height: 7.5in;
+        padding: 0.55in 0.7in 0.55in;
+      }
+      .slide:last-of-type { break-after: auto; page-break-after: auto; }
     }
   </style>
 </head>
 <body>
-  <section class="slide active" data-at="0:15">
-    <p class="kicker">1 of 7 · through 0:15</p>
-    <h1>LS 55 — progress and roadmap</h1>
-    <p class="lede">Spectroscopy Engineering Lab, SFSU. Five minutes on what tightened since the intro, the first EEM lesson, and the stages ahead.</p>
-    <div class="stats" style="margin-top: 1.2rem;">
-      <div class="stat"><b>LS 55</b><span>Firmware F1 · serial 79787</span></div>
-      <div class="stat"><b>Python host</b><span>RS-232 · operator console</span></div>
-      <div class="stat"><b>New holder</b><span>Reseat wavelength tighter</span></div>
-      <div class="stat"><b>Next</b><span>Stage 1 sign-off · Gate D</span></div>
-    </div>
-    <div class="card" style="margin-top: 1rem;">
-      <h2>Today’s path</h2>
-      <div class="flow">
-        <span>Status</span><i>→</i>
-        <span>New holder</span><i>→</i>
-        <span>Fair SNR</span><i>→</i>
-        <span>EEM lesson</span><i>→</i>
-        <span>Roadmap</span><i>→</i>
-        <span>Ask</span>
-      </div>
-    </div>
-    <p class="lede" style="margin-top: 1rem;">Keys: ← → or space · n notes · f fullscreen</p>
-    <p class="notes">Progress and roadmap for the LS 55 since the intro talk. Same instrument: firmware F1, serial 79787, our Python host. Today is what tightened, what we learned from the first EEM, and the software stages ahead.</p>
+  <!-- 1 Title -->
+  <section class="slide dark active" data-at="0:12">
+    <p class="kicker">SFSU Spectroscopy Engineering Lab</p>
+    <h1>LS 55 Progress &amp; Roadmap</h1>
+    <p class="lede">Holder repeatability, fair Raman SNR, first EEM diagnostics, and staged architecture.</p>
+    <hr class="rule">
+    <p class="meta">PerkinElmer LS 55 &nbsp;·&nbsp; Firmware F1 &nbsp;·&nbsp; Serial 79787 &nbsp;·&nbsp; Python RS-232 Host</p>
+    <p class="notes">Progress and roadmap for the LS 55. Same instrument: firmware F1, serial 79787, our Python host. Holder repeatability, fair Raman SNR, first EEM diagnostics, and the staged architecture ahead.</p>
   </section>
 
-  <section class="slide" data-at="0:55">
-    <p class="kicker">2 of 7 · Where we stand · through 0:55</p>
-    <h1>Bring-up and Stage 0 are in hand. Stage 1 awaits sign-off.</h1>
-    <div class="grid two">
-      <div class="card">
-        <h2>Passed</h2>
-        <table>
-          <tbody>
-            <tr><td>Hardware Stages 1–3</td><td><b>PASS</b> · 28 Oct</td></tr>
-            <tr><td>Stage 0 link / Xe kill</td><td><b>PASS</b> · 3 Nov</td></tr>
-            <tr><td>Aqueous baselines</td><td>Raman · tonic · B tablet</td></tr>
-          </tbody>
-        </table>
-        <div class="pills">
-          <span class="pill">USB by-id</span>
-          <span class="pill">Busy / boot honesty</span>
-          <span class="pill"><code>$ES 1</code> after link loss</span>
+  <!-- 2 Key outcomes -->
+  <section class="slide" data-at="0:37">
+    <p class="kicker">Bench record snapshot</p>
+    <h1>Key Outcomes Since Intro Talk</h1>
+    <div class="grid four" style="margin-top: 0.6rem;">
+      <div class="metric">
+        <b>PASS</b>
+        <div class="title">Hardware &amp; Stage 0</div>
+        <div class="sub">Boot, USB by-id, Xe kill.</div>
+      </div>
+      <div class="metric">
+        <b>1.52 nm</b>
+        <div class="title">Cuvette A Reseat σ</div>
+        <div class="sub">Down from 3.74 nm baseline.</div>
+      </div>
+      <div class="metric">
+        <b class="neutral">~7 SNR</b>
+        <div class="title">Continuum Contrast</div>
+        <div class="sub">Raman band stays live.</div>
+      </div>
+      <div class="metric">
+        <b class="warn">Gate D</b>
+        <div class="title">Open Seat Unlock</div>
+        <div class="sub">Blocks 500:1 &amp; ±1 nm claims.</div>
+      </div>
+    </div>
+    <p class="footer-note">All performance claims remain strictly inside verified bench records.</p>
+    <p class="notes">Four headlines. Hardware and Stage 0 passed. Cuvette A reseat sigma is 1.52 nanometers, down from 3.74. Continuum-contrast SNR is about 7 — the Raman band stays live. Gate D, the sample seat, still blocks brochure claims.</p>
+  </section>
+
+  <!-- 3 Program status -->
+  <section class="slide" data-at="1:02">
+    <p class="kicker">Program status</p>
+    <h1>Bring-Up Complete; Stage 1 Awaits Sign-Off</h1>
+    <div class="split-status">
+      <div>
+        <div class="rule" style="margin: 0 0 0.8rem;"></div>
+        <h2 class="section-label">Verified &amp; In Hand</h2>
+        <ul>
+          <li><b>Hardware Stages 1–3:</b> Passed 28 October</li>
+          <li><b>Stage 0 Link:</b> Passed 3 November</li>
+          <li><b>Safety Interlock:</b> <code>$ES 1</code> Xe kill verified</li>
+          <li><b>Aqueous Baselines:</b> Raman, tonic, B tablet</li>
+        </ul>
+      </div>
+      <div class="vline"></div>
+      <div>
+        <div class="rule" style="margin: 0 0 0.8rem; background: var(--amber);"></div>
+        <h2 class="section-label amber">Open Engineering Gates</h2>
+        <ul>
+          <li><b>Stage 1 Console:</b> Awaiting operator sign-off</li>
+          <li><b>Gate D Mount:</b> Sample seat still unsecured</li>
+          <li><b>Brochure Specs:</b> 500:1 &amp; ±1 nm stay closed</li>
+          <li class="mono" style="color: var(--muted); list-style: none; margin-left: -1.1rem;">http://127.0.0.1:8055/</li>
+        </ul>
+      </div>
+    </div>
+    <p class="notes">Verified: bring-up through October 28, Stage 0 on November 3, Xe kill after link loss, and the aqueous baselines. Open: Stage 1 console sign-off, Gate D mount, and brochure specs. Console is at localhost 8055.</p>
+  </section>
+
+  <!-- 4 Section divider -->
+  <section class="slide divider-slide" data-at="1:10">
+    <p class="kicker">Bench study · 3 December</p>
+    <h1>New Sample Holder Repeatability</h1>
+    <p class="lede">Comparing Cuvettes A and B against the unsecured baseline at Ex 350 nm.</p>
+    <hr class="rule">
+    <p class="notes">Bench study, 3 December. New sample holder repeatability: cuvettes A and B against the unsecured baseline at excitation 350.</p>
+  </section>
+
+  <!-- 5 Big number -->
+  <section class="slide" data-at="1:30">
+    <p class="kicker">Reseat wavelength precision</p>
+    <h1 style="color: var(--green); max-width: 22ch;">Cuvette A Cuts Wavelength Scatter 59%</h1>
+    <div class="big-number">3.74 → 1.52 nm</div>
+    <p class="lede" style="color: var(--green); margin-top: 0;">Reseat peak-wavelength σ on Cuvette A (1.95 nm on Cuvette B).</p>
+    <p class="warn-text" style="margin-top: 0.8rem;">Intensity still shifts on lift — Gate D fastening remains required.</p>
+    <p class="notes">Cuvette A cuts wavelength scatter 59 percent: 3.74 down to 1.52 nanometers. B lands at 1.95. Intensity still shifts on lift — Gate D fastening remains required.</p>
+  </section>
+
+  <!-- 6 Plot -->
+  <section class="slide" data-at="1:55">
+    <p class="kicker">Water Raman · Ex 350 nm</p>
+    <h1 style="max-width: 24ch;">Reseat Peak Wavelength (Mean ± σ)</h1>
+    <figure style="flex: 1;">
+      <img src="figures/peak-wavelength-reseat.png" alt="Reseat peak wavelength mean and sigma for baseline, cuvette A, and cuvette B">
+      <figcaption>Dashed line marks 397 nm water-Raman guide; Cuvette A clusters tightest near target.</figcaption>
+    </figure>
+    <p class="notes">The reseat peak-wavelength plot. Baseline is scattered. A clusters tightest near the 397 nanometer guide. Prefer A.</p>
+  </section>
+
+  <!-- 7 Fair SNR methodology -->
+  <section class="slide" data-at="2:20">
+    <p class="kicker">Fair SNR methodology</p>
+    <h1 style="max-width: 18ch;">Why Absolute-Peak SNR Misleads</h1>
+    <div class="grid split" style="margin-top: 0.4rem;">
+      <div>
+        <ul style="font-size: 1.05rem;">
+          <li><b>Baseline:</b> Freepath blank, 10 nm slits.</li>
+          <li><b>10 mm 4-window (A &amp; B):</b> Empty-cuvette blank, 5 nm slits.</li>
+          <li><b>Floor drop:</b> Continuum collapse ≠ dead optical path.</li>
+          <li class="accent">Fair metric: quote continuum-contrast SNR instead.</li>
+        </ul>
+      </div>
+      <div class="product">
+        <img src="figures/stonylab-quartz-cuvette.jpg" alt="StonyLab four-window fluorescence quartz cuvette with PTFE lids">
+        <div>
+          <h3>Key Features</h3>
+          <ul>
+            <li>Four clear walls</li>
+            <li>80% transmittance at 200 nm</li>
+            <li>≤ 0.5% pairing deviation at 200 nm</li>
+            <li>3.5 ml / 10 mm path</li>
+            <li>PTFE lid</li>
+          </ul>
         </div>
       </div>
-      <div class="card">
-        <h2>Open</h2>
-        <ul>
-          <li><b>Stage 1</b> operator console — Setup / Acquire / Results — <span class="mono">awaiting sign-off</span>.</li>
-          <li><b>Gate D</b> sample seat still unsecured.</li>
-          <li>Brochure <b>500:1</b> and ±1 nm stay closed until the seat repeats.</li>
-        </ul>
-        <p style="margin: 0.8rem 0 0; color: var(--muted);">Console: <code>uv run python scripts/run_dashboard.py</code> → <code>http://127.0.0.1:8055/</code></p>
-      </div>
     </div>
-    <p class="notes">Hardware bring-up Stages 1 through 3 passed on 28 October. Stage 0 — robust boot, USB by-id discovery, and Xe kill after link loss — passed on 3 November. The Stage 1 operator console is in the tree: Setup, Acquire, Results. It is awaiting operator sign-off. Gate D, the sample seat, is still open. The aqueous baselines from the intro — water Raman, tonic, vitamin tablet — still stand.</p>
+    <p class="notes">Why absolute-peak SNR misleads. Baseline used a freepath blank and 10 nanometer slits. A and B used empty-cuvette blanks and 5 nanometer slits. Continuum collapse is not a dead optical path. Quote continuum-contrast SNR instead. These are the 10 millimeter four-window quartz cells.</p>
   </section>
 
-  <section class="slide" data-at="1:50">
-    <p class="kicker">3 of 7 · New holder · 3 December · through 1:50</p>
-    <h1>Reseat wavelength σ fell from 3.74 nm to 1.52 nm</h1>
-    <div class="grid wide-fig">
-      <figure>
-        <img src="figures/peak-wavelength-reseat.png" alt="Reseat peak-wavelength scatter for baseline versus new-holder cuvettes A and B">
-        <figcaption>Water Raman Ex 350 nm. Baseline unsecured block vs new holder. Prefer <b>cuvette A</b>.</figcaption>
-      </figure>
-      <div class="card">
-        <h2>What improved</h2>
-        <ul>
-          <li>Reseat peak σ: <b>3.74 → 1.52 nm</b> (A), 1.95 nm (B).</li>
-          <li>Where the peak lands after a lift is much tighter.</li>
-        </ul>
-        <h2 style="margin-top: 0.9rem;">Still open</h2>
-        <ul>
-          <li>Intensity and contrast still move on lift.</li>
-          <li>Gate D fastening remains the unlock for brochure claims.</li>
-        </ul>
-      </div>
-    </div>
-    <p class="notes">We swapped to a new sample holding solution and compared cuvettes A and B against the unsecured square-bore baseline. Reseat peak-wavelength sigma fell from 3.74 nanometers on the old block to 1.52 on cuvette A, and 1.95 on B. Where the peak lands after a lift is much tighter. Intensity and contrast still move when you reseat — Gate D fastening is still the unlock for brochure claims.</p>
-  </section>
-
+  <!-- 8 Terminology -->
   <section class="slide" data-at="2:40">
-    <p class="kicker">4 of 7 · Fair SNR · through 2:40</p>
-    <h1>The Raman band is still live. Quote contrast, not collapsed absolute peak.</h1>
-    <div class="grid wide-fig">
-      <figure>
-        <img src="figures/contrast-snr-by-kind.png" alt="Continuum-contrast SNR by replicate kind for baseline and new-holder A and B">
-        <figcaption>Continuum-contrast SNR: baseline ~<b>10</b> → A ~<b>7</b> → B ~<b>6</b>. Residual ΔI still ~2–3k on good seats.</figcaption>
-      </figure>
-      <div class="card">
-        <h2>Method confound</h2>
-        <ul>
-          <li>Baseline: freepath blank, <b>10 nm</b> slits.</li>
-          <li>A/B: empty-cuvette blank, <b>5 nm</b> slits.</li>
-          <li>Absolute-peak SNR collapses with the continuum floor — that is not a dead path.</li>
-        </ul>
-        <div class="pills" style="margin-top: 0.8rem;">
-          <span class="pill">Prefer A</span>
-          <span class="pill warn">Seat still limits intensity</span>
+    <p class="kicker">Fair SNR terminology</p>
+    <h1 style="max-width: 20ch;">Signal Terms: What Dropped &amp; Why</h1>
+    <div class="grid three" style="margin-top: 0.8rem;">
+      <div class="card term-card">
+        <div class="icon">↓</div>
+        <h3>Floor Drop</h3>
+        <p>Narrow 5 nm slits lower background.</p>
+      </div>
+      <div class="card term-card">
+        <div class="icon amber">∿</div>
+        <h3>Continuum Collapse</h3>
+        <p>Empty-cuvette blank pulls baseline down.</p>
+      </div>
+      <div class="card term-card">
+        <div class="icon ink">⊘</div>
+        <h3>Dead Optical Path</h3>
+        <p>Blocked optics yield zero Raman signal.</p>
+      </div>
+    </div>
+    <p class="footer-note">A lower blank-subtracted baseline lowers absolute peak height without killing the Raman band.</p>
+    <p class="notes">Three terms. Floor drop: narrow slits lower background. Continuum collapse: empty-cuvette blank pulls the baseline down. Dead optical path: blocked optics yield zero Raman. A lower blank-subtracted baseline lowers absolute peak height without killing the band.</p>
+  </section>
+
+  <!-- 9 SNR comparison -->
+  <section class="slide" data-at="3:05">
+    <p class="kicker">Signal-to-noise comparison</p>
+    <h1 style="max-width: 20ch;">Raman Band Is Live Across All Seats</h1>
+    <div class="card" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+      <div class="bars">
+        <div class="bar-row">
+          <div class="label">Baseline (10 nm)</div>
+          <div class="track"><div class="fill baseline"></div></div>
+          <div class="nums">~10 tech / ~12 reseat</div>
+        </div>
+        <div class="bar-row">
+          <div class="label">Cuvette A (5 nm)</div>
+          <div class="track"><div class="fill a"></div></div>
+          <div class="nums">~7 tech / ~6.3 reseat</div>
+        </div>
+        <div class="bar-row">
+          <div class="label">Cuvette B (5 nm)</div>
+          <div class="track"><div class="fill b"></div></div>
+          <div class="nums">~6 tech / ~6.1 reseat</div>
         </div>
       </div>
     </div>
-    <p class="notes">Absolute-peak SNR looks catastrophic if you ignore the method change: empty-cuvette blank and 5 nanometer slits versus freepath and 10. Continuum-contrast SNR is the fairer number: about 10 on the baseline, about 7 on A, about 6 on B. Residual Raman contrast is still two to three thousand counts on good seats. Prefer cuvette A. The band is live; the seat still limits intensity.</p>
+    <div class="footer-note" style="display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+      <span>Residual Raman ΔI: <span class="accent">~2,000–3,000 counts</span> on good seats</span>
+      <span class="warn-text">Prefer Cuvette A · Seat limits intensity</span>
+    </div>
+    <p class="notes">Raman band is live across all seats. Baseline about 10 technical and 12 reseat. A about 7 and 6.3. B about 6 and 6.1. Residual contrast still two to three thousand counts. Prefer A; the seat still limits intensity.</p>
   </section>
 
-  <section class="slide" data-at="3:35">
-    <p class="kicker">5 of 7 · First EEM · 4 December · through 3:35</p>
-    <h1>Pipeline yes. Fingerprint no.</h1>
-    <div class="grid wide-fig">
-      <figure>
-        <img src="figures/eem-contour.png" alt="Water Raman EEM contour for cuvette B at 2.5 nanometer slits">
-        <figcaption><b>Diagnostic, not a fingerprint.</b> Cuvette B · 2.5 nm · Ex 330–370. Scatter and blank residuals dominate; Stokes ridge is weak in the heatmap.</figcaption>
-      </figure>
+  <!-- 10 First EEM -->
+  <section class="slide" data-at="3:30">
+    <p class="kicker">First EEM · 4 December</p>
+    <h1 style="max-width: 14ch;">Pipeline Yes. Fingerprint No.</h1>
+    <div class="grid split" style="margin-top: 0.5rem;">
       <div class="card">
-        <h2>What we learned</h2>
+        <h2>Cuvette B · 2.5 nm Slits</h2>
         <ul>
-          <li>Nested-Em EEM runner + contour plot work end-to-end.</li>
-          <li>At 2.5 nm on B: sensitivity- and scatter-limited, not resolution-limited.</li>
-          <li>Stokes tracking weak but real on Ex <b>330–355</b>.</li>
+          <li><b>Excitation:</b> 330–370 nm</li>
+          <li><b>Emission:</b> 360–440 nm</li>
+          <li><b>Raman shift:</b> <span class="mono">Δν = 3400 cm⁻¹</span></li>
+          <li class="warn-text">Diagnostic, not fingerprint</li>
         </ul>
-        <h2 style="margin-top: 0.9rem;">Redo</h2>
-        <div class="pills">
-          <span class="pill">Cuvette A</span>
-          <span class="pill">5 or 10 nm</span>
-          <span class="pill">Ex 330–350 only</span>
-        </div>
+      </div>
+      <div>
+        <ul style="font-size: 1.05rem;">
+          <li><b>End-to-end pipeline:</b> Blank, sample, rebuild, contour.</li>
+          <li><b>Scatter dominates:</b> Blank residuals swamp visual O–H ridge.</li>
+          <li><b>Slit mismatch:</b> 2.5 nm starves broad Raman feature.</li>
+          <li class="accent"><b>Real signal:</b> Weak numerical Stokes tracking Ex 330–355.</li>
+        </ul>
       </div>
     </div>
-    <p class="notes">We ran the first nested-emission excitation–emission matrix: distilled water, cuvette B, calibrated-minimum 2.5 nanometer slits. The pipeline works — blank matrix, sample matrix, rebuild, contour. As a fingerprint plot it fails: scatter and blank residuals dominate the heatmap; the O–H ridge does not stand out visually. In the numbers, Stokes tracking is weak but real on Ex 330 to 355. Narrow slits did not help a broad Raman feature. Redo on A at 5 or 10 nanometers, Ex 330 to 350 only.</p>
+    <p class="notes">Pipeline yes, fingerprint no. Cuvette B at 2.5 nanometer slits, Ex 330 to 370, Em 360 to 440. End-to-end blank, sample, rebuild, contour works. Scatter dominates the heatmap. Narrow slits starve a broad Raman feature. Weak numerical Stokes tracking on Ex 330 to 355.</p>
   </section>
 
-  <section class="slide" data-at="4:30">
-    <p class="kicker">6 of 7 · Roadmap · through 4:30</p>
-    <h1>Stage 1 sign-off, then validation, EEMs, and open-hardware plugins</h1>
-    <div class="card" style="margin-top: 0.4rem;">
+  <!-- 11 Next EEM protocol -->
+  <section class="slide" data-at="3:45">
+    <p class="kicker">Next EEM acquisition</p>
+    <h1 style="max-width: 20ch;">Corrected Water-Raman EEM Protocol</h1>
+    <div class="grid three" style="margin-top: 1rem;">
+      <div class="card term-card">
+        <div class="icon">▽</div>
+        <h3>Cuvette A</h3>
+        <p>Tightest reseat wavelength precision.</p>
+      </div>
+      <div class="card term-card">
+        <div class="icon">≡</div>
+        <h3>5–10 nm Slits</h3>
+        <p>Match broad O–H Raman band.</p>
+      </div>
+      <div class="card term-card">
+        <div class="icon">≈</div>
+        <h3>Ex 330–350 nm</h3>
+        <p>Avoid high-scatter red tail.</p>
+      </div>
+    </div>
+    <p class="notes">Corrected protocol: cuvette A, 5 to 10 nanometer slits, excitation 330 to 350 only — avoid the high-scatter red tail.</p>
+  </section>
+
+  <!-- 12 Roadmap -->
+  <section class="slide" data-at="4:10">
+    <p class="kicker">Software &amp; hardware architecture</p>
+    <h1 style="max-width: 16ch;">Staged Platform Roadmap</h1>
+    <div class="card" style="margin-top: 0.5rem;">
       <table>
         <thead>
-          <tr><th>Stage</th><th>Focus</th><th>Status</th></tr>
+          <tr><th>Stage</th><th>Capability Focus</th><th>Current Status</th></tr>
         </thead>
         <tbody>
-          <tr><td><b>0</b></td><td>Boot / link / Xe kill</td><td><b>PASS</b></td></tr>
-          <tr><td><b>1</b></td><td>Operator console + provenance</td><td>In-tree · <b>awaiting sign-off</b></td></tr>
-          <tr><td><b>2</b></td><td>Validation, quantitation, TimeDrive</td><td>After Gate D health tracker</td></tr>
-          <tr><td><b>3</b></td><td>Sync / EEM / Φ / Autopol</td><td>First EEM diagnostic done</td></tr>
-          <tr><td><b>4+</b></td><td>Fold-mirror T/A, UV fiber, motion</td><td>Fold-mirror <b>on order</b></td></tr>
+          <tr><td><b>0</b></td><td>Boot, USB link, Xe kill</td><td class="accent">PASS</td></tr>
+          <tr><td><b>1</b></td><td>Operator console &amp; provenance</td><td class="warn-text">In-tree · awaiting sign-off</td></tr>
+          <tr><td><b>2</b></td><td>Validation, quantitation, TimeDrive</td><td style="color: var(--muted);">After Gate D tracker</td></tr>
+          <tr><td><b>3</b></td><td>Sync scan, EEM, Φ, Autopol</td><td style="color: var(--muted);">First EEM diagnostic done</td></tr>
+          <tr><td><b>4+</b></td><td>Fold-mirror T/A, UV fiber, motion</td><td class="accent">Mirrors arrived · building mounts</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="lede" style="margin-top: 0.8rem;">Gate D fastening remains the hardware unlock before brochure sensitivity claims. Treat the LS 55 as the spectrometer core; plugins hang off the service.</p>
-    <p class="notes">Stage 1 next: sign off the operator console. Stage 2 is quantitation, validation, TimeDrive. Stage 3 is sync scan, proper EEMs, emission correction, Autopol. Stage 4 and beyond treat the LS 55 as a spectrometer core with open-hardware plugins — fold-mirror transmission is on order, then UV fiber and motion. Gate D fastening remains the hardware unlock before brochure sensitivity claims.</p>
+    <p class="footer-note">LS 55 serves as the spectrometer core; open-hardware plugins hang off the service.</p>
+    <p class="notes">Staged platform. Stage 0 pass. Stage 1 awaiting sign-off. Stage 2 after Gate D. Stage 3 has the first EEM diagnostic. Stage 4 plus: mirrors arrived, building mounts. The LS 55 is the spectrometer core; plugins hang off the service.</p>
   </section>
 
-  <section class="slide" data-at="5:00">
-    <p class="kicker">7 of 7 · through 5:00</p>
-    <h1>Three near-term asks</h1>
-    <div class="grid two" style="margin-top: 0.6rem;">
-      <div class="card">
-        <h2>Next on the bench</h2>
-        <ul>
-          <li>Sign off <b>Stage 1</b> console.</li>
-          <li>Fasten the sample seat (Gate D).</li>
-          <li>Redo water-Raman EEM on <b>A @ 5–10 nm</b>, Ex 330–350.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h2>Offer</h2>
-        <p style="margin: 0;">Happy to open the operator console afterward.</p>
-        <p style="margin: 0.7rem 0 0;"><code>http://127.0.0.1:8055/</code></p>
-        <div class="pills" style="margin-top: 0.8rem;">
-          <span class="pill">Setup</span>
-          <span class="pill">Acquire</span>
-          <span class="pill">Results</span>
+  <!-- 13 Fold-mirror mount -->
+  <section class="slide" data-at="4:35">
+    <p class="kicker">Stage 4+ hardware · mirrors arrived</p>
+    <h1 style="max-width: 18ch;">Kinematic Fold-Mirror Mount Design</h1>
+    <div style="display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.2rem; align-items: center; flex: 1; min-height: 0;">
+      <div>
+        <div class="mount-wrap" style="min-height: 0; padding: 0.6rem;">
+          <svg viewBox="0 0 320 280" width="280" height="245" aria-label="Kinematic mount: center bolt, rubber grommet, three set screws">
+            <circle cx="160" cy="140" r="105" fill="none" stroke="#c9c0b2" stroke-width="2" stroke-dasharray="6 6"/>
+            <circle cx="160" cy="140" r="48" fill="#d9a066" opacity="0.95"/>
+            <circle cx="160" cy="140" r="18" fill="#1b1915"/>
+            <line x1="152" y1="140" x2="168" y2="140" stroke="#f7f3ea" stroke-width="2"/>
+            <line x1="160" y1="132" x2="160" y2="148" stroke="#f7f3ea" stroke-width="2"/>
+            <circle cx="160" cy="48" r="16" fill="#1c4a38"/>
+            <circle cx="248" cy="186" r="16" fill="#1c4a38"/>
+            <circle cx="72" cy="186" r="16" fill="#1c4a38"/>
+          </svg>
+        </div>
+        <div class="legend">
+          <span class="bolt">Center bolt</span>
+          <span class="grommet">Rubber grommet</span>
+          <span class="screw">3 set screws</span>
         </div>
       </div>
+      <div>
+        <ul style="font-size: 1.05rem;">
+          <li><b>Mirrors in hand</b> for Stage 4+ T/A.</li>
+          <li><b>Compliant pivot:</b> center bolt compresses rubber grommet spacer.</li>
+          <li><b>Fine alignment:</b> three set screws tune tip and tilt.</li>
+          <li class="accent"><b>Bench build:</b> fabricate holders for each folding mirror.</li>
+        </ul>
+      </div>
     </div>
-    <p class="notes">Three near-term asks: sign off Stage 1, fasten the seat, and redo the water-Raman EEM on cuvette A at 5 or 10 nanometers. Happy to open the console afterward at localhost 8055.</p>
+    <p class="notes">Kinematic fold-mirror mount. Center bolt compresses a rubber grommet for a compliant pivot. Three set screws tune tip and tilt. Mirrors are in hand for Stage 4 plus transmission. Next: fabricate holders for each folding mirror.</p>
+  </section>
+
+  <!-- 14 Four asks -->
+  <section class="slide dark" data-at="4:53">
+    <p class="kicker">Next on the bench</p>
+    <h1>Four Near-Term Asks</h1>
+    <ol class="ask-list">
+      <li><span class="n">01</span><span>Sign off Stage 1 operator console</span></li>
+      <li><span class="n">02</span><span>Fasten Gate D sample seat</span></li>
+      <li><span class="n">03</span><span>Redo water-Raman EEM on Cuvette A (5–10 nm)</span></li>
+      <li><span class="n">04</span><span>Build 3-screw kinematic fold-mirror holders</span></li>
+    </ol>
+    <hr class="rule">
+    <p class="meta mono">Live console walkthrough available · http://127.0.0.1:8055/</p>
+    <p class="notes">Sign off Stage 1. Fasten Gate D. Redo the water-Raman EEM on A at 5 to 10 nanometers. Build the three-screw kinematic holders. Console walkthrough available at localhost 8055.</p>
+  </section>
+
+  <!-- 15 Image sources -->
+  <section class="slide" data-at="5:00">
+    <p class="kicker">Credits</p>
+    <h1 style="max-width: 12ch;">Image Sources</h1>
+    <div class="source-row">
+      <img src="figures/stonylab-quartz-cuvette.jpg" alt="StonyLab fluorescence quartz cuvette thumbnail">
+      <div>
+        <p style="margin: 0 0 0.4rem;"><a href="https://stonylab.com/cdn/shop/files/Fluorescence-Quartz-Cuvette_-3.5-ml_-10-mm-Path-Length_-Four-Sided_-with-PTFE-Cap-StonyLab-225272182.jpg?v=1780276542&amp;width=1946">StonyLab fluorescence quartz cuvette (3.5 ml, 10 mm, four-sided, PTFE cap)</a></p>
+        <p style="margin: 0; color: var(--muted);">Source: <a href="https://stonylab.com">stonylab.com</a></p>
+        <p style="margin: 0.8rem 0 0; color: var(--muted); font-size: 0.92rem;">Bench plots from <span class="mono">docs/assessment/figures/</span> (water-raman-20261203).</p>
+      </div>
+    </div>
+    <p class="notes">Cuvette product photo from StonyLab. Bench plots from our assessment figures.</p>
   </section>
 
   <div class="chrome">
     <button type="button" id="prev" aria-label="Previous slide">Prev</button>
     <button type="button" id="next" aria-label="Next slide">Next</button>
     <div class="bar" aria-hidden="true"><div id="bar"></div></div>
-    <span class="keys" id="count">1 / 7</span>
-    <span class="keys" id="clock">through 0:15</span>
+    <span class="keys" id="count">1 / 15</span>
+    <span class="keys" id="clock">through 0:12</span>
     <button type="button" id="notesbtn">Notes</button>
   </div>
   <script>

@@ -1,39 +1,71 @@
 # SFSU Spectroscopy Engineering Lab — LS 55 progress + roadmap
 
-Open [sfsu-ls55-progress-roadmap.html](sfsu-ls55-progress-roadmap.html) in a browser. Arrow keys or space advance. Press `n` for the notes under the current slide, `f` for fullscreen. Print to PDF with backgrounds on (landscape letter).
+Open [sfsu-ls55-progress-roadmap.html](sfsu-ls55-progress-roadmap.html) in a browser. Arrow keys or space advance. Press `n` for notes, `f` for fullscreen. Print to PDF with backgrounds on (landscape).
 
-The beats below sum to **~5:00**. This talk assumes the room already knows the intro: what the LS 55 is, that we drive it over RS-232, and that aqueous baselines (water Raman, tonic, vitamin tablet) already exist. Lead with what changed and what comes next.
+The beats below sum to **~5:00**. Assumes the room already knows the intro. Lead with what tightened, the fair-SNR lesson, the first EEM, and staged architecture — including fold-mirrors now in hand.
 
-Claims stay inside the bench record. Do not claim factory `500:1` or brochure ±1 nm while Gate D seating is open. The EEM contour is a diagnostic, not a fingerprint.
+Claims stay inside the bench record. Do not claim factory `500:1` or brochure ±1 nm while Gate D is open. The EEM is a diagnostic, not a fingerprint.
 
 The paragraphs below are the same words as the notes in the deck.
 
 ---
 
-## 1. Title — 0:15 (through 0:15)
+## 1. Title — 0:12 (through 0:12)
 
-Progress and roadmap for the LS 55 since the intro talk. Same instrument: firmware F1, serial 79787, our Python host. Today is what tightened, what we learned from the first EEM, and the software stages ahead.
+Progress and roadmap for the LS 55. Same instrument: firmware F1, serial 79787, our Python host. Holder repeatability, fair Raman SNR, first EEM diagnostics, and the staged architecture ahead.
 
-## 2. Where we stand — 0:40 (through 0:55)
+## 2. Key outcomes — 0:25 (through 0:37)
 
-Hardware bring-up Stages 1 through 3 passed on 28 October. Stage 0 — robust boot, USB by-id discovery, and Xe kill after link loss — passed on 3 November. The Stage 1 operator console is in the tree: Setup, Acquire, Results. It is awaiting operator sign-off. Gate D, the sample seat, is still open. The aqueous baselines from the intro — water Raman, tonic, vitamin tablet — still stand.
+Four headlines. Hardware and Stage 0 passed. Cuvette A reseat sigma is 1.52 nanometers, down from 3.74. Continuum-contrast SNR is about 7 — the Raman band stays live. Gate D, the sample seat, still blocks brochure claims.
 
-## 3. New holder: wavelength win — 0:55 (through 1:50)
+## 3. Program status — 0:25 (through 1:02)
 
-We swapped to a new sample holding solution and compared cuvettes A and B against the unsecured square-bore baseline. Reseat peak-wavelength sigma fell from 3.74 nanometers on the old block to 1.52 on cuvette A, and 1.95 on B. Where the peak lands after a lift is much tighter. Intensity and contrast still move when you reseat — Gate D fastening is still the unlock for brochure claims.
+Verified: bring-up through October 28, Stage 0 on November 3, Xe kill after link loss, and the aqueous baselines. Open: Stage 1 console sign-off, Gate D mount, and brochure specs. Console is at localhost 8055.
 
-## 4. Raman still live — 0:50 (through 2:40)
+## 4. Section — new holder — 0:08 (through 1:10)
 
-Absolute-peak SNR looks catastrophic if you ignore the method change: empty-cuvette blank and 5 nanometer slits versus freepath and 10. Continuum-contrast SNR is the fairer number: about 10 on the baseline, about 7 on A, about 6 on B. Residual Raman contrast is still two to three thousand counts on good seats. Prefer cuvette A. The band is live; the seat still limits intensity.
+Bench study, 3 December. New sample holder repeatability: cuvettes A and B against the unsecured baseline at excitation 350.
 
-## 5. First EEM — 0:55 (through 3:35)
+## 5. Big number — 0:20 (through 1:30)
 
-We ran the first nested-emission excitation–emission matrix: distilled water, cuvette B, calibrated-minimum 2.5 nanometer slits. The pipeline works — blank matrix, sample matrix, rebuild, contour. As a fingerprint plot it fails: scatter and blank residuals dominate the heatmap; the O–H ridge does not stand out visually. In the numbers, Stokes tracking is weak but real on Ex 330 to 355. Narrow slits did not help a broad Raman feature. Redo on A at 5 or 10 nanometers, Ex 330 to 350 only.
+Cuvette A cuts wavelength scatter 59 percent: 3.74 down to 1.52 nanometers. B lands at 1.95. Intensity still shifts on lift — Gate D fastening remains required.
 
-## 6. Roadmap — 0:55 (through 4:30)
+## 6. Plot — 0:25 (through 1:55)
 
-Stage 1 next: sign off the operator console. Stage 2 is quantitation, validation, TimeDrive. Stage 3 is sync scan, proper EEMs, emission correction, Autopol. Stage 4 and beyond treat the LS 55 as a spectrometer core with open-hardware plugins — fold-mirror transmission is on order, then UV fiber and motion. Gate D fastening remains the hardware unlock before brochure sensitivity claims.
+The reseat peak-wavelength plot. Baseline is scattered. A clusters tightest near the 397 nanometer guide. Prefer A.
 
-## 7. Ask / next — 0:30 (through 5:00)
+## 7. Fair SNR methodology — 0:25 (through 2:20)
 
-Three near-term asks: sign off Stage 1, fasten the seat, and redo the water-Raman EEM on cuvette A at 5 or 10 nanometers. Happy to open the console afterward at localhost 8055.
+Why absolute-peak SNR misleads. Baseline used a freepath blank and 10 nanometer slits. A and B used empty-cuvette blanks and 5 nanometer slits. Continuum collapse is not a dead optical path. Quote continuum-contrast SNR instead. These are the 10 millimeter four-window quartz cells.
+
+## 8. Terminology — 0:20 (through 2:40)
+
+Three terms. Floor drop: narrow slits lower background. Continuum collapse: empty-cuvette blank pulls the baseline down. Dead optical path: blocked optics yield zero Raman. A lower blank-subtracted baseline lowers absolute peak height without killing the band.
+
+## 9. SNR comparison — 0:25 (through 3:05)
+
+Raman band is live across all seats. Baseline about 10 technical and 12 reseat. A about 7 and 6.3. B about 6 and 6.1. Residual contrast still two to three thousand counts. Prefer A; the seat still limits intensity.
+
+## 10. First EEM — 0:25 (through 3:30)
+
+Pipeline yes, fingerprint no. Cuvette B at 2.5 nanometer slits, Ex 330 to 370, Em 360 to 440. End-to-end blank, sample, rebuild, contour works. Scatter dominates the heatmap. Narrow slits starve a broad Raman feature. Weak numerical Stokes tracking on Ex 330 to 355.
+
+## 11. Next EEM protocol — 0:15 (through 3:45)
+
+Corrected protocol: cuvette A, 5 to 10 nanometer slits, excitation 330 to 350 only — avoid the high-scatter red tail.
+
+## 12. Roadmap — 0:25 (through 4:10)
+
+Staged platform. Stage 0 pass. Stage 1 awaiting sign-off. Stage 2 after Gate D. Stage 3 has the first EEM diagnostic. Stage 4 plus: mirrors arrived, building mounts. The LS 55 is the spectrometer core; plugins hang off the service.
+
+## 13. Fold-mirror mount — 0:25 (through 4:35)
+
+Kinematic fold-mirror mount. Center bolt compresses a rubber grommet for a compliant pivot. Three set screws tune tip and tilt. Mirrors are in hand for Stage 4 plus transmission. Next: fabricate holders for each folding mirror.
+
+## 14. Four asks — 0:18 (through 4:53)
+
+Sign off Stage 1. Fasten Gate D. Redo the water-Raman EEM on A at 5 to 10 nanometers. Build the three-screw kinematic holders. Console walkthrough available at localhost 8055.
+
+## 15. Image sources — 0:07 (through 5:00)
+
+Cuvette product photo from StonyLab. Bench plots from our assessment figures.
