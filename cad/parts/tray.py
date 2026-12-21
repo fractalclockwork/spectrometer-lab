@@ -19,7 +19,7 @@ FLANGE_H = 33.0     # P 32–35
 # A: 2 round holes
 A_D, A_CC, A_FROM_FREE = 5.7, 93.8, 21.5            # D/P
 # B: captive spring studs (tray -> instrument)
-B_X, B_FROM_FREE, B_HEAD_D, B_HEAD_H = 65.0, 42.0, 8.0, 8.0   # P
+B_X, B_FROM_FREE, B_HEAD_D, B_HEAD_H = 129.95 / 2, 42.0, 8.0, 8.0   # D: C-C 129.95 (instrument index studs = quick-release socket centres, tmp/supplement_4); rest P
 # C: angled slot pair that takes the well block's 2 x M4 (20 C-C)
 C_W, C_LEN, C_FROM_FREE, C_X, C_ANGLE = 5.8, 12.86, 30.0, 10.0, 45.0   # M width/len; P rest
 # D: rect slot (left), E: round hole (right)

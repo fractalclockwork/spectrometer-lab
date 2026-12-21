@@ -25,7 +25,7 @@ The pattern is symmetric about L/2 = 75.
 | Key | Feature | Size | Location | Status |
 | --- | --- | --- | --- | --- |
 | A | 2× round hole | Ø ≈ 5.6–5.8 | inner edge–edge **88.16** (M, 8350) → C–C ≈ 93.8 (D); P: 28 from ends, 21.5 from free. 8348 reading 91.80 rejected (inconsistent) | Ø + C–C to confirm |
-| B | 2× captive spring stud (fastens tray to instrument) | thread ? | P: 10 from ends, 42 from free (C–C ≈ 130) | position to confirm |
+| B | 2× captive spring stud (fastens tray to instrument) | thread ? | **C–C 129.95** (D). Instrument side, `tmp/supplement_4` (2026-12-20): **index studs** outside edges 135.88 / inside edges 124.02 (M, IMG_8423/8425) → C–C 129.95, Ø 5.93 (D); **quick-release sockets** outside edges 137.x (M, IMG_8427, decimals unreadable), inside edges unreadable (IMG_8426); by eye on the same centres as the index studs (user) → socket Ø ≈ 7 (D, rough). P: 10 from ends, 42 from free | C–C done; thread + Y position to confirm |
 | C | angled slot pair, mounts the cuvette block (2 screws, 20 C–C) | 5.64–5.89 × 12.86 (M) | top span 28.78 (M); P: centered at L/2, ≈30 from free; angle ≈ ±45° | center + angle to confirm |
 | D | rectangular slot | ≈5.9 × 10 (P) | P: 10 from end, 62 from free | low priority |
 | E | round hole | Ø ≈ 6 (P) | P: 10 from other end, 62 from free | low priority |

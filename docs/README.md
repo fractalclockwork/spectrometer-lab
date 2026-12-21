@@ -32,6 +32,7 @@ Published measurement series (CSV + §7 sidecars): [`../data/`](../data/).
 | --- | --- |
 | [experiments/water-raman.md](experiments/water-raman.md) | Distilled-water Raman wavelength / SNR |
 | [experiments/eem.md](experiments/eem.md) | EEM theory + water-Raman ridge plan (A/B) |
+| [experiments/holder-stray-light.md](experiments/holder-stray-light.md) | Holder stray light (bare Al vs black, ports, liner/insert) + material fluorescence screen |
 | [experiments/fluorescence-home-lab.md](experiments/fluorescence-home-lab.md) | Five aqueous fluorescence experiments |
 
 ## Assessment highlights
