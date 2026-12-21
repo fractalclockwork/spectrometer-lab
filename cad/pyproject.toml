@@ -5,8 +5,10 @@ description = "LS 55 sample-compartment reference geometry and cuvette socket (b
 requires-python = ">=3.11"
 dependencies = [
     "build123d>=0.14.0",
+    "matplotlib>=3.11.2",
     "ocp-viewer>=1.4.0",
     "ocp-vscode>=4.4.0",
+    "pillow>=13.0.0",
 ]
 
 [tool.uv]

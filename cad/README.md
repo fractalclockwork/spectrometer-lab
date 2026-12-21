@@ -25,6 +25,7 @@ uv run python show.py    # send the assembly to the open viewer (add `socket`, `
 | `gauges.py` | Fit gauges: the corner insert at installed tape thickness 0.6 / 0.8 / 1.0 mm, value engraved on the +Y back face; `uv run python gauges.py` -> `out/gauges/` |
 | `parts/lasercut_keeper.py` | **DRAFT** keeper for the CURRENT block: laser-cut acrylic base + rim (foot locator, glued in one jig) + a triangular corner insert taped to the bracket with double-sided foam tape (the springs), two wedge nubs on the cuvette edge; DXFs in `out/lasercut/` |
 | `parts/compact_holder.py` | **DRAFT** QA36-style holder: 40 tall, 14.5 pocket, front-corner leaf spring pushes the cuvette into the rear datum corner on the beam, four 8 x 18 slots, same M4 pattern, rear chamfer kept |
+| `render_compare.py` | matplotlib renders of the assembly next to reference photos -> `reference/well_block/compare_IMG_8418_8416_vs_cad.png`; `uv run python render_compare.py` |
 | `assembly.py` | mates + beam rods (excitation rear-left → front-right, emission → rear-right) |
 | `reference/*/dims.md` | caliper/photo ledger, every value tagged M / D / P / ? |
 
