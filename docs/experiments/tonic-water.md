@@ -2,7 +2,7 @@
 
 November 3, 2026 | Commercial tonic (drink mixer), Ex `350 nm`, `5 nm` slits
 
-> **Gate D note:** The compartment square-bore block is measured but unsecured ([../issues/known-issues-and-limitations.md](../issues/known-issues-and-limitations.md) §5). This procedure is a **go/no-go optical usefulness check** for quinine fluorescence on the DIY fixture — **not** the full Expt 1 dilution / IFE ladder in [fluorescence-home-lab.md](fluorescence-home-lab.md).
+> **Holder note:** The current holder is the [Biokinetics cell holder](../reference/biokinetics-cell-holder.md); the DIY baselines cited here were taken on the retired Al block ([../issues/known-issues-and-limitations.md](../issues/known-issues-and-limitations.md) §5) and are not directly comparable. This procedure is a **go/no-go optical usefulness check** for quinine fluorescence — **not** the full Expt 1 dilution / IFE ladder in [fluorescence-home-lab.md](fluorescence-home-lab.md).
 
 > **Scope:** Confirm a broad emission band near `~450 nm` at a dilute level (`1:80` start), with no overload. Defer quantitative dilution linearity until cuvette seating is fixed.
 
@@ -134,7 +134,7 @@ Bench writeup, go/no-go verdict, aggregates, and overlay:
 
 **[../assessment/tonic-water-baseline.md](../assessment/tonic-water-baseline.md)**
 
-Summary: fluorescence **go**; gate peak ~`447 nm` (Δ ≈ `−3 nm`) at ~`1:450`; unclipped I ~`127k`; `1:1` / `1:2` / `~1:90` scouts clipped. Full Expt 1 dilution ladder remains deferred until Gate D seating is fixed.
+Summary: fluorescence **go**; gate peak ~`447 nm` (Δ ≈ `−3 nm`) at ~`1:450`; unclipped I ~`127k`; `1:1` / `1:2` / `~1:90` scouts clipped. The full Expt 1 dilution ladder is no longer blocked by seating (Gate D closed 2026-12-29).
 
 ---
 

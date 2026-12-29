@@ -2,7 +2,7 @@
 
 November 6, 2026 | One B6 / folic acid / B12 tablet, three emission windows
 
-> **Gate D note:** The compartment square-bore block is measured but unsecured ([../issues/known-issues-and-limitations.md](../issues/known-issues-and-limitations.md) §5). This procedure is a **go/no-go optical usefulness check** on the DIY fixture. It is not the riboflavin (vitamin B2) fingerprint in [fluorescence-home-lab.md](fluorescence-home-lab.md) Experiment 3.
+> **Holder note:** The current holder is the [Biokinetics cell holder](../reference/biokinetics-cell-holder.md); the DIY baselines cited here were taken on the retired Al block ([../issues/known-issues-and-limitations.md](../issues/known-issues-and-limitations.md) §5) and are not directly comparable. This procedure is a **go/no-go optical usefulness check**. It is not the riboflavin (vitamin B2) fingerprint in [fluorescence-home-lab.md](fluorescence-home-lab.md) Experiment 3.
 
 > **Scope:** See which bands from one crushed tablet rise above a matched distilled-water blank. Pyridoxine (B6) is the expected bright band. Folic acid is weaker. Cyanocobalamin (B12) has a steady-state fluorescence quantum yield around `10^-6`; a flat visible window is a valid result, not a failed run. Bands are candidate assignments until a pure-compound control exists.
 

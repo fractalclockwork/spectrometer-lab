@@ -2,7 +2,7 @@
 
 November 3, 2026 | Quartz-cuvette distilled-water Raman (Ex `350 nm`, `10 nm` slits)
 
-> **Gate D note:** The compartment square-bore block is measured but unsecured ([../issues/known-issues-and-limitations.md](../issues/known-issues-and-limitations.md) §5). Record peak position and RMS SNR as DIY-fixture baselines. Do **not** claim factory `L2250140` equivalence or the published `500:1` sensitivity.
+> **Holder note:** The current holder is the [Biokinetics cell holder](../reference/biokinetics-cell-holder.md); the DIY baselines cited here were taken on the retired Al block ([../issues/known-issues-and-limitations.md](../issues/known-issues-and-limitations.md) §5) and are not directly comparable. Record the holder with every peak position and RMS SNR. Do **not** claim factory `L2250140` equivalence or the published `500:1` sensitivity.
 
 > **Calibration record:** Only quartz-cuvette distilled-water runs from this procedure belong in the calibration set. Prior solid-sample or non-cuvette probing was exploratory and is archived under `logs/_invalid/` — not part of this record.
 
@@ -48,7 +48,7 @@ Pass the resulting `freepath-*.csv` as `--blank` on every water-Raman run. Do no
 
 1. Close the excitation shutter (`$ES 1`) and confirm readback before opening the compartment.
 2. Load a 4-window UV quartz cuvette with distilled water (≥ ~`2 mL` so the meniscus clears the ~9 mm beam). Wipe exterior faces; remove bubbles.
-3. Seat the cuvette in the square-bore block with clear faces on the excitation and emission axes. Close the door fully.
+3. Seat the cuvette in the holder with clear faces on the excitation and emission axes. Close the door fully.
 4. After each scan, verify source OFF / `$ES 1` before opening the door.
 
 ---

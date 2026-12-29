@@ -69,7 +69,7 @@ Inventory from **FL WinLab Software User’s Guide** (part **0993-4316**, Releas
 | ch.10 | **Wavelength Program** | Multi-λ sequence | `$GM` + `$RD` | 2 | `[S]` |
 | ch.12 | **Concentration** | Quantitation / curve fit | Weighted fit, LOD/LOQ, IFE flags | 2 | `[S]` |
 | — | **Standard addition** | Spike unknowns | Analysis on tonic matrix | 2 | `[S]` |
-| ch.17 | **Validation** | SNR + wavelength accuracy | Water Raman method after Gate D | 2 | `[S]` |
+| ch.17 | **Validation** | SNR + wavelength accuracy | Water Raman method (Gate D closed 2026-12-29) | 2 | `[S]` |
 | ch.8 / 3D | **Synchronous + EEM** | Constant $\Delta\lambda$/$\Delta\nu$; stacks | `$MX`/`$MQ`; Rayleigh/Raman mask | 3 | `[S]` |
 | — | **Emission correction & relative Φ** | True shape / quantum yield | Host curve + slope vs quinine | 3 | `[R]` |
 | Brochure | **Autopol** | Polarization / anisotropy | `$PX`/`$PM` (fitted) | 3 | `[S]`/`[H]` |
@@ -130,7 +130,7 @@ Library layout: `ls55/control.py`, `ls55/acquire.py`, `ls55/review.py`, `ls55/si
 
 ### Stage 2 — Quantitation, validation, kinetics
 
-1. Validation / water Raman health tracker (after Gate D).
+1. Validation / water Raman health tracker (Gate D closed 2026-12-29).
 2. Concentration / calibration + IFE warnings → Expt 1.
 3. Standard addition; Stern–Volmer → Expt 2.
 4. TimeDrive; Wavelength Program; Data Calculator exports.

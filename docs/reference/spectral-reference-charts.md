@@ -146,7 +146,7 @@ The brochure states that ratio at one test condition. It does not state an inten
 - The brown step is the detector specification. It is not the xenon lamp's relative spectral irradiance, and `$CX` has not been checked with an excitation scan.
 - The hatched bar to `900 nm` is a firmware limit plus an optional tube. It is not evidence that this unit detects past `650 nm`.
 - Counts are uncorrected for emission-path response. Band shape across a wide window still includes the grating and the photomultiplier.
-- The holder is the unsecured aluminum square-bore block (Gate D open). These charts describe that fixture.
+- The holder was the unsecured aluminum square-bore block, since replaced by the Biokinetics holder. These charts describe that fixture.
 
 ---
 

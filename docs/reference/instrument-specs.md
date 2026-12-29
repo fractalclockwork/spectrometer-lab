@@ -41,7 +41,7 @@ uv run python scripts/dump_instrument_identity.py \
 
 In manual order (`p. 152`): (1) emission mirror, (2) plate reader, (3) **excitation polarizer**, (4) **emission polarizer**, (5) cell holder, (6) well plate reader, (7) stirrer, (8) temperature controller, (9) peristaltic pump, (10) autosampler, (11) fast filter accessory (FFA) excitation, (12) FFA emission.
 
-On this bench unit, only flags 3 and 4 (**excitation and emission polarizers**) are set (`1`).
+On this bench unit, only flags 3 and 4 (**excitation and emission polarizers**) are set (`1`) without a plug-in holder. With the Biokinetics holder fitted (the current setup), flags 7 and 8 are also set; see [biokinetics-cell-holder.md](biokinetics-cell-holder.md).
 
 ---
 
@@ -104,14 +104,15 @@ Captured via `scripts/dump_instrument_identity.py`:
 | Instrument mass | `~49 kg` net (`~59 kg` packaged, `p. 25`) | Two-person lift required |
 | Ambient operating range | `15–35 °C`, `≤75% RH` non-condensing (`p. 23`) | Leave ~200 mm clearance at left-side power switch |
 | Standard cell holder | Part `L2250140`: `12.5 mm` square exterior cuvette, `10 mm` path, integral return mirrors (`pp. 38, 55`) | **Published factory spec retained.** Complete `L2250140` not confirmed installed; return mirrors / factory seat appear missing vs. this part |
-| Measured square-bore block (DUT) | — (fixture currently in compartment; not claimed as `L2250140`) | What is in place, operator-measured: ~17 mm square bore × 42 mm deep; windows **24.81 × 9.82 mm** (H×V); left ~8 mm / right ~3 mm side ports; mounting-screw holes present. **Measured but unsecured** — Gate D still open; geometry table in [../issues/known-issues-and-limitations.md](../issues/known-issues-and-limitations.md) §5 |
+| Biokinetics cell holder | Part `L225-0145` / `L2250145`: same cuvette size, with stirrer, temperature sensor, Event button (`pp. 41–42`) | **Current holder**, fitted 2026-12-28; Event button verified; temperature sensor responds but is not calibrated. See [biokinetics-cell-holder.md](biokinetics-cell-holder.md) |
+| Square-bore Al block (retired) | — (bring-up fixture; not claimed as `L2250140`) | Used for bring-up and the DIY baselines; replaced by the Biokinetics holder. Operator-measured: ~17 mm square bore × 42 mm deep; windows **24.81 × 9.82 mm** (H×V); left ~8 mm / right ~3 mm side ports; mounting-screw holes present. It was never secured; geometry table in [../issues/known-issues-and-limitations.md](../issues/known-issues-and-limitations.md) §5 |
 | Beam geometry in cuvette | Beam ~9 mm high; beam center **13.5 mm above inside base of cuvette in standard holder** (`pp. 47, 51`), ~2 mL min volume | Factory datum remains inside the seated cell in `L2250140`, not the bare compartment floor; DUT window height (9.82 mm) is consistent with ~9 mm beam height but does not imply optical equivalence without the full holder |
 
 ---
 
 ## 6. Published Performance Specifications (Unvalidated on DUT)
 
-These factory specifications cannot be read from RS-232 status registers and require optical validation after Gate D is completed. Wavelength and wavenumber charts of the operating windows against the DIY baselines: [spectral-reference-charts.md](spectral-reference-charts.md).
+These factory specifications cannot be read from RS-232 status registers and require optical validation, which is still to be done; the holder it depends on is in place (Gate D closed 2026-12-29). Wavelength and wavenumber charts of the operating windows against the DIY baselines: [spectral-reference-charts.md](spectral-reference-charts.md).
 
 | Parameter | Published Specification (`pp. 17–18`) | Validation Method | Status on this bench unit |
 | --- | --- | --- | --- |

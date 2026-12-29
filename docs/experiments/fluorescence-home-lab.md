@@ -2,7 +2,7 @@
 
 October 28, 2026 | Five aqueous fluorescence experiments using common reagents
 
-> **Prerequisite — Gate D Sample Holder:** Although instrument bring-up (Stages 1–3) is complete, these experiments require a mechanically secured sample holder and a 4-window UV-transmitting fluorescence cuvette (**Gate D**). See [../issues/known-issues-and-limitations.md](../issues/known-issues-and-limitations.md) §5 before introducing liquid samples into the compartment.
+> **Prerequisite — sample holder and cuvette:** Use the [Biokinetics cell holder](../reference/biokinetics-cell-holder.md) and a 4-window UV-transmitting fluorescence cuvette. The holder requirement (**Gate D**) was closed on 2026-12-29.
 
 ---
 
@@ -44,7 +44,7 @@ Apply a consistent protocol across all five experiments (see [../software/featur
 
 ### Experiment 1: Tonic-Water Emission Spectrum and Dilution Curve
 
-> **Usefulness gate first:** Before the full dilution ladder, run the short DIY go/no-go in [tonic-water.md](tonic-water.md) (start ~`1:80`–`1:100`, dilute until unclipped — this mixer needed ~`1:450`; matched water blank, 3 technical + 3 reseat). Full `1:20`–`1:320` linearity / IFE analysis stays deferred until Gate D seating is fixed.
+> **Usefulness gate first:** Before the full dilution ladder, run the short DIY go/no-go in [tonic-water.md](tonic-water.md) (start ~`1:80`–`1:100`, dilute until unclipped — this mixer needed ~`1:450`; matched water blank, 3 technical + 3 reseat). Full `1:20`–`1:320` linearity / IFE analysis is no longer blocked by seating (Gate D closed 2026-12-29).
 
 - **Reagents:** Commercial tonic water containing quinine, distilled or deionized water.
 - **Preparation:** Degas a small portion of tonic water in a loosely covered vessel until flat so $\text{CO}_2$ bubbles do not form on cuvette walls. Prepare a distilled-water blank and a 2-fold serial dilution series (`1:20`, `1:40`, `1:80`, `1:160`, `1:320` tonic-to-total-volume, where `1:20` = 1 part tonic + 19 parts water).

@@ -5,7 +5,8 @@ Python RS-232 control and acquisition toolkit for a PerkinElmer LS 55 fluorescen
 ## Status
 
 - **Completed:** Hardware bring-up and RS-232 verification (Stages 1–3 **PASS** on 2026-10-28). **Stage 0** robust bootup / connection **PASS** (2026-11-03). DIY baselines published under [`data/published/`](data/published/): water Raman (~395 nm, SNR ~123 — not factory `500:1`), tonic-water usefulness gate (~447 nm at ~`1:450`), vitamin B tablet survey (B6/folate go; visible B12 null after sanity).
-- **Open:** Gate D sample holder seating/security. Stage 1 operator console implemented in-tree but **awaiting sign-off**. Fold-mirror transmission fixture on order — [Transmission Fold Mirror](docs/assessment/transmission-fold-mirror.md). See [Known Issues](docs/issues/known-issues-and-limitations.md) and [Project Structure Review](docs/assessment/project-structure-review.md).
+- **Sample holder:** Gate D (seating and holding) closed 2026-12-29 with the [Biokinetics cell holder](docs/reference/biokinetics-cell-holder.md).
+- **Open:** Stage 1 operator console implemented in-tree but **awaiting sign-off**. Fold-mirror transmission fixture on order — [Transmission Fold Mirror](docs/assessment/transmission-fold-mirror.md). See [Known Issues](docs/issues/known-issues-and-limitations.md) and [Project Structure Review](docs/assessment/project-structure-review.md).
 - **Next stage:** **Stage 1** operator console sign-off ([checklist](docs/software/stage1-operator-signoff.md); [roadmap](docs/software/features-and-roadmap.md)). Launch locally with `uv run python scripts/run_dashboard.py` → http://127.0.0.1:8055/ .
 
 ## Installation
@@ -105,7 +106,7 @@ Full index: [docs/README.md](docs/README.md).
 | **Software** | [docs/software/features-and-roadmap.md](docs/software/features-and-roadmap.md) | Post–bring-up software architecture, spectral corrections, and build order |
 | **Software** | [docs/software/stage0-operator-signoff.md](docs/software/stage0-operator-signoff.md) | Stage 0 — robust bootup/connection (**PASS**); prerequisite for Stage 1 |
 | **Software** | [docs/software/stage1-operator-signoff.md](docs/software/stage1-operator-signoff.md) | Stage 1 feature checklist — incomplete until operator sign-off |
-| **Experiments** | [docs/experiments/fluorescence-home-lab.md](docs/experiments/fluorescence-home-lab.md) | Five baseline fluorescence experiments (requires Gate D sample holder) |
+| **Experiments** | [docs/experiments/fluorescence-home-lab.md](docs/experiments/fluorescence-home-lab.md) | Five baseline fluorescence experiments (uses the Biokinetics cell holder) |
 | **Experiments** | [docs/experiments/water-raman.md](docs/experiments/water-raman.md) | Distilled-water Raman wavelength/SNR baseline in a quartz cuvette (Ex 350 nm, 10 nm slits) |
 | **Experiments** | [docs/experiments/tonic-water.md](docs/experiments/tonic-water.md) | Tonic-water quinine emission usefulness gate (Ex 350 nm, 5 nm slits, Em 400–550 nm) |
 | **Experiments** | [docs/experiments/vitamin-b.md](docs/experiments/vitamin-b.md) | B6 / folate / B12 tablet three-window emission survey (Ex 290 / 360 / 530 nm) |

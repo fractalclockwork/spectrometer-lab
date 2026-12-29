@@ -2,7 +2,7 @@
 
 | Category | Path | Role |
 | --- | --- | --- |
-| **Reference** | [reference/](reference/) | Stable RS-232 protocol, instrument specs, and the [wavelength / wavenumber chart guide](reference/spectral-reference-charts.md) |
+| **Reference** | [reference/](reference/) | Stable RS-232 protocol, instrument specs, [Biokinetics cell holder](reference/biokinetics-cell-holder.md) (`L225-0145`), and the [wavelength / wavenumber chart guide](reference/spectral-reference-charts.md) |
 | **Issues** | [issues/](issues/) | Known limitations, serial-glitch taxonomy, open TODOs |
 | **Software** | [software/](software/) | Features/roadmap, Stage 0/1 sign-off, [control plane](software/control-plane.md), [Pi IOP](software/pi-iop.md); [IOP × lab-fabric roadmap](https://github.com/fractalclockwork/lab-fabric/blob/main/docs/iop-use-cases-roadmap.md) |
 | **Experiments** | [experiments/](experiments/) | Procedures / SOPs / CLI recipes |

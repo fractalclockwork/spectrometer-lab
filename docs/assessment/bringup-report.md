@@ -16,7 +16,7 @@ Bring-up was executed in four gated stages so that serial communications, monoch
 | **Stage 1 (Gate B)** | Prompted RS-232 link, `$ST` status, shutter OFF (`$ES 1`), NVM & accessory check | **PASS** (2026-10-28) | Model `55`, rev `F1`, serial per `$SN`, `$ME` `0000`, Ex/Em polarizers fitted |
 | **Stage 2 (Gate C)** | Bounded wavelength/slit motion (`$GM`, `$SX`, `$SM`) and single-point `$RD 1` | **PASS** (2026-10-28) | Moves to `350/450 nm` and `5.0 nm` slits verified by readback; baseline restored |
 | **Stage 3** | Empty-compartment emission scans (dark `$ES 1` vs. source ON `$ES 0`) | **PASS** (2026-10-28) | 400–550 nm and 200–900 nm scans completed; dark floor `\|I\| <= 1`; Rayleigh peaks observed |
-| **Gate D** | Secure sample holder, cuvette seating, and optical alignment | **Open** | Square-bore block **measured but unsecured**; likely missing factory `L2250140` parts (return mirrors / seat); see [Known Issues](../issues/known-issues-and-limitations.md) §5 |
+| **Gate D** | Secure sample holder, cuvette seating, and optical alignment | **Closed 2026-12-29** with the [Biokinetics cell holder](../reference/biokinetics-cell-holder.md) | At bring-up: square-bore block **measured but unsecured**; likely missing factory `L2250140` parts (return mirrors / seat); see [Known Issues](../issues/known-issues-and-limitations.md) §5 |
 
 **Scope of verification:** Stages 1–3 confirm RS-232 framing, stepper positioning, shutter actuation, and PMT/ADC readout. They do not establish wavelength calibration accuracy (`±1.0 nm`) or water Raman sensitivity (`500:1` RMS), which require a verified cell holder (Gate D) and reference samples.
 
